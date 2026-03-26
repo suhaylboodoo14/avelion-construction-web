@@ -1,0 +1,780 @@
+# CLAUDE.md — Avelion Construction Supply Ltd
+# Project Memory · Website Production Build · Version 1.0 · March 2026
+#
+# ─────────────────────────────────────────────────────────────────────
+# INSTRUCTIONS FOR EVERY SESSION
+# ─────────────────────────────────────────────────────────────────────
+# 1. READ THIS FILE IN FULL before writing a single line of code.
+# 2. UPDATE this file at the end of every session with decisions made.
+# 3. If a rule in this file conflicts with a user instruction, flag it.
+# 4. Never commit buyer-facing copy without running the language audit.
+# ─────────────────────────────────────────────────────────────────────
+
+---
+
+## 1. COMPANY IDENTITY
+
+| Field              | Value                                                              |
+|--------------------|--------------------------------------------------------------------|
+| Legal name         | Avelion Construction Supply Ltd                                    |
+| Jurisdiction       | Republic of Mauritius                                              |
+| Identity           | International Construction Materials **Trading Company**           |
+| Email              | contact@avelion.mu                                                 |
+| WhatsApp           | +[number] — to be added when confirmed                             |
+| Website            | www.avelion.mu                                                     |
+| Document date      | March 2026                                                         |
+| Founder/Director   | Dr. Mohammad Suhayl Qadr Boodoo                                    |
+
+---
+
+## 2. THE NON-NEGOTIABLE POSITIONING RULE
+
+This is the single most important rule in this file. It applies to every page,
+every component, every string of buyer-facing copy, every CTA, every meta
+description, every alt tag, every Open Graph title.
+
+### ✅ APPROVED LANGUAGE
+
+- **principal trader**
+- **principal trading company**
+- **exporter of record**
+- **trading company**
+- "Avelion contracts directly with buyers"
+- "Avelion issues the commercial invoice"
+- "Avelion manages the full supply transaction"
+- "one counterparty"
+- "one invoice, one inspection, one relationship"
+
+### ❌ BANNED LANGUAGE — NEVER USE IN BUYER-FACING COPY
+
+| Banned word/phrase     | Why                                                                 |
+|------------------------|---------------------------------------------------------------------|
+| supplier               | Implies stockholding or manufacturing — Avelion does neither        |
+| broker                 | Implies Avelion is not the contracting party — it is               |
+| agent                  | Implies Avelion acts on behalf of a factory — it does not          |
+| sourcing intermediary  | Implies a middleman role — Avelion is the principal                 |
+| we source for you      | Implies agency — use "we trade as principal"                        |
+| we provide             | Vague — use "we supply as principal trader" or "we deliver"         |
+| middleman              | Never. Avelion is the counterparty.                                 |
+
+### Language audit command — run before every commit:
+```bash
+grep -rn "supplier\|broker\|agent\|sourcing intermediary\|middleman" ./app/ ./components/ ./content/ \
+  --include="*.tsx" --include="*.ts" --include="*.md" --include="*.mdx"
+```
+Any match in buyer-facing copy = **fix before committing**.
+
+---
+
+## 3. BRAND STANDARDS
+
+### Colours — these two only. No others.
+
+```css
+--color-navy:      #0A1628;   /* Primary — backgrounds, headings on light, nav */
+--color-gold:      #D4A855;   /* Accent — CTAs, headings on navy, icons, dividers */
+
+/* Extended palette — derived, not brand additions */
+--color-navy-800:  #0D1E35;
+--color-navy-700:  #112540;
+--color-navy-600:  #152C4D;
+--color-gold-400:  #DDB96A;   /* hover state for gold elements */
+--color-gold-600:  #B88C3A;   /* pressed/active state */
+--color-stone-50:  #F7F6F3;   /* section backgrounds, card backgrounds */
+--color-dark:      #6B7A8D;   /* muted text, captions */
+--color-mid:       #D0D8E4;   /* borders, dividers */
+```
+
+### CRITICAL colour rule:
+- Gold `#D4A855` on white background = **WCAG contrast FAIL** (2.7:1) for body text.
+- Gold is used for: headings on navy, CTA buttons, accent bars, icons, badge borders.
+- Gold is **never** used for: body text on white, form labels, footer body copy.
+
+### Typography — these two only. No others.
+
+| Role         | Font                  | Weights      | Usage                                     |
+|--------------|-----------------------|--------------|-------------------------------------------|
+| Display      | Cormorant Garamond    | 400, 600, 700| All section headlines, pull quotes, hero  |
+| Body         | DM Sans               | 400, 500, 600| All body copy, labels, nav, buttons, forms|
+
+Load via `next/font/google`. Never via `@import` or external `<link>` tags.
+`font-display: swap` on both fonts.
+
+### Tailwind config tokens (tailwind.config.ts):
+```js
+colors: {
+  navy: {
+    DEFAULT: '#0A1628',
+    800: '#0D1E35',
+    700: '#112540',
+    600: '#152C4D',
+  },
+  gold: {
+    DEFAULT: '#D4A855',
+    400: '#DDB96A',
+    600: '#B88C3A',
+  },
+  stone: {
+    50: '#F7F6F3',
+  }
+},
+fontFamily: {
+  display: ['var(--font-display)'],
+  body:    ['var(--font-body)'],
+},
+```
+
+---
+
+## 4. THE AVELION COMMERCIAL THESIS
+
+> "China has the capacity. Our markets have the demand.
+> Avelion is the organised, professional, accountable trading channel between them."
+
+**Why this thesis is structurally sound:**
+- Chinese manufacturing overcapacity is structural, not cyclical (real estate collapse 2021–)
+- US and EU anti-dumping tariffs are redirecting Chinese supply to Africa and the Gulf
+- Gulf (Vision 2030) and East Africa ($73B by 2028) are structurally import-dependent
+- Mauritius provides FTA access, USD banking, and shipping connectivity
+- No dominant organised multi-category trading company controls these corridors at scale
+
+**Avelion's commercial position:**
+- Contracts directly with buyers as principal
+- Issues the commercial invoice as exporter of record on every transaction
+- Manages factory selection, pre-shipment inspection, documentation, and logistics coordination
+- Buyer deals with **one company, signs one contract, receives one invoice**
+- Regardless of how many product categories the project requires
+
+---
+
+## 5. THE 15 PRODUCT CATEGORIES
+
+```
+Cat. 01  Steel & Structural         — anchor, 8–20% margin
+Cat. 02  Aluminium & Facades        — premium, 15–30% margin
+Cat. 03  Cement & Clinker           — anchor, 12–22% margin
+Cat. 04  Architectural Glass        — premium, 20–35% margin
+Cat. 05  Tiles & Surfaces           — anchor+premium, 25–50% margin
+Cat. 06  Stone Marble & Exterior    — premium, 30–55% margin  ← highest margin
+Cat. 07  Bathroom & Sanitary        — premium, 30–50% margin
+Cat. 08  Plumbing Systems           — anchor, 18–30% margin
+Cat. 09  Electrical Systems         — anchor, 20–30% margin
+Cat. 10  Lighting Systems           — premium, 30–45% margin
+Cat. 11  Waterproofing & Insulation — anchor, 20–35% margin
+Cat. 12  Construction Chemicals     — premium/repeat, 22–40% margin
+Cat. 13  Solar & Green Tech         — growth, 25–45% margin
+Cat. 14  Doors Hardware & Joinery   — universal, 25–45% margin
+Cat. 15  Wood Timber & Panels       — fit-out, 20–40% margin
+```
+
+**Category slugs for routing** (use these exactly — do not invent alternatives):
+```
+steel-structural
+aluminium-facades
+cement-clinker
+architectural-glass
+tiles-surfaces
+stone-marble-exterior
+bathroom-sanitary
+plumbing-systems
+electrical-systems
+lighting-systems
+waterproofing-insulation
+construction-chemicals
+solar-green-tech
+doors-hardware-joinery
+wood-timber-panels
+```
+
+**Anchor categories** (volume/infrastructure drivers):
+Steel, Cement, Plumbing, Electrical, Waterproofing
+
+**Premium categories** (margin/fit-out drivers):
+Stone & Marble, Tiles, Bathroom, Lighting, Glass, Doors, Chemicals
+
+---
+
+## 6. THE 46 FACTORY PARTNERS
+
+All 46 partners live in Sanity CMS (`factoryPartner` schema).
+**Never hardcode factory partner names, cities, or ratings in JSX.**
+Always fetch from Sanity. The list below is reference only for session context.
+
+```
+F01  China Baowu Steel Group        — Shanghai        — Cat. 01  ★★★★★
+F02  HBIS Group (Hesteel)           — Shijiazhuang    — Cat. 01  ★★★★★
+F03  Jiangsu Shagang Group          — Zhangjiagang    — Cat. 01  ★★★★★
+F04  Ansteel Group                  — Anshan          — Cat. 01  ★★★★★
+F05  Tianjin Xinyue Steel           — Tianjin         — Cat. 01  ★★★★
+F06  CHALCO                         — Beijing         — Cat. 02  ★★★★★
+F07  China Hongqiao Group           — Zouping         — Cat. 02  ★★★★
+F08  Guangdong Xingfa Aluminium     — Foshan          — Cat. 02  ★★★★★
+F09  Shandong Nanshan Aluminium     — Longkou         — Cat. 02  ★★★★★
+F10  JMA Aluminium                  — Foshan          — Cat. 02  ★★★★★
+F11  CNBM                           — Beijing         — Cat. 03  ★★★★★
+F12  Anhui Conch Cement             — Wuhu            — Cat. 03  ★★★★★
+F13  Huaxin Cement                  — Wuhan           — Cat. 03  ★★★★★
+F14  Xinyi Glass Holdings           — Guangdong       — Cat. 04  ★★★★★
+F15  CSG Holding Co.                — Shenzhen        — Cat. 04  ★★★★
+F16  Luoyang Glass Company          — Luoyang         — Cat. 04  ★★★★
+F17  Marco Polo (Wonderful Ceramics)— Dongguan        — Cat. 05  ★★★★★
+F18  Dongpeng Holdings              — Foshan          — Cat. 05  ★★★★★
+F19  NewPearl Ceramics Group        — Foshan          — Cat. 05  ★★★★★
+F20  Monalisa Group                 — Foshan          — Cat. 05  ★★★★
+F21  Eagle Brand                    — Foshan          — Cat. 05  ★★★
+F43  Stone & Marble Factory Network — Fujian/Shandong — Cat. 06  ★★★★★
+F22  SSWW (Royalking)               — Foshan          — Cat. 07  ★★★★★
+F23  JOMOO Kitchen & Bath           — Nan'an          — Cat. 07  ★★★★★
+F24  Arrow Home Group               — Foshan          — Cat. 07  ★★★★
+F25  Zhejiang Weixing               — Zhejiang        — Cat. 08  ★★★★★
+F26  Lesso Group                    — Foshan          — Cat. 08  ★★★★★
+F27  Rifeng Enterprise Group        — Foshan          — Cat. 08  ★★★★
+F28  Zhejiang Hualong Pipe          — Lishui          — Cat. 08  ★★★★★
+F29  Goody Valve Co.                — Wenzhou         — Cat. 08  ★★★★★
+F30  Chint Group                    — Wenzhou         — Cat. 09  ★★★★★
+F31  Delixi Electric                — Wenzhou         — Cat. 09  ★★★★★
+F32  Tongou Electrical              — Wenzhou         — Cat. 09  ★★★★
+F33  Jiangsu Hengtong Group         — Suzhou          — Cat. 09  ★★★★★
+F34  Zhejiang Yankon Group          — Zhejiang        — Cat. 10  ★★★★★
+F35  NVC Lighting                   — Huizhou         — Cat. 10  ★★★★★
+F36  Zhejiang Klite Lighting        — Jiujiang        — Cat. 10  ★★★★
+F37  Oriental Yuhong                — Beijing         — Cat. 11  ★★★★★
+F38  BNBM                           — Beijing         — Cat. 11  ★★★★★
+F39  Sika China                     — Shanghai        — Cat. 12  ★★★★★
+F40  BASF Construction Chemicals    — Shanghai        — Cat. 12  ★★★★★
+F41  Mapei China                    — Guangzhou       — Cat. 12  ★★★★★
+F42  Sobute New Materials           — Nanjing         — Cat. 12  ★★★★
+F44  Solar Factory Network          — Jiangsu/Zhejiang— Cat. 13  ★★★★★
+F45  Door & Hardware Network        — Guangdong/Zhejiang— Cat. 14 ★★★★★
+F46  Wood & Panel Network           — Guangdong/Jiangsu/Shandong— Cat. 15 ★★★★★
+```
+
+---
+
+## 7. TARGET CORRIDORS
+
+```
+East Africa   — Kenya, Tanzania, Ethiopia, Mozambique, Angola, Rwanda, Uganda, Zambia
+GCC           — Saudi Arabia, UAE, Qatar, Oman, Kuwait
+Indian Ocean  — Mauritius, Seychelles, Maldives, Sri Lanka
+South Asia    — Pakistan, India, Bangladesh
+Europe        — Selected markets
+```
+
+**Corridor-product priority matrix:**
+```
+East Africa:    Cement, Steel, Tiles, Plumbing, Electrical, Waterproofing, Chemicals
+GCC:            Aluminium, Glass, Tiles, Stone, Bathroom, Lighting, Doors, Solar
+Indian Ocean:   Stone & Marble, Tiles, Bathroom, Lighting, Aluminium, Wood (highest margins)
+South Asia:     Steel, Cement, Glass, Electrical, Solar, Plumbing
+Europe:         Tiles, Stone, Glass, Solar, Wood & Panels
+```
+
+**Ideal Client Profiles (ICPs):**
+```
+Infrastructure Developer  — Multi-category bulk, East Africa corridor
+MEP Contractor            — Electrical, Plumbing, CPVC fire-rated, GCC corridor
+Hospitality Developer     — Tiles, Stone, Bathroom, Lighting, Facades, GCC + Indian Ocean
+Government / Parastatal   — Certified materials, documentation, KEBS/SASO, East Africa + GCC
+Distribution Partner      — Repeat volume, all corridors
+```
+
+---
+
+## 8. CERTIFICATION STANDARDS
+
+Always fetched from Sanity `certification` schema. Reference only:
+
+```
+SASO       — Saudi Arabia Standards Organisation      — Steel, Aluminium, Cement, Glass, Tiles, Sanitary, Electrical, Lighting, Plumbing
+ESMA       — Emirates Authority for Standardisation  — UAE equivalent of SASO
+KEBS       — Kenya Bureau of Standards               — East Africa
+CE         — European Conformity                     — EU + GCC often accepts
+IEC        — International Electrotechnical Commission— Electrical, Solar
+GSO        — Gulf Standards Organisation             — GCC collective standard
+ASTM       — American Society for Testing & Materials— Stone, Glass, Waterproofing
+EN         — European Norm                           — Structural, Glass, Tiles
+UL/FM      — Underwriters Lab / Factory Mutual       — Fire-rated doors, CPVC sprinkler pipe
+BS 476     — British Standard fire resistance        — Fire doors, East Africa specs
+```
+
+**Pre-shipment inspection partners:** SGS · Bureau Veritas (specified per order)
+
+---
+
+## 9. RFQ FORM — THE COMMERCIAL CORE
+
+### The 7 required fields — NEVER remove any:
+
+```
+1. categories        — multi-select, all 15 categories
+2. quantity + unit   — text + unit select (tonnes/sqm/cartons/containers/units/other)
+3. destinationPort   — text, placeholder "e.g. Mombasa, Jebel Ali, Port Louis"
+4. certifications    — multi-select (SASO, ESMA, KEBS, CE, IEC, Other)
+5. timeline          — select (Urgent <4wk, 4–8wk, 8–16wk, 6+ months)
+6. incoterm          — select (FOB, CFR, CIF, DDP)
+7. paymentPreference — select (LC at sight, TT advance, Open account, Other)
+```
+
+### Additional contact fields:
+```
+fullName     — required
+company      — required
+email        — required, validated
+whatsapp     — optional, +country code format
+country      — select
+role         — select (Developer/Contractor/MEP/Distributor/Government/Other)
+notes        — textarea, optional
+fileUpload   — BOQ/spec file, .pdf .xlsx .docx, max 10MB
+```
+
+### Submission routing — ALL THREE must fire on every submission:
+```
+1. Formspree     — FORMSPREE_ENDPOINT env var
+2. HubSpot       — HUBSPOT_API_KEY env var — creates Contact + Deal
+3. Supabase      — SUPABASE_URL + SUPABASE_ANON_KEY — inserts to rfq_submissions table
+```
+
+### Response commitments displayed to buyer:
+- Acknowledgement: within 24 hours
+- Indicative quotation: within 5 business days for standard enquiries
+- Standard lead time: 8–14 weeks FOB from order confirmation
+
+---
+
+## 10. TECH STACK
+
+### Core:
+```
+Framework:    Next.js 14 App Router (TypeScript strict mode)
+Styling:      Tailwind CSS with custom config (tokens defined in CLAUDE.md Section 3)
+Components:   shadcn/ui (base components only — all styling overridden to Avelion brand)
+CMS:          Sanity (Sanity-native from Day 1 — no static content arrays in JSX)
+Forms:        Formspree (extend existing endpoint — do not rebuild)
+Validation:   Zod (client-side + server-side on all form inputs)
+Deployment:   Vercel
+```
+
+### Integrations:
+```
+CRM:          HubSpot (RFQ submissions create Contact + Deal)
+Database:     Supabase/PostgreSQL (rfq_submissions table — permanent record)
+Analytics:    Google Analytics 4 via @next/third-parties
+Heatmaps:     Microsoft Clarity
+WhatsApp:     WhatsApp Business link (wa.me pre-filled message)
+```
+
+### Loading strategy:
+```
+Fonts:        next/font/google — subsets: ['latin'], display: 'swap', preload: true
+Images:       next/image only — zero raw <img> tags anywhere
+Scripts:      next/script strategy='afterInteractive' for all third-party scripts
+Analytics:    Never in _document head — always via next/script or @next/third-parties
+```
+
+### Environment variables:
+```bash
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+NEXT_PUBLIC_CLARITY_ID=XXXXXXXXXX
+FORMSPREE_ENDPOINT=https://formspree.io/f/XXXXXXXX
+HUBSPOT_API_KEY=pat-XXXXXXXXX
+SUPABASE_URL=https://XXXXXXXXXX.supabase.co
+SUPABASE_ANON_KEY=XXXXXXXXXX
+NEXT_PUBLIC_SITE_URL=https://www.avelion.mu
+SANITY_PROJECT_ID=XXXXXXXXXX
+SANITY_DATASET=production
+SANITY_API_TOKEN=XXXXXXXXXX
+```
+
+---
+
+## 11. SITE ARCHITECTURE
+
+### Routes:
+```
+/                              — Homepage
+/products                      — Products index (all 15 categories)
+/products/[category]           — Category page (dynamic, 15 routes)
+/products/[category]/[product] — Product page (dynamic)
+/products/search               — Search results with filter sidebar
+/markets                       — Market corridors (5 tabs)
+/certifications                — Standards and compliance
+/factory-network               — 46 factory partners
+/about                         — Company identity and thesis
+/contact                       — Contact form
+/get-a-quote                   — Multi-step RFQ form (primary conversion)
+/thank-you                     — Post-submission confirmation
+```
+
+### Navigation:
+```
+Primary nav:   Products (mega-menu) · Markets · Certifications · Factory Network · About · Contact
+Primary CTA:   Get a Quote → links to /get-a-quote → appears in nav, every page, mobile sticky bar
+Secondary CTA: Submit RFQ → same destination
+Trust strip:   Below navbar on desktop → "Principal Trader · 15 Categories · 46 Factory Partners · One Invoice"
+Mobile:        Sticky bottom bar → WhatsApp icon | Get a Quote (full width) | Phone icon
+```
+
+### CTA minimum count per page type:
+```
+Homepage:         4 CTAs minimum
+Category pages:   4 CTAs minimum
+Products index:   2 CTAs minimum
+Markets:          6 CTAs minimum (one per corridor tab + page-level)
+All other pages:  1 CTA minimum
+/get-a-quote:     0 (user is already on the conversion page)
+```
+
+### Global minimum rule:
+Every page must contain **at least 2 links to /get-a-quote**.
+Site-wide: `grep -r 'get-a-quote' ./app/` should return **25+ occurrences**.
+
+---
+
+## 12. SANITY CMS SCHEMAS
+
+All content lives in Sanity. Zero static data arrays in JSX components.
+
+### Schemas defined in /sanity/schemas/:
+```
+category.ts        — 15 categories
+product.ts         — all products (20 seeded, expandable)
+factoryPartner.ts  — all 46 factory partners
+marketCorridor.ts  — 5 corridors
+certification.ts   — 10+ certification standards
+rfqSubmission.ts   — form submissions (backup record)
+```
+
+### TypeScript interfaces in /types/index.ts:
+All interfaces mirror Sanity schemas exactly. This is the single source of truth.
+Import types from here — never define inline types for content entities.
+
+### Seeding scripts:
+```
+/scripts/seed-factories.ts  — seeds all 46 factory partners
+/scripts/seed-products.ts   — seeds initial 20 products
+```
+
+---
+
+## 13. COMPONENT ARCHITECTURE
+
+### /components/ui/ — base primitives (no business logic):
+```
+primitives.tsx      — Button, Badge, SectionWrapper, Tag
+CTABanner.tsx       — full-width CTA section, variants: 'navy' | 'gold'
+StickyMobileCTA.tsx — fixed bottom bar (mobile only, hidden on /get-a-quote)
+Breadcrumb.tsx      — renders from { label, href }[] array
+```
+
+### /components/layout/:
+```
+Navbar.tsx             — sticky, backdrop-blur on scroll
+ProductsMegaMenu.tsx   — 15 category cards, keyboard accessible
+Footer.tsx             — 4 columns, registration block, legal disclaimer
+```
+
+### /components/products/:
+```
+FilterSidebar.tsx       — client-side filters: category, corridor, certification, type
+SearchInput.tsx         — debounced 300ms, full-screen overlay
+CategoryCard.tsx        — used on /products index and mega-menu
+ProductCard.tsx         — used on category pages and related products
+SpecTable.tsx           — key-value spec display
+CertificationBadges.tsx
+```
+
+### /lib/:
+```
+analytics.ts   — typed GA4 event functions
+metadata.ts    — generatePageMetadata() factory function
+schema.ts      — JSON-LD schema generators
+search.ts      — client-side searchCategories(query, filters)
+performance.ts — IMAGE_SIZES, BLUR_PLACEHOLDER constants
+```
+
+---
+
+## 14. SEO STANDARDS
+
+### Per-page metadata (enforced via /lib/metadata.ts):
+```
+title:       "{Page Title} | Avelion Construction Supply"
+description: Max 155 characters, unique per page
+canonical:   "https://www.avelion.mu{path}"
+og:image:    "/og-default.jpg" (fallback) or page-specific image
+```
+
+### JSON-LD schemas applied:
+```
+Homepage:         Organization
+Category pages:   Product + BreadcrumbList + FAQPage
+Products index:   BreadcrumbList
+Markets:          BreadcrumbList
+```
+
+### Sitemap priorities:
+```
+/                    priority: 1.0, changeFreq: weekly
+/products/[category] priority: 0.9, changeFreq: monthly
+/products            priority: 0.8, changeFreq: monthly
+/markets             priority: 0.7, changeFreq: yearly
+/certifications      priority: 0.7, changeFreq: yearly
+/factory-network     priority: 0.7, changeFreq: yearly
+/about               priority: 0.6, changeFreq: yearly
+/contact             priority: 0.6, changeFreq: yearly
+/get-a-quote         priority: 0.5, changeFreq: yearly
+```
+
+---
+
+## 15. PERFORMANCE TARGETS
+
+```
+Lighthouse Performance:     90+ (homepage, category pages, /get-a-quote)
+Lighthouse Accessibility:   95+
+Lighthouse Best Practices:  95+
+Lighthouse SEO:             95+
+Core Web Vitals LCP:        < 2.5s
+Core Web Vitals CLS:        < 0.1
+Core Web Vitals FID/INP:    < 200ms
+First Load JS (homepage):   < 120kB
+```
+
+### Performance rules:
+- Hero backgrounds: CSS gradients and noise textures — no raster hero images
+- All images: `next/image` with explicit `width`, `height`, `alt`, and `priority` on above-fold
+- Icons: inline SVG components — no icon libraries, no CDN icon requests
+- Fonts: `subsets: ['latin']` only, weights as specified in Section 3
+- Third-party scripts: `strategy='afterInteractive'` — never blocking
+
+### Lighthouse baseline (record actual scores here after each audit):
+```
+Homepage:                 [PENDING — record after Day 16 audit]
+/products:                [PENDING]
+/products/tiles-surfaces: [PENDING]
+/get-a-quote:             [PENDING]
+```
+
+---
+
+## 16. ANALYTICS EVENTS
+
+Typed functions in /lib/analytics.ts. All fire to GA4 via window.gtag.
+
+```typescript
+trackRFQStart(source: string)                              // user clicks Get a Quote
+trackRFQStep(step: 1 | 2 | 3)                             // advances to next step
+trackRFQSubmit(categories: string[], corridor: string)    // successful submission
+trackCategoryView(categorySlug: string)                   // category page loaded
+trackProductView(productSlug: string, category: string)   // product page loaded
+trackCorridorView(corridor: string)                       // markets tab clicked
+trackSearch(query: string, resultsCount: number)          // search executed
+```
+
+### GA4 Conversion goals:
+```
+rfq_submit      — primary conversion event
+rfq_start       — micro-conversion
+category_view   — engagement
+corridor_view   — intent signal
+```
+
+---
+
+## 17. ACCESSIBILITY STANDARDS
+
+- WCAG 2.1 AA compliance minimum
+- Zero axe-core critical violations at all times
+- Focus indicators: visible gold ring on all interactive elements
+- All form inputs: associated `<label>` elements (not just placeholders)
+- Form errors: `aria-live="polite"` container, descriptive error messages
+- Navigation: keyboard accessible, Escape closes mega-menu, arrow keys navigate
+- Images: descriptive alt text on all non-decorative images; `alt=""` on decorative
+- Heading hierarchy: `h1` (one per page) → `h2` → `h3` → `h4`, no skipping
+- Touch targets: minimum 44×44px on mobile
+- Body text on mobile: minimum 16px (prevents iOS auto-zoom)
+
+---
+
+## 18. PROCUREMENT CONTEXT (for copy accuracy)
+
+### Incoterms supported (ICC 2020):
+```
+FOB  — Free On Board          — factory pays to port of loading; buyer arranges freight
+CFR  — Cost and Freight       — Avelion pays freight to destination port
+CIF  — Cost Insurance Freight — Avelion pays freight + insurance
+DDP  — Delivered Duty Paid    — Avelion delivers to buyer's door, all duties paid
+```
+
+### Payment terms:
+```
+LC at sight     — Letter of Credit, payable on document presentation
+TT advance      — Telegraphic Transfer, advance payment
+Open account    — For established clients only, 30-day maximum
+```
+
+### Standard lead times:
+```
+Order confirmation → pre-shipment inspection: 2–4 weeks
+Pre-shipment inspection → FOB loading: 1–2 weeks
+FOB loading → destination port: varies by corridor
+  China → Mombasa:     24–28 days
+  China → Jebel Ali:   18–22 days
+  China → Port Louis:  18–22 days
+  China → Nhava Sheva: 14–18 days
+Total FOB to delivery estimate: 8–14 weeks from order confirmation
+```
+
+### Container specifications:
+```
+20ft FCL: ~25–28 CBM usable / ~18–22T payload
+40ft FCL: ~56–60 CBM usable / ~26–28T payload
+40ft HC:  ~76 CBM usable / ~26–28T payload
+```
+
+### Key terminology in buyer communications:
+```
+RFQ    — Request for Quotation
+BOQ    — Bill of Quantities
+MTC    — Mill Test Certificate (steel)
+COO    — Certificate of Origin
+B/L    — Bill of Lading
+LC     — Letter of Credit
+MEP    — Mechanical, Electrical, Plumbing
+ICP    — Ideal Client Profile
+FCL    — Full Container Load
+LCL    — Less than Container Load
+```
+
+---
+
+## 19. THE MAURITIUS ADVANTAGE
+
+Always accurate in copy — these are Avelion's stated advantages:
+
+```
+Mauritius-UAE CEPA        — Active July 2024. First African country. Preferential Gulf duty access.
+COMESA FTA                — 20 African states including Kenya, Ethiopia. Reduced/zero tariffs on re-exports.
+SADC FTA                  — 16 Southern African states. Zero-tariff gateway.
+AfCFTA                    — 54 African countries, $3.4T GDP.
+India-Mauritius CEPA      — Active 2025. Cross-border national currency transactions.
+USD banking               — Trade finance, Letters of Credit, performance bonds available.
+15% corporate tax         — No capital gains tax. No withholding on dividends.
+Port Louis                — Regular shipping lines: Mombasa, Jeddah, Durban, Colombo.
+UTC+4 timezone            — Overlaps China morning AND Gulf and East Africa business hours.
+Freeport Zone             — Bonded warehouse, re-export without duty option.
+#1 Africa stability 2025  — Lowest jurisdiction risk on the continent.
+```
+
+---
+
+## 20. FINANCIAL CONTEXT (for copy accuracy — not for public pages)
+
+```
+Average FOB value per 40ft container: $35,000–$85,000
+Blended gross margin (conservative):  25%
+High-margin categories (tiles, stone, bathroom): 30–55%
+Anchor categories (steel, cement, plumbing): 8–22%
+
+Year 1 target revenue (conservative): $420K
+Year 2 target revenue (base case):    $1.8M
+Year 3 target revenue (base+):        $5.5M
+```
+
+Note: financial projections are **never published on public-facing pages**.
+They are internal reference for copy tone calibration only.
+
+---
+
+## 21. V0 PROTOTYPE RULE
+
+> **The v0-generated prototype is visual reference only.**
+> Zero code is copied from it into the production codebase.
+> The production build is built fresh from the design system in this file.
+
+If something in the v0 prototype looks good — extract the visual observation,
+encode it as a design principle in this file, and implement it cleanly from scratch.
+
+---
+
+## 22. GIT CONVENTIONS
+
+### Commit message prefixes:
+```
+feat:     new feature or page
+style:    visual/CSS changes only
+perf:     performance improvements
+a11y:     accessibility fixes
+fix:      bug fixes
+chore:    config, tooling, scripts
+content:  copy or content updates
+refactor: code restructure, no behavior change
+```
+
+### Milestone tags:
+```
+v0.1.0              — navigation + layout shell complete
+v0.2.0              — homepage complete
+v0.3.0              — RFQ form verified end-to-end
+v0.5.0              — all 15 category pages complete
+v0.8.0              — all pages complete, SEO installed
+v0.9.0              — performance + accessibility audits passed
+v1.0.0-launch-ready — final QA complete, all checks passed
+```
+
+---
+
+## 23. SESSION LOG
+
+Update this section at the end of every Claude Code session.
+
+```
+[DATE]  [WHAT WAS BUILT / DECIDED]
+------  ---------------------------------------------------------------
+2026-03-26  CLAUDE.md created at project root. Full project memory anchor
+            established covering: company identity, positioning rules,
+            brand tokens, commercial thesis, 15 categories, 46 factory
+            partners, 7 target corridors, RFQ form spec, tech stack,
+            site architecture, Sanity schemas, component architecture,
+            SEO standards, performance targets, analytics events,
+            accessibility standards, procurement context, Mauritius
+            advantage, and session/git conventions.
+
+2026-03-26  Design system foundation committed (v0.1.0 baseline).
+            — Next.js 14 App Router scaffolded (TypeScript strict mode)
+            — tailwind.config.ts: navy/gold/stone tokens + display/body
+              fontFamily + xs/sm/md/lg/xl/2xl/3xl spacing scale
+            — Display font: Cormorant Garamond (weights 400/600/700)
+              loaded via next/font/google, variable --font-display
+            — Body font: DM Sans (weights 400/500/600)
+              loaded via next/font/google, variable --font-body
+            — globals.css: CSS vars --color-navy, --color-gold defined;
+              dark-mode overrides removed (brand does not use dark mode)
+            — components/ui/primitives.tsx: Button (primary/secondary/ghost,
+              sm/md/lg), Badge, SectionWrapper, Tag exported
+            — Build passes: tsc --noEmit clean, next build successful
+            — First Load JS (homepage): 92.6 kB (target <120 kB ✓)
+```
+
+---
+
+## 24. OPEN DECISIONS (update as resolved)
+
+```
+[ ] WhatsApp number — confirm and update contact details in Navbar and Footer
+[ ] Formspree endpoint URL — confirm and add to .env.local
+[ ] HubSpot portal ID and API key — confirm and add to .env.local
+[ ] Supabase project URL and anon key — confirm and add to .env.local
+[ ] GA4 Measurement ID — confirm and add to .env.local
+[ ] Clarity project ID — confirm and add to .env.local
+[ ] Sanity project ID — confirm after Sanity project creation
+[ ] Domain DNS — confirm www.avelion.mu points to Vercel
+[ ] Vercel project created — confirm deployment pipeline active
+[ ] Company registration number — confirm for Footer legal block
+```
+
+---
+
+*Avelion Construction Supply Ltd · Principal Trading Company · Republic of Mauritius*
+*CLAUDE.md v1.0 · March 2026 · Update this file every session*
