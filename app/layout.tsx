@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import StickyMobileCTA from "@/components/ui/StickyMobileCTA";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -19,9 +22,42 @@ const bodyFont = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Avelion Construction Supply",
+  title: {
+    template: "%s | Avelion Construction Supply",
+    default: "Avelion Construction Supply — Principal Trading Company",
+  },
   description:
-    "Avelion is an international construction materials trading company based in Mauritius. We trade as principal — one invoice, one inspection, one relationship.",
+    "Avelion is an international construction materials trading company based in Mauritius. 15 categories, 46 factory partners, one invoice. We trade as principal.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.avelion.mu"
+  ),
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Avelion Construction Supply",
+    title: "Avelion Construction Supply — Principal Trading Company",
+    description:
+      "International construction materials trading company. 15 categories, 46 factory partners, one invoice.",
+    images: [
+      {
+        url: "/og-default.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Avelion Construction Supply — Principal Trading Company",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Avelion Construction Supply",
+    description:
+      "International construction materials trading company based in Mauritius.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -31,7 +67,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
-      <body className="font-body antialiased">{children}</body>
+      {/* pb-16 reserves space for the mobile sticky CTA bar */}
+      <body className="font-body antialiased lg:pb-0 pb-16">
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
+        <StickyMobileCTA />
+      </body>
     </html>
   );
 }

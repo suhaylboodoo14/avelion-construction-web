@@ -755,6 +755,23 @@ Update this section at the end of every Claude Code session.
               sm/md/lg), Badge, SectionWrapper, Tag exported
             — Build passes: tsc --noEmit clean, next build successful
             — First Load JS (homepage): 92.6 kB (target <120 kB ✓)
+
+2026-03-26  Global layout shell, navbar, mega-menu, footer committed.
+            — types/index.ts: CATEGORIES (15), NAV_LINKS, TRUST_STRIP_ITEMS,
+              plus all interfaces (Category, Product, RFQSubmission, etc.)
+              Single source of truth — zero category strings hardcoded elsewhere
+            — components/layout/Navbar.tsx: sticky, backdrop-blur on scroll,
+              border-b border-gold/20 on scroll, desktop logo+nav+CTA,
+              ProductsMegaMenu trigger, mobile hamburger + overlay menu
+            — components/layout/ProductsMegaMenu.tsx: 15 category cards with
+              inline SVG icons, keyboard nav (Escape/arrows), backdrop dismiss
+            — components/layout/Footer.tsx: navy bg, 4 columns (Company/
+              Products/Markets/Trade Info), CTA strip, bottom registration bar
+            — components/ui/StickyMobileCTA.tsx: fixed bottom bar (mobile only),
+              WhatsApp | Get a Quote | Email, hidden on /get-a-quote
+            — app/layout.tsx: metadata title template, OG tags, metadataBase,
+              Navbar + Footer + StickyMobileCTA wired into shell
+            — Build: tsc clean, next build passes, First Load JS 92.6 kB ✓
 ```
 
 ---
