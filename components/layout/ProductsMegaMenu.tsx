@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { CATEGORIES } from "@/types/index";
 
-// Inline SVG icons — one per category. No icon library, no CDN requests.
+// Inline SVG icons — one per category.
 function CategoryIcon({ slug }: { slug: string }) {
   const cls = "h-5 w-5 text-gold flex-shrink-0";
   switch (slug) {
@@ -173,26 +173,30 @@ export default function ProductsMegaMenu({ isOpen, onClose }: ProductsMegaMenuPr
 
   return (
     <>
-      {/* Backdrop */}
       <div
-        className="fixed inset-0 z-40 bg-navy/40 backdrop-blur-sm"
+        className="fixed inset-0 z-40 bg-navy/20 backdrop-blur-sm"
         aria-hidden="true"
         onClick={onClose}
       />
 
-      {/* Panel */}
       <div
         ref={menuRef}
         role="dialog"
         aria-label="Product categories"
-        className="absolute left-0 right-0 top-full z-50 border-t border-gold/20 bg-navy shadow-2xl"
+        className="absolute left-0 right-0 top-full z-50 overflow-hidden border-t border-navy/10 bg-white/95 shadow-2xl backdrop-blur-3xl"
       >
-        <div className="mx-auto max-w-7xl px-6 py-8 lg:px-12">
-          <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-gold/60">
-            All 15 Categories
-          </p>
+        <div className="mx-auto max-w-[1440px] p-12">
+          
+          {/* Header */}
+          <div className="mb-8 flex items-baseline justify-between border-b border-navy/10 pb-4">
+            <h2 className="font-display text-3xl font-bold text-navy">Product Categories</h2>
+            <span className="font-body text-xs font-bold uppercase tracking-widest text-gold text-right block">
+              15 Global Divisions
+            </span>
+          </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {/* 3x5 Grid */}
+          <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
             {CATEGORIES.map((cat, index) => (
               <Link
                 key={cat.slug}
@@ -200,37 +204,50 @@ export default function ProductsMegaMenu({ isOpen, onClose }: ProductsMegaMenuPr
                 ref={(el) => { itemRefs.current[index] = el; }}
                 onClick={onClose}
                 onKeyDown={(e) => handleItemKeyDown(e, index)}
-                className="group flex flex-col gap-2 rounded-lg border border-white/5 bg-white/5 p-4 transition-all hover:border-gold/30 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+                className="group flex cursor-pointer flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
               >
-                <div className="flex items-center gap-2">
+                <div className="mb-2 flex items-center gap-3">
                   <CategoryIcon slug={cat.slug} />
-                  <span className="text-[10px] font-semibold text-gold/50">
-                    {cat.id}
-                  </span>
+                  <h3 className="font-body text-sm font-bold uppercase tracking-tight text-navy transition-colors group-hover:text-gold">
+                    {cat.name}
+                  </h3>
                 </div>
-                <span className="font-body text-sm font-medium leading-tight text-white group-hover:text-gold">
-                  {cat.name}
-                </span>
-                <span className="font-body text-xs text-white/50 leading-tight">
+                <p className="font-body text-[11px] font-medium leading-relaxed text-[#45474C]">
                   {cat.tagline}
-                </span>
-                <span className="mt-auto font-body text-xs text-gold/70 group-hover:text-gold">
-                  Explore →
-                </span>
+                </p>
               </Link>
             ))}
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-            <p className="font-body text-xs text-white/40">
-              All categories traded as principal — one invoice, one inspection, one relationship.
-            </p>
+          {/* Mega Menu Footer */}
+          <div className="mt-12 flex items-center justify-between border-t border-navy/10 pt-8">
+            <div className="flex gap-12">
+              <div className="flex flex-col">
+                <span className="mb-1 font-body text-[10px] font-bold uppercase tracking-widest text-gold">
+                  Stock Availability
+                </span>
+                <span className="font-body text-xs font-semibold text-navy">
+                  94.2% Real-time Inventory
+                </span>
+              </div>
+              <div className="flex flex-col">
+                <span className="mb-1 font-body text-[10px] font-bold uppercase tracking-widest text-gold">
+                  Global Logistics
+                </span>
+                <span className="font-body text-xs font-semibold text-navy">
+                  Ports in 12 Nations
+                </span>
+              </div>
+            </div>
             <Link
               href="/products"
               onClick={onClose}
-              className="font-body text-xs font-semibold text-gold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="group flex items-center gap-2 font-body text-xs font-bold uppercase tracking-widest text-navy transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
             >
-              View all products →
+              View Complete Catalog
+              <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </Link>
           </div>
         </div>

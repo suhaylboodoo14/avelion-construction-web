@@ -772,6 +772,27 @@ Update this section at the end of every Claude Code session.
             — app/layout.tsx: metadata title template, OG tags, metadataBase,
               Navbar + Footer + StickyMobileCTA wired into shell
             — Build: tsc clean, next build passes, First Load JS 92.6 kB ✓
+
+2026-03-27  Homepage built — all 9 sections committed.
+            — app/page.tsx: HeroSection, TrustStrip, WhyAvelion, HowItWorks,
+              CategoriesGrid, CorridorsSection, CertificationsStrip,
+              ProcurementScenarios, FinalCTABanner — in order
+            — Hero: full viewport navy, CSS diagonal texture (no raster),
+              Cormorant Garamond headline, gold accent bar, proof-point row
+            — TrustStrip: 5 signals (Principal Trader / 15 Categories /
+              46 Factory Partners / One Invoice / SGS·BV); 3 visible mobile
+            — WhyAvelion: stone-50 bg, 3 pillars with 72px gold numbers
+            — HowItWorks: white bg, 4-step flow, connecting arrow desktop
+            — CategoriesGrid: navy bg, all 15 categories from CATEGORIES
+              constant (types/index.ts), no hardcoded strings
+            — CorridorsSection: stone-50, 5 corridors with priority matrix
+            — CertificationsStrip: 10 certs, white bg, inline RFQ CTA
+            — ProcurementScenarios: 3 ICP scenarios (Infrastructure Dev /
+              Hospitality Dev / MEP Contractor), navy-800 bg
+            — FinalCTABanner: navy, gold top border, 3 response commitments
+            — Language audit: 0 banned words in buyer-facing copy ✓
+            — Build: tsc clean, First Load JS 96.1 kB (<120 kB target ✓)
+            — Every section contains ≥1 link to /get-a-quote ✓
 ```
 
 ---

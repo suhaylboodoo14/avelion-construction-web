@@ -5,68 +5,55 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { NAV_LINKS, TRUST_STRIP_ITEMS } from "@/types/index";
 import ProductsMegaMenu from "./ProductsMegaMenu";
 
-// ─── Logo ─────────────────────────────────────────────────────────────────────
+// ─── SVG Icons for Drawer Navigation ──────────────────────────────────────────
 
-function AvelionLogo() {
-  return (
-    <Link
-      href="/"
-      className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
-      aria-label="Avelion Construction Supply — home"
-    >
-      {/* Wordmark with gold accent bar */}
-      <span className="flex items-center gap-1.5">
-        <span
-          className="h-5 w-[3px] rounded-full bg-gold"
-          aria-hidden="true"
-        />
-        <span className="font-display text-xl font-semibold tracking-wide text-white">
-          Avelion
-        </span>
-      </span>
-    </Link>
-  );
+function DrawerIcon({ label }: { label: string }) {
+  const cls = "h-5 w-5 flex-shrink-0";
+  switch (label) {
+    case "Products":
+      return (
+        <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+      );
+    case "Markets":
+      return (
+        <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+           <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.91 0-5.642.74-8.03 2.054" />
+        </svg>
+      );
+    case "Certifications":
+      return (
+        <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+           <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+        </svg>
+      );
+    case "About":
+      return (
+        <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      );
+    case "Contact":
+      return (
+        <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+           <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+        </svg>
+      );
+    default:
+      return (
+        <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <circle cx="12" cy="12" r="10" />
+        </svg>
+      );
+  }
 }
-
-// ─── Hamburger icon ───────────────────────────────────────────────────────────
-
-function HamburgerIcon({ isOpen }: { isOpen: boolean }) {
-  return (
-    <svg
-      className="h-6 w-6"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      aria-hidden="true"
-    >
-      {isOpen ? (
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-      ) : (
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-      )}
-    </svg>
-  );
-}
-
-// ─── Navbar ───────────────────────────────────────────────────────────────────
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
 
-  // Scroll detection
-  useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 8);
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Close mega-menu on outside click
   useEffect(() => {
     if (!megaOpen) return;
     function handleClick(e: MouseEvent) {
@@ -78,7 +65,6 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClick);
   }, [megaOpen]);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -87,163 +73,164 @@ export default function Navbar() {
   const closeMega = useCallback(() => setMegaOpen(false), []);
 
   return (
-    <header
-      ref={navRef}
-      className={`sticky top-0 z-50 w-full bg-navy transition-shadow duration-200 ${
-        scrolled ? "shadow-lg" : ""
-      }`}
-    >
-      {/* ── Main nav bar ──────────────────────────────────────────────────── */}
-      <div
-        className={`border-b transition-colors duration-200 ${
-          scrolled ? "border-gold/20 backdrop-blur-md" : "border-transparent"
-        }`}
-      >
-        <nav
-          className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-12"
-          aria-label="Main navigation"
-        >
-          {/* Logo */}
-          <AvelionLogo />
-
-          {/* Desktop nav links */}
-          <ul className="hidden items-center gap-1 lg:flex" role="list">
-            {NAV_LINKS.map((link) => {
-              if (link.label === "Products") {
-                return (
-                  <li key={link.label}>
-                    <button
-                      onClick={() => setMegaOpen((o) => !o)}
-                      aria-expanded={megaOpen}
-                      aria-haspopup="dialog"
-                      aria-controls="products-mega-menu"
-                      className={`flex items-center gap-1 rounded px-3 py-2 font-body text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy ${
-                        megaOpen
-                          ? "text-gold"
-                          : "text-white/80 hover:text-white"
-                      }`}
-                    >
-                      Products
-                      <svg
-                        className={`h-3.5 w-3.5 transition-transform ${megaOpen ? "rotate-180" : ""}`}
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </button>
-                  </li>
-                );
-              }
-              return (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="rounded px-3 py-2 font-body text-sm font-medium text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* Desktop CTA */}
-          <div className="hidden items-center gap-3 lg:flex">
-            <Link
-              href="/get-a-quote"
-              className="inline-flex min-h-[40px] items-center justify-center rounded bg-gold px-5 py-2 font-body text-sm font-semibold text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
-            >
-              Get a Quote
-            </Link>
-          </div>
-
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setMobileOpen((o) => !o)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="flex h-10 w-10 items-center justify-center rounded text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
+    <nav ref={navRef} className="sticky top-0 z-50 flex w-full flex-col">
+      {/* ── Main Shell ──────────────────────────────────────────────────────── */}
+      <div className="flex h-20 w-full items-center justify-between bg-navy px-6 border-b-4 border-gold lg:border-none lg:px-8">
+        
+        {/* Brand Logo */}
+        <div className="flex items-center">
+          <Link
+            href="/"
+            className="font-display text-2xl font-bold uppercase tracking-widest text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            aria-label="Avelion Construction Supply — home"
           >
-            <HamburgerIcon isOpen={mobileOpen} />
-          </button>
-        </nav>
+            Avelion
+          </Link>
+        </div>
+
+        {/* Mobile Hamburger Menu Trigger */}
+        <button
+          onClick={() => setMobileOpen(true)}
+          className="p-2 text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
+          aria-label="Open mobile menu"
+        >
+          <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+             <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+
+        {/* Desktop Navigation Links */}
+        <div className="hidden items-center gap-10 lg:flex">
+          {NAV_LINKS.map((link) => {
+            if (link.label === "Products") {
+              return (
+                <button
+                  key={link.label}
+                  onClick={() => setMegaOpen((o) => !o)}
+                  aria-expanded={megaOpen}
+                  aria-haspopup="dialog"
+                  className={`group flex h-full items-center gap-1 border-b-4 pt-1 font-display font-bold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy ${
+                    megaOpen
+                      ? "border-gold text-gold"
+                      : "border-transparent text-white/90 hover:text-gold"
+                  }`}
+                >
+                  Products
+                  <svg
+                    className={`h-4 w-4 transition-transform ${megaOpen ? "rotate-180 text-gold" : "text-white/60 group-hover:text-gold"}`}
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              );
+            }
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="font-display font-bold tracking-tight text-white/90 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Desktop Trailing Action */}
+        <div className="hidden items-center lg:flex">
+          <Link
+            href="/get-a-quote"
+            className="bg-gold px-8 py-3 font-body text-xs font-bold uppercase tracking-widest text-navy transition-all duration-150 hover:opacity-90 active:scale-[0.99] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+          >
+            Get a Quote
+          </Link>
+        </div>
       </div>
 
-      {/* ── Mega-menu ─────────────────────────────────────────────────────── */}
-      <div id="products-mega-menu" className="relative">
+      {/* ── Metric Bar (Desktop Only) ───────────────────────────────────────── */}
+      <div className="hidden h-8 w-full items-center justify-center bg-gold lg:flex">
+        <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] text-navy">
+          {TRUST_STRIP_ITEMS.join(" · ")}
+        </p>
+      </div>
+
+      {/* ── Mega Menu (Desktop Only) ────────────────────────────────────────── */}
+      <div className="hidden lg:block">
         <ProductsMegaMenu isOpen={megaOpen} onClose={closeMega} />
       </div>
 
-      {/* ── Trust strip — desktop only ─────────────────────────────────────── */}
-      <div className="hidden border-b border-gold/10 bg-navy-800 lg:block">
-        <div className="mx-auto flex max-w-7xl items-center gap-6 px-6 py-1.5 lg:px-12">
-          {TRUST_STRIP_ITEMS.map((item, i) => (
-            <span key={item} className="flex items-center gap-6">
-              <span className="font-body text-[11px] font-medium uppercase tracking-widest text-gold/70">
-                {item}
-              </span>
-              {i < TRUST_STRIP_ITEMS.length - 1 && (
-                <span className="text-gold/30" aria-hidden="true">·</span>
-              )}
-            </span>
-          ))}
+      {/* ── Drawer Overlay (Mobile Only) ────────────────────────────────────── */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-[55] bg-navy/60 backdrop-blur-md lg:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* ── Drawer Menu (Mobile Only) ───────────────────────────────────────── */}
+      <div
+        className={`fixed bottom-0 right-0 top-0 z-[60] flex w-80 flex-col border-l border-gold/20 bg-navy p-8 shadow-2xl transition-transform duration-300 ease-in-out lg:hidden ${
+          mobileOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+        aria-label="Mobile navigation"
+      >
+        <div className="mb-12 flex items-center justify-between">
+          <div>
+            <h2 className="font-display text-xl font-bold text-gold uppercase tracking-widest">
+              Avelion
+            </h2>
+            <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
+              Construction Supply Ltd.
+            </p>
+          </div>
+          <button
+            onClick={() => setMobileOpen(false)}
+            className="text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            aria-label="Close menu"
+          >
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Navigation Links */}
+        <div className="flex flex-col gap-1">
+          {NAV_LINKS.map((link) => {
+            const isActive = link.label === "Products";
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`group flex items-center gap-4 px-4 py-4 font-body text-xs font-bold uppercase tracking-widest transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                  isActive
+                    ? "border-r-4 border-gold bg-navy-800 text-gold"
+                    : "text-white/70 hover:bg-navy-800 hover:text-gold"
+                }`}
+              >
+                <DrawerIcon label={link.label} />
+                <span>{link.label}</span>
+              </Link>
+            )
+          })}
+        </div>
+
+        <div className="mt-auto">
+          <Link
+            href="/get-a-quote"
+            className="flex w-full items-center justify-center border border-gold bg-gradient-to-br from-navy-800 to-black py-4 font-body text-xs font-bold uppercase tracking-[0.2em] text-gold hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            onClick={() => setMobileOpen(false)}
+          >
+            Get a Quote
+          </Link>
         </div>
       </div>
-
-      {/* ── Mobile nav overlay ────────────────────────────────────────────── */}
-      {mobileOpen && (
-        <div className="fixed inset-0 top-16 z-40 overflow-y-auto bg-navy lg:hidden">
-          <nav className="flex flex-col px-6 pb-32 pt-4" aria-label="Mobile navigation">
-            <ul className="flex flex-col divide-y divide-white/10" role="list">
-              {NAV_LINKS.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center py-4 font-body text-base font-medium text-white hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            {/* Mobile CTA block */}
-            <div className="mt-8 flex flex-col gap-3">
-              <Link
-                href="/get-a-quote"
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-[52px] items-center justify-center rounded bg-gold font-body text-base font-semibold text-navy hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                Get a Quote
-              </Link>
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-[52px] items-center justify-center rounded border-2 border-gold font-body text-base font-semibold text-gold hover:bg-gold hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                Contact Us
-              </Link>
-            </div>
-
-            {/* Mobile trust strip */}
-            <div className="mt-8 flex flex-wrap gap-x-4 gap-y-2">
-              {TRUST_STRIP_ITEMS.map((item) => (
-                <span
-                  key={item}
-                  className="font-body text-xs font-medium uppercase tracking-wider text-gold/50"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </nav>
-        </div>
-      )}
-    </header>
+    </nav>
   );
 }
