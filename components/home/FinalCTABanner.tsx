@@ -6,75 +6,89 @@ export default function FinalCTABanner() {
       className="relative overflow-hidden bg-navy py-24 lg:py-32"
       aria-labelledby="final-cta-heading"
     >
-      {/* Background accent — gold diagonal */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        aria-hidden="true"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(135deg, #D4A855 0px, #D4A855 1px, transparent 1px, transparent 64px)",
-        }}
-      />
-
       {/* Gold top border */}
       <div className="absolute inset-x-0 top-0 h-[3px] bg-gold" aria-hidden="true" />
 
+      {/* Subtle diagonal repeat */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.03]"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(135deg, #D4A855 0px, #D4A855 1px, transparent 1px, transparent 72px)",
+        }}
+      />
+
       <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-4xl text-center">
           {/* Eyebrow */}
-          <p className="mb-6 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold/70">
-            Ready to trade
+          <p className="mb-6 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold/60">
+            Start your enquiry today
           </p>
 
-          {/* Headline */}
+          {/* Headline — Cormorant Garamond */}
           <h2
             id="final-cta-heading"
-            className="font-display text-4xl font-bold leading-tight text-white lg:text-6xl"
+            className="font-display text-5xl font-bold leading-[1.05] text-white lg:text-7xl"
           >
-            One enquiry. One relationship. One invoice.
+            One Invoice.
+            <br />
+            One Inspection.
+            <br />
+            One Relationship.
           </h2>
 
-          {/* Supporting copy */}
-          <p className="mx-auto mt-6 max-w-xl font-body text-base leading-relaxed text-white/60 lg:text-lg">
-            Submit your RFQ today. Avelion will send an indicative quotation
-            within 5 business days. All currencies in USD. All Incoterms follow
-            ICC 2020.
+          {/* Gold subtext */}
+          <p className="mt-6 font-body text-lg font-medium text-gold lg:text-xl">
+            15 categories · 46 factory partners · Factory-gate pricing.
           </p>
 
-          {/* Commitments */}
-          <ul className="my-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
+          {/* Supporting copy */}
+          <p className="mx-auto mt-4 max-w-xl font-body text-base leading-relaxed text-white/50">
+            Avelion contracts as principal on every transaction — you deal with
+            one company, sign one contract, and receive one invoice, regardless
+            of how many product categories your project requires.
+          </p>
+
+          {/* Response commitments */}
+          <ul className="my-10 flex flex-wrap justify-center gap-x-8 gap-y-2">
             {[
               "Acknowledgement within 24 hours",
               "Indicative quotation in 5 business days",
-              "Standard lead time: 8–14 weeks FOB",
+              "8–14 weeks standard FOB lead time",
+              "SGS · Bureau Veritas inspection",
             ].map((item) => (
-              <li key={item} className="flex items-center gap-2 font-body text-sm text-white/70">
+              <li key={item} className="flex items-center gap-2 font-body text-sm text-white/60">
                 <span className="text-gold" aria-hidden="true">✓</span>
                 {item}
               </li>
             ))}
           </ul>
 
-          {/* CTAs */}
+          {/* CTA buttons */}
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link
               href="/get-a-quote"
               className="inline-flex min-h-[56px] w-full items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:w-auto"
             >
-              Submit RFQ
+              Get a Quote
             </Link>
             <Link
               href="/contact"
-              className="inline-flex min-h-[56px] w-full items-center justify-center rounded border-2 border-white/20 px-10 font-body text-sm font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:w-auto"
+              className="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded border-2 border-white/20 px-10 font-body text-sm font-semibold text-white transition-colors hover:border-gold/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:w-auto"
             >
-              Contact us directly
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              Download Catalogue
             </Link>
           </div>
 
           {/* Trust line */}
-          <p className="mt-8 font-body text-xs text-white/30">
-            Avelion Construction Supply Ltd · Republic of Mauritius ·{" "}
-            contact@avelion.mu
+          <p className="mt-10 font-body text-xs text-white/25">
+            Avelion Construction Supply Ltd · contact@avelion.mu · Republic of Mauritius
+            <br />
+            All transactions governed by ICC Incoterms 2020 · Prices in USD
           </p>
         </div>
       </div>

@@ -815,6 +815,32 @@ Update this section at the end of every Claude Code session.
             — Build: tsc clean, /get-a-quote First Load JS 120 kB (at limit —
               client-heavy form; acceptable for conversion page)
             — Language audit: 0 banned words ✓
+
+2026-03-27  Homepage feature-complete. Categories grid, corridors, scenarios,
+            final CTA rebuilt. No further homepage changes until polish week.
+            — types/index.ts: added marginRange to Category interface + all 15
+              CATEGORIES entries populated with margin data from CLAUDE.md
+            — lib/sanity/client.ts: conditional Sanity client — null if
+              SANITY_PROJECT_ID not set; isSanityConfigured export
+            — lib/sanity/queries.ts: fetchCategories() — GROQ query with ISR
+              revalidate:3600; falls back to static CATEGORIES on any error
+            — components/icons/CategoryIcon.tsx: shared inline SVG icon for all
+              15 slugs — zero icon library, zero CDN requests
+            — CategoriesGrid: Server Component fetching from Sanity (with
+              static fallback); gold left-border hover; tier badge + margin
+              range per card; 5-col desktop / 2-col mobile
+            — CorridorsSection: Client Component; desktop tabs (gold underline
+              active), mobile accordion (details/button); all 5 corridors with
+              opportunity copy, trade route, priority categories, certifications
+            — ProcurementScenarios: 3 business-plan scenarios (East Africa
+              Infrastructure / GCC Hotel Fit-Out / Indian Ocean Villa);
+              stone-50 bg; FOB value + incoterm + timeline metrics; Avelion
+              delivery role per scenario
+            — FinalCTABanner: Cormorant headline 'One Invoice. One Inspection.
+              One Relationship.'; gold subtext; 4 commitments; Get a Quote +
+              Download Catalogue CTAs
+            — Build: tsc clean, homepage 99.6 kB (<120 kB ✓), language
+              audit 0 violations ✓
 ```
 
 ---

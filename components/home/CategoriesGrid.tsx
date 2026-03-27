@@ -1,34 +1,98 @@
 import Link from "next/link";
-import { CATEGORIES } from "@/types/index";
+import { fetchCategories } from "@/lib/sanity/queries";
+import CategoryIcon from "@/components/icons/CategoryIcon";
+import type { Category } from "@/types/index";
 
-const TIER_LABEL: Record<string, string> = {
-  anchor: "Anchor",
-  premium: "Premium",
-  "anchor+premium": "Anchor · Premium",
-  growth: "Growth",
-  universal: "Universal",
-  "fit-out": "Fit-out",
+const TIER_COLOR: Record<Category["tier"], string> = {
+  anchor:         "border-mid text-dark",
+  premium:        "border-gold/40 text-gold",
+  "anchor+premium": "border-gold/30 text-gold/80",
+  growth:         "border-gold/50 text-gold",
+  universal:      "border-mid text-dark",
+  "fit-out":      "border-mid text-dark",
 };
 
-export default function CategoriesGrid() {
+const TIER_LABEL: Record<Category["tier"], string> = {
+  anchor:         "Anchor",
+  premium:        "Premium",
+  "anchor+premium": "Anchor · Premium",
+  growth:         "Growth",
+  universal:      "Universal",
+  "fit-out":      "Fit-out",
+};
+
+function CategoryCard({ cat }: { cat: Category }) {
+  return (
+    <li>
+      <Link
+        href={`/products/${cat.slug}`}
+        className="group relative flex h-full flex-col gap-4 border-l-2 border-transparent bg-white p-6 shadow-sm ring-1 ring-navy/5 transition-all duration-150 hover:border-l-gold hover:bg-stone-50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+      >
+        {/* Icon + id row */}
+        <div className="flex items-center justify-between">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy/5 text-navy transition-colors group-hover:bg-gold/10 group-hover:text-gold">
+            <CategoryIcon slug={cat.slug} className="h-5 w-5" />
+          </div>
+          <span className="font-body text-[10px] font-bold uppercase tracking-widest text-navy/30">
+            {cat.id}
+          </span>
+        </div>
+
+        {/* Name */}
+        <h3 className="font-body text-sm font-bold leading-tight text-navy transition-colors group-hover:text-gold">
+          {cat.name}
+        </h3>
+
+        {/* Tagline */}
+        <p className="flex-1 font-body text-xs leading-relaxed text-dark">
+          {cat.tagline}
+        </p>
+
+        {/* Footer row: tier badge + margin */}
+        <div className="flex items-center justify-between border-t border-navy/5 pt-3">
+          <span className={`rounded border px-2 py-0.5 font-body text-[9px] font-semibold uppercase tracking-wider ${TIER_COLOR[cat.tier]}`}>
+            {TIER_LABEL[cat.tier]}
+          </span>
+          <span className="font-body text-[10px] font-semibold text-gold/70">
+            {cat.marginRange} margin
+          </span>
+        </div>
+
+        {/* Explore arrow */}
+        <span className="mt-auto flex items-center gap-1 font-body text-xs font-semibold text-navy/40 transition-colors group-hover:text-gold">
+          Explore
+          <svg className="h-3 w-3 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+export default async function CategoriesGrid() {
+  const categories = await fetchCategories();
+
   return (
     <section
       id="categories"
-      className="bg-navy py-24 lg:py-32"
+      className="bg-stone-50 py-24 lg:py-32"
       aria-labelledby="categories-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        {/* Section header */}
+        {/* Header */}
         <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
-            <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold/70">
+            <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
               15 Product Categories
             </p>
             <h2
               id="categories-heading"
-              className="font-display text-4xl font-bold leading-tight text-white lg:text-5xl"
+              className="font-display text-4xl font-bold leading-tight text-navy lg:text-5xl"
             >
-              Every material your project needs. One trading company.
+              Every material your project needs.
+              <br className="hidden sm:block" />
+              One trading relationship.
             </h2>
           </div>
           <Link
@@ -39,51 +103,28 @@ export default function CategoriesGrid() {
           </Link>
         </div>
 
-        {/* Category grid */}
+        {/* 5-col desktop, 2-col mobile grid */}
         <ul
-          className="grid grid-cols-1 gap-px bg-white/5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+          className="grid grid-cols-2 gap-px bg-navy/5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
           role="list"
+          aria-label="Product categories"
         >
-          {CATEGORIES.map((cat) => (
-            <li key={cat.slug} className="bg-navy">
-              <Link
-                href={`/products/${cat.slug}`}
-                className="group flex h-full flex-col gap-3 p-6 transition-colors hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
-              >
-                {/* ID + tier */}
-                <div className="flex items-center justify-between">
-                  <span className="font-body text-[10px] font-bold uppercase tracking-widest text-gold/40">
-                    {cat.id}
-                  </span>
-                  <span className="font-body text-[9px] font-semibold uppercase tracking-wider text-white/20">
-                    {TIER_LABEL[cat.tier]}
-                  </span>
-                </div>
-
-                {/* Name */}
-                <h3 className="font-body text-sm font-semibold leading-tight text-white transition-colors group-hover:text-gold">
-                  {cat.name}
-                </h3>
-
-                {/* Tagline */}
-                <p className="font-body text-xs leading-relaxed text-white/40">
-                  {cat.tagline}
-                </p>
-
-                {/* Explore CTA */}
-                <span className="mt-auto font-body text-xs font-semibold text-gold/50 transition-colors group-hover:text-gold">
-                  Explore →
-                </span>
-              </Link>
-            </li>
+          {categories.map((cat) => (
+            <CategoryCard key={cat.slug} cat={cat} />
           ))}
         </ul>
 
         {/* Bottom CTA */}
-        <div className="mt-12 text-center">
+        <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <Link
+            href="/products"
+            className="inline-flex min-h-[52px] w-full items-center justify-center rounded bg-navy px-10 font-body text-sm font-bold uppercase tracking-widest text-white transition-colors hover:bg-navy-800 active:bg-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:w-auto"
+          >
+            View All 15 Categories
+          </Link>
           <Link
             href="/get-a-quote"
-            className="inline-flex min-h-[52px] items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            className="inline-flex min-h-[52px] w-full items-center justify-center rounded border-2 border-gold px-10 font-body text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:w-auto"
           >
             Get a Multi-Category Quote
           </Link>

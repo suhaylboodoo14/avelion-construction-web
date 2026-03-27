@@ -17,116 +17,28 @@ export interface Category {
   tagline: string;
   /** Margin tier label */
   tier: "anchor" | "premium" | "anchor+premium" | "growth" | "universal" | "fit-out";
+  /** Gross margin range from CLAUDE.md (e.g. "8–20%") */
+  marginRange: string;
 }
 
 /** Static category list — source of truth until Sanity is wired (Day 6+).
  *  NEVER duplicate or redefine elsewhere — import from here. */
 export const CATEGORIES: Category[] = [
-  {
-    id: "01",
-    name: "Steel & Structural",
-    slug: "steel-structural",
-    tagline: "Rebar, I-beams, structural sections",
-    tier: "anchor",
-  },
-  {
-    id: "02",
-    name: "Aluminium & Facades",
-    slug: "aluminium-facades",
-    tagline: "Curtain wall, extrusions, cladding",
-    tier: "premium",
-  },
-  {
-    id: "03",
-    name: "Cement & Clinker",
-    slug: "cement-clinker",
-    tagline: "OPC, blended cements, clinker",
-    tier: "anchor",
-  },
-  {
-    id: "04",
-    name: "Architectural Glass",
-    slug: "architectural-glass",
-    tagline: "Float, tempered, laminated, IGU",
-    tier: "premium",
-  },
-  {
-    id: "05",
-    name: "Tiles & Surfaces",
-    slug: "tiles-surfaces",
-    tagline: "Porcelain, ceramic, large-format",
-    tier: "anchor+premium",
-  },
-  {
-    id: "06",
-    name: "Stone, Marble & Exterior",
-    slug: "stone-marble-exterior",
-    tagline: "Marble, granite, travertine, slate",
-    tier: "premium",
-  },
-  {
-    id: "07",
-    name: "Bathroom & Sanitary",
-    slug: "bathroom-sanitary",
-    tagline: "Sanitaryware, showers, vanities",
-    tier: "premium",
-  },
-  {
-    id: "08",
-    name: "Plumbing Systems",
-    slug: "plumbing-systems",
-    tagline: "PPR, CPVC, valves, fittings",
-    tier: "anchor",
-  },
-  {
-    id: "09",
-    name: "Electrical Systems",
-    slug: "electrical-systems",
-    tagline: "Cable, switchgear, conduit, panels",
-    tier: "anchor",
-  },
-  {
-    id: "10",
-    name: "Lighting Systems",
-    slug: "lighting-systems",
-    tagline: "LED commercial, architectural, smart",
-    tier: "premium",
-  },
-  {
-    id: "11",
-    name: "Waterproofing & Insulation",
-    slug: "waterproofing-insulation",
-    tagline: "Membranes, thermal, acoustic",
-    tier: "anchor",
-  },
-  {
-    id: "12",
-    name: "Construction Chemicals",
-    slug: "construction-chemicals",
-    tagline: "Admixtures, adhesives, grouts, sealants",
-    tier: "anchor+premium",
-  },
-  {
-    id: "13",
-    name: "Solar & Green Tech",
-    slug: "solar-green-tech",
-    tagline: "Panels, inverters, mounting systems",
-    tier: "growth",
-  },
-  {
-    id: "14",
-    name: "Doors, Hardware & Joinery",
-    slug: "doors-hardware-joinery",
-    tagline: "Fire doors, hardware, aluminium frames",
-    tier: "universal",
-  },
-  {
-    id: "15",
-    name: "Wood, Timber & Panels",
-    slug: "wood-timber-panels",
-    tagline: "MDF, plywood, solid timber, HPL",
-    tier: "fit-out",
-  },
+  { id: "01", name: "Steel & Structural",         slug: "steel-structural",         tagline: "Rebar, I-beams, structural sections",         tier: "anchor",       marginRange: "8–20%" },
+  { id: "02", name: "Aluminium & Facades",         slug: "aluminium-facades",         tagline: "Curtain wall, extrusions, cladding",          tier: "premium",      marginRange: "15–30%" },
+  { id: "03", name: "Cement & Clinker",            slug: "cement-clinker",            tagline: "OPC, blended cements, clinker",               tier: "anchor",       marginRange: "12–22%" },
+  { id: "04", name: "Architectural Glass",         slug: "architectural-glass",       tagline: "Float, tempered, laminated, IGU",             tier: "premium",      marginRange: "20–35%" },
+  { id: "05", name: "Tiles & Surfaces",            slug: "tiles-surfaces",            tagline: "Porcelain, ceramic, large-format",            tier: "anchor+premium", marginRange: "25–50%" },
+  { id: "06", name: "Stone, Marble & Exterior",    slug: "stone-marble-exterior",     tagline: "Marble, granite, travertine, slate",          tier: "premium",      marginRange: "30–55%" },
+  { id: "07", name: "Bathroom & Sanitary",         slug: "bathroom-sanitary",         tagline: "Sanitaryware, showers, vanities",             tier: "premium",      marginRange: "30–50%" },
+  { id: "08", name: "Plumbing Systems",            slug: "plumbing-systems",          tagline: "PPR, CPVC, valves, fittings",                 tier: "anchor",       marginRange: "18–30%" },
+  { id: "09", name: "Electrical Systems",          slug: "electrical-systems",        tagline: "Cable, switchgear, conduit, panels",          tier: "anchor",       marginRange: "20–30%" },
+  { id: "10", name: "Lighting Systems",            slug: "lighting-systems",          tagline: "LED commercial, architectural, smart",        tier: "premium",      marginRange: "30–45%" },
+  { id: "11", name: "Waterproofing & Insulation",  slug: "waterproofing-insulation",  tagline: "Membranes, thermal, acoustic",                tier: "anchor",       marginRange: "20–35%" },
+  { id: "12", name: "Construction Chemicals",      slug: "construction-chemicals",    tagline: "Admixtures, adhesives, grouts, sealants",    tier: "anchor+premium", marginRange: "22–40%" },
+  { id: "13", name: "Solar & Green Tech",          slug: "solar-green-tech",          tagline: "Panels, inverters, mounting systems",         tier: "growth",       marginRange: "25–45%" },
+  { id: "14", name: "Doors, Hardware & Joinery",   slug: "doors-hardware-joinery",    tagline: "Fire doors, hardware, aluminium frames",      tier: "universal",    marginRange: "25–45%" },
+  { id: "15", name: "Wood, Timber & Panels",       slug: "wood-timber-panels",        tagline: "MDF, plywood, solid timber, HPL",             tier: "fit-out",      marginRange: "20–40%" },
 ];
 
 // ─── Market corridor ──────────────────────────────────────────────────────────
