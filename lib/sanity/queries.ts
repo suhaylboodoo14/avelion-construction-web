@@ -1,5 +1,5 @@
 import { sanityClient } from "./client";
-import { CATEGORIES, type Category, type FactoryPartner } from "@/types/index";
+import { CATEGORIES, type Category, type FactoryPartner, type Product } from "@/types/index";
 
 // ─── GROQ queries ─────────────────────────────────────────────────────────────
 
@@ -108,5 +108,81 @@ export async function fetchCategoryFactories(categoryId: string): Promise<Factor
   } catch (err) {
     console.warn(`[Sanity] fetchCategoryFactories(${categoryId}) failed:`, err);
     return [];
+  }
+}
+
+// ─── Products ─────────────────────────────────────────────────────────────────
+
+const PRODUCTS_BY_CATEGORY_QUERY = `
+  *[_type == "product" && categorySlug == $categorySlug] | order(name asc) {
+    _id,
+    name,
+    "slug": slug.current,
+    categorySlug,
+    tagline,
+    description,
+    specifications,
+    certifications,
+    factoryPartnerCode,
+    minimumOrderQuantity,
+    leadTimeWeeks,
+    incotermsAvailable
+  }
+`;
+
+const PRODUCT_QUERY = `
+  *[_type == "product" && categorySlug == $categorySlug && slug.current == $slug][0] {
+    _id,
+    name,
+    "slug": slug.current,
+    categorySlug,
+    tagline,
+    description,
+    specifications,
+    certifications,
+    factoryPartnerCode,
+    minimumOrderQuantity,
+    leadTimeWeeks,
+    incotermsAvailable
+  }
+`;
+
+/**
+ * Fetch all products for a given category slug.
+ * Returns empty array if Sanity is not configured.
+ */
+export async function fetchProductsByCategory(categorySlug: string): Promise<Product[]> {
+  if (!sanityClient) return [];
+
+  try {
+    const data = await sanityClient.fetch<Product[]>(
+      PRODUCTS_BY_CATEGORY_QUERY,
+      { categorySlug },
+      { next: { revalidate: 3600 } }
+    );
+    return Array.isArray(data) ? data : [];
+  } catch (err) {
+    console.warn(`[Sanity] fetchProductsByCategory(${categorySlug}) failed:`, err);
+    return [];
+  }
+}
+
+/**
+ * Fetch a single product by category slug + product slug.
+ * Returns null if Sanity is not configured or product not found.
+ */
+export async function fetchProduct(categorySlug: string, slug: string): Promise<Product | null> {
+  if (!sanityClient) return null;
+
+  try {
+    const data = await sanityClient.fetch<Product | null>(
+      PRODUCT_QUERY,
+      { categorySlug, slug },
+      { next: { revalidate: 3600 } }
+    );
+    return data ?? null;
+  } catch (err) {
+    console.warn(`[Sanity] fetchProduct(${categorySlug}/${slug}) failed:`, err);
+    return null;
   }
 }
