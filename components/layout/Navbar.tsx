@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { NAV_LINKS, TRUST_STRIP_ITEMS } from "@/types/index";
 import ProductsMegaMenu from "./ProductsMegaMenu";
+import SearchOverlay from "./SearchOverlay";
 
 // ─── SVG Icons for Drawer Navigation ──────────────────────────────────────────
 
@@ -52,6 +53,7 @@ function DrawerIcon({ label }: { label: string }) {
 export default function Navbar() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -88,16 +90,27 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile Hamburger Menu Trigger */}
-        <button
-          onClick={() => setMobileOpen(true)}
-          className="p-2 text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
-          aria-label="Open mobile menu"
-        >
-          <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-             <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-          </svg>
-        </button>
+        {/* Mobile: Search + Hamburger */}
+        <div className="flex items-center gap-1 lg:hidden">
+          <button
+            onClick={() => setSearchOpen(true)}
+            className="p-2 text-white/70 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            aria-label="Open search"
+          >
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </button>
+          <button
+            onClick={() => setMobileOpen(true)}
+            className="p-2 text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            aria-label="Open mobile menu"
+          >
+            <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
 
         {/* Desktop Navigation Links */}
         <div className="hidden items-center gap-10 lg:flex">
@@ -141,7 +154,17 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Trailing Action */}
-        <div className="hidden items-center lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
+          {/* Search icon */}
+          <button
+            onClick={() => setSearchOpen(true)}
+            className="p-2 text-white/60 hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+            aria-label="Search products"
+          >
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </button>
           <Link
             href="/get-a-quote"
             className="bg-gold px-8 py-3 font-body text-xs font-bold uppercase tracking-widest text-navy transition-all duration-150 hover:opacity-90 active:scale-[0.99] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
@@ -162,6 +185,9 @@ export default function Navbar() {
       <div className="hidden lg:block">
         <ProductsMegaMenu isOpen={megaOpen} onClose={closeMega} />
       </div>
+
+      {/* ── Search Overlay (all breakpoints) ──────────────────────────────── */}
+      {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
 
       {/* ── Drawer Overlay (Mobile Only) ────────────────────────────────────── */}
       {mobileOpen && (

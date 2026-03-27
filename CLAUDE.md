@@ -1117,6 +1117,42 @@ Update this section at the end of every Claude Code session.
               About:          2 CTAs ✓
               Contact:        form is the CTA ✓
             — tsc clean, build passes, 31 pages ✓
+
+2026-03-27  Product search, filter sidebar, search overlay in navbar.
+            — lib/search.ts: searchCategories(query, filters) — client-side
+              search against all 15 categories; scoring: exact name 100 /
+              name starts 90 / name contains 80 / tagline 60 / product type 50 /
+              description 40 / cert code 30; filters: categories, corridors,
+              certifications, productTypes; CORRIDOR_CATEGORY_MAP derived from
+              corridors-data.ts priorityCategories; SUGGESTED_CATEGORIES export
+              (8 categories for overlay zero state); EMPTY_FILTERS constant
+            — components/products/SearchInput.tsx: "use client"; debounced 300ms
+              search → top 5 results in ARIA combobox dropdown; arrow key nav;
+              Enter → navigate to category or /products/search?q=; Escape closes;
+              size="overlay" (large) | size="compact" (nav); autoFocus prop;
+              clear button; "See all results for…" footer link
+            — components/products/FilterSidebar.tsx: "use client"; 3 filter
+              groups: Target corridor (5), Product type (anchor/premium with
+              sub-descriptions), Certifications (SASO/ESMA/KEBS/CE/IEC/Other);
+              active filter count badge; "Clear all" button; resultCount display;
+              toggle helper for array state
+            — app/products/search/SearchClient.tsx: "use client"; manages query +
+              filter state; updates URL via router.replace on change; active
+              filter pills (removable); CategoryCard results; EmptyState with RFQ
+              fallback; "Can't find what you need?" RFQ nudge at bottom
+            — app/products/search/page.tsx: Server Component; reads searchParams
+              (q, corridors, certs, types, categories); passes to SearchClient
+              via Suspense; navy hero with breadcrumb + dynamic headline
+            — components/layout/SearchOverlay.tsx: full-screen navy overlay;
+              large SearchInput (autoFocus); 8-card suggested categories grid
+              with CategoryIcon; Quick Links row (products/markets/certs/factory);
+              Escape closes; body overflow locked while open
+            — components/layout/Navbar.tsx: searchOpen state added; desktop:
+              magnifying glass icon button added between nav links and Get a Quote
+              CTA; mobile: search icon added to header alongside hamburger;
+              SearchOverlay rendered conditionally when searchOpen = true
+            — /products/search route: ƒ dynamic (130 kB — client search JS) ✓
+            — Build: 32 pages, tsc clean ✓
 ```
 
 ---
