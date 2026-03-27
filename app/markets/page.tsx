@@ -1,8 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
+import { breadcrumbSchema } from "@/lib/schema";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import MarketsClient from "./MarketsClient";
+
+const bcSchema = breadcrumbSchema([
+  { label: "Home", href: "/" },
+  { label: "Markets" },
+]);
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
@@ -17,6 +23,11 @@ export const metadata: Metadata = generatePageMetadata(
 export default function MarketsPage() {
   return (
     <>
+      {/* JSON-LD BreadcrumbList */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(bcSchema) }}
+      />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section
         className="relative bg-navy overflow-hidden py-20 lg:py-28"

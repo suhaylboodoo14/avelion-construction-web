@@ -1232,6 +1232,25 @@ Update this section at the end of every Claude Code session.
               is redundant for screen readers; h2 already names the section)
             — Build: tsc clean, 32 pages, First Load JS unchanged ✓
             — Language audit: 0 violations ✓
+
+2026-03-27  Full website audit — 4 errors corrected.
+            — ERRORS FOUND AND FIXED:
+              1. lib/analytics.ts was MISSING — created with all 7 GA4 typed
+                 functions from CLAUDE.md §16: trackRFQStart, trackRFQStep,
+                 trackRFQSubmit, trackCategoryView, trackProductView,
+                 trackCorridorView, trackSearch. Guards against SSR.
+              2. GA4 + Clarity not loaded in layout — @next/third-parties
+                 installed; GoogleAnalytics component + Clarity Script added
+                 to app/layout.tsx with strategy="afterInteractive"; both
+                 guarded behind env var checks so build succeeds without keys.
+              3. app/markets/page.tsx missing JSON-LD BreadcrumbList — added
+                 breadcrumbSchema import and <script> tag per CLAUDE.md §14.
+              4. next.config.mjs missing experimental.optimizeCss: true —
+                 restored (critters devDep already present).
+            — .env.local template created with all 13 env vars from CLAUDE.md §10
+              (placeholder values; real keys to be filled per Open Decisions)
+            — Build: tsc clean, 32 pages ✓ · Language audit: 0 violations ✓
+            — NO NEW FEATURES — audit-and-fix only
 ```
 
 ---
