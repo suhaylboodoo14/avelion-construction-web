@@ -1012,6 +1012,43 @@ Update this section at the end of every Claude Code session.
               already has markets + certifications links ✓
             — Build: /markets 104 kB (client JS), /certifications 96.2 kB ✓
             — tsc clean, language audit 0 violations ✓
+
+2026-03-27  About page + Contact page built. Language audit passed.
+            — app/about/page.tsx: 7-section Server Component
+              1. Hero: navy + diagonal texture, identity panel (DL with company
+                 name, jurisdiction, founder, email, website), breadcrumb
+              2. Commercial thesis blockquote: navy-800 bg, Cormorant Garamond
+                 quote — "China has the capacity. Our markets have the demand.
+                 Avelion is the organised, professional, accountable trading
+                 channel between them." + 4 structural reasons
+              3. Principal trader definition: stone-50, 2-col header (label +
+                 explanation) + 4 numbered items (contracts directly / issues
+                 invoice / manages transaction / one counterparty)
+              4. Director statement: white bg, blockquote from Dr. Mohammad
+                 Suhayl Qadr Boodoo, company bio paragraph
+              5. Mauritius advantages: white bg, 6-card grid (Mauritius-UAE CEPA /
+                 COMESA FTA / USD Banking / UTC+4 / 15% Corporate Tax / Port Louis)
+              6. <HowItWorks /> — reused Server Component from homepage
+              7. Closing CTA banner: navy, gold top border, 3 response commitments,
+                 Get a Quote + Contact us CTAs
+            — app/contact/page.tsx: Server Component, imports ContactForm client
+              component
+              · Hero: navy + texture, breadcrumb
+              · Gold RFQ prompt banner: "For procurement enquiries: use the RFQ form →"
+              · Two-column layout (lg:grid-cols-5): ContactForm (lg:col-span-3) +
+                details panel (lg:col-span-2)
+              · Right panel: Contact Details card (navy bg — email/WhatsApp/
+                office/website with inline SVG icons), Response Times table,
+                Prominent RFQ link card (gold/10 bg, gold border, gold CTA button)
+            — app/contact/ContactForm.tsx: "use client" — 4-field form (fullName,
+              company, email, message); posts to NEXT_PUBLIC_CONTACT_FORMSPREE_ENDPOINT;
+              client-side validation; FormState: idle|submitting|success|error;
+              success state shows confirmation + RFQ form link
+            — Language audit: 0 violations in ./app/about/ and ./app/contact/ ✓
+            — tsc clean, build passes ✓
+            — /about 96.2 kB, /contact 99.1 kB (client form JS) ✓
+            — New env var required: NEXT_PUBLIC_CONTACT_FORMSPREE_ENDPOINT
+              (separate from FORMSPREE_ENDPOINT used by RFQ API route)
 ```
 
 ---
@@ -1020,7 +1057,8 @@ Update this section at the end of every Claude Code session.
 
 ```
 [ ] WhatsApp number — confirm and update contact details in Navbar and Footer
-[ ] Formspree endpoint URL — confirm and add to .env.local
+[ ] Formspree endpoint URL — confirm and add to .env.local (RFQ form)
+[ ] NEXT_PUBLIC_CONTACT_FORMSPREE_ENDPOINT — confirm and add to .env.local (contact form)
 [ ] HubSpot portal ID and API key — confirm and add to .env.local
 [ ] Supabase project URL and anon key — confirm and add to .env.local
 [ ] GA4 Measurement ID — confirm and add to .env.local
