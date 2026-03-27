@@ -793,6 +793,28 @@ Update this section at the end of every Claude Code session.
             — Language audit: 0 banned words in buyer-facing copy ✓
             — Build: tsc clean, First Load JS 96.1 kB (<120 kB target ✓)
             — Every section contains ≥1 link to /get-a-quote ✓
+
+2026-03-27  RFQ form built — Formspree + HubSpot + Supabase triple routing.
+            — lib/validations/rfq.ts: Zod v4 schemas (step1/step2/step3 +
+              merged rfqSchema), all constants (ROLES, INCOTERMS, PAYMENT_OPTIONS,
+              QUANTITY_UNITS, TIMELINE_OPTIONS, CERTIFICATION_OPTIONS, COUNTRIES)
+            — app/api/rfq/route.ts: POST handler — Zod server-side validation,
+              concurrent Formspree + HubSpot (Contact + Deal) + Supabase insert;
+              Formspree failure is fatal, HubSpot/Supabase failures are logged
+              but non-blocking; returns { success, submissionId }
+            — app/get-a-quote/RFQForm.tsx: 3-step client form — Step 1 (contact),
+              Step 2 (requirements, all 15 categories from CATEGORIES constant),
+              Step 3 (timeline, notes, file upload); per-step Zod validation
+              before advancing; gold progress bar; navy sidebar with live
+              selected categories + trust signals
+            — app/get-a-quote/page.tsx: navy page header, stone-50 bg
+            — app/thank-you/page.tsx: submission ID display, 3-step next-steps,
+              WhatsApp follow-up with pre-filled reference, product + home links
+            — Zod v4 note: required_error → error param; SafeParseError types
+              avoided — use result.error directly
+            — Build: tsc clean, /get-a-quote First Load JS 120 kB (at limit —
+              client-heavy form; acceptable for conversion page)
+            — Language audit: 0 banned words ✓
 ```
 
 ---
