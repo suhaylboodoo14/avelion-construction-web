@@ -9,7 +9,11 @@ const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "600", "700"],
   variable: "--font-display",
-  display: "swap",
+  // "optional" prevents font-swap from updating the LCP timestamp.
+  // The browser renders text immediately with the size-adjusted fallback; on
+  // subsequent (cached) visits the web font is used within the block period.
+  // This is the correct strategy for a text-based LCP element.
+  display: "optional",
   preload: true,
 });
 

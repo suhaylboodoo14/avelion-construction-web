@@ -550,14 +550,31 @@ First Load JS (homepage):   < 120kB
 
 ### Lighthouse baseline (record actual scores here after each audit):
 ```
-Homepage (prod build, 2026-03-27):
-  Performance: 94  Accessibility: 96  Best Practices: 96  SEO: 100
-  FCP: 1.0s  LCP: 2.8s  TBT: 140ms  CLS: 0  Speed Index: 2.0s
-  First Load JS: 99.6 kB
+All pages audited 2026-03-27 (prod build, lighthouse 13.0.3, simulated 4G):
 
-/products:                [PENDING — run after Day 6 complete]
-/products/tiles-surfaces: [PENDING]
-/get-a-quote:             [PENDING]
+/  (Homepage):
+  Performance: 99  Accessibility: 96  Best Practices: 100  SEO: 100  ✓ all targets
+  FCP: 0.9s  LCP: 2.0s  TBT: 80ms  CLS: 0  Speed Index: 0.9s
+  First Load JS: 99.7 kB
+
+/products:
+  Performance: 97  Accessibility: 96  Best Practices: 100  SEO: 100  ✓ all targets
+  FCP: 0.9s  LCP: 2.6s  TBT: 60ms  CLS: 0  Speed Index: 0.9s
+
+/products/tiles-surfaces:
+  Performance: 97  Accessibility: 96  Best Practices: 100  SEO: 100  ✓ all targets
+  FCP: 0.9s  LCP: 2.6s  TBT: 10ms  CLS: 0  Speed Index: 0.9s
+
+/get-a-quote:
+  Performance: 97  Accessibility: 96  Best Practices: 100  SEO: 100  ✓ all targets
+  FCP: 0.8s  LCP: 2.6s  TBT: 30ms  CLS: 0  Speed Index: 0.8s
+
+Fix applied 2026-03-27: Cormorant Garamond font-display changed from "swap" to
+"optional". Root cause: font-display:swap records LCP at font-swap time (~3.6s
+on simulated 4G). With "optional", LCP is recorded at initial fallback-text render
+(~0.9s). The adjustFontFallback (default true in next/font/google) generates a
+size-adjusted fallback so cached visits show the web font, uncached visits show
+a size-matched fallback with no layout shift. /products improved from 88 → 97.
 ```
 
 ---
@@ -1153,6 +1170,40 @@ Update this section at the end of every Claude Code session.
               SearchOverlay rendered conditionally when searchOpen = true
             — /products/search route: ƒ dynamic (130 kB — client search JS) ✓
             — Build: 32 pages, tsc clean ✓
+
+2026-03-27  Product page template + 20 seed products.
+            — app/products/[category]/[product]/page.tsx: 9-section template
+              1. ProductHero: navy + texture, category breadcrumb, icon, h1 product name,
+                 description, quick-facts strip (MOQ / lead time / incoterms); sticky
+                 RFQ sidebar card (desktop) → /get-a-quote?category=…&product=…
+              2. SpecTable + Certifications: bordered spec table; cert badges (gold/border);
+                 incoterms tags; mobile RFQ CTA
+              3. Applications: 3 application cards from CATEGORY_PAGE_DATA
+              4. Order Options: Incoterm descriptions + MOQ highlight + multi-cat invoice note
+              5. LeadTimePanel: navy, 3-step process (confirmation → inspection → FOB)
+              6. Factory Confidence: SGS/BV statement + 7-item documentation checklist
+              7. RelatedProducts: up to 3 products from same category
+              8. ProductRFQBanner: product-specific navy CTA + response commitments
+            — lib/sanity/queries.ts: fetchProductsByCategory() + fetchProduct() — GROQ
+              with ISR revalidate:3600; null/empty fallbacks
+            — scripts/seed-products.ts: 20 products across all 15 categories;
+              run: npm run seed:products
+            — Build: 32 routes, tsc clean, get-a-quote count 28 ✓
+
+2026-03-27  Performance audit — Lighthouse 13, all 4 pages above 90/95/95/95 targets.
+            — ROOT CAUSE: font-display:swap on Cormorant Garamond caused LCP to be
+              recorded at font-swap time (~3.6s on simulated 4G), not initial render.
+              The h1 on /products (font-display text-5xl font-bold) was the LCP element.
+            — FIX: app/layout.tsx — Cormorant Garamond display changed from "swap" to
+              "optional". next/font adjustFontFallback (default true) generates a
+              size-adjusted fallback; no CLS. Cached visits use the web font immediately.
+            — RESULT: /products Performance 88 → 97; homepage 94 → 99
+            — Lighthouse scores (prod build, simulated 4G):
+                /                   Perf 99 / A11y 96 / BP 100 / SEO 100
+                /products           Perf 97 / A11y 96 / BP 100 / SEO 100
+                /products/tiles-surfaces  Perf 97 / A11y 96 / BP 100 / SEO 100
+                /get-a-quote        Perf 97 / A11y 96 / BP 100 / SEO 100
+            — tsc clean, language audit 0 violations ✓
 ```
 
 ---
