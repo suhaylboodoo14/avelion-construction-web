@@ -842,174 +842,401 @@ const lightingSystems: CategoryPageData = {
 
 const waterproofingInsulation: CategoryPageData = {
   metaDescription:
-    "HDPE membranes, TPO, bituminous waterproofing, thermal insulation, and acoustic panels. KEBS, CE certified. Avelion trades as principal.",
+    "HDPE membranes, TPO, bituminous waterproofing, liquid-applied systems, thermal insulation, and acoustic panels. CE, KEBS, SASO, ASTM certified. Avelion trades as principal.",
   headline: "Waterproofing & Insulation.\nMembrane to Thermal.\nOne Invoice.",
   intro:
-    "Avelion delivers HDPE, TPO, bituminous waterproofing systems, thermal insulation, and acoustic panels for infrastructure and building projects across East Africa and the GCC. We contract as principal and coordinate KEBS and CE certification.",
+    "Avelion delivers the full waterproofing and insulation specification — HDPE and TPO sheet membranes, bituminous systems, liquid-applied coatings, thermal insulation boards, and acoustic panels — for infrastructure and building projects across East Africa, the GCC, and South Asia. We contract as principal, coordinate CE, KEBS, and SASO certification, and manage pre-shipment inspection at Oriental Yuhong and BNBM factories in Beijing.",
   categoryId: "11",
   factoryCount: 2,
   factoryRegions: "Beijing",
   productTypes: [
-    { name: "HDPE & TPO Membranes", description: "High-density polyethylene and thermoplastic polyolefin membranes for basement, roof, and civil waterproofing.", specs: ["1.0 mm – 2.0 mm", "HDPE · TPO · LLDPE", "EN 13967 · ASTM D7176", "Smooth & textured", "UV stabilised"] },
-    { name: "Bituminous Waterproofing", description: "SBS and APP-modified bituminous waterproofing membranes for flat roofs, podiums, and below-grade applications.", specs: ["SBS · APP modified", "3 mm – 5 mm thickness", "EN 13707", "Torch-on & self-adhesive", "Mineral or foil surface"] },
-    { name: "Thermal Insulation Boards (EPS, XPS, PIR)", description: "Expanded polystyrene, extruded polystyrene, and polyisocyanurate insulation boards for roofs, walls, and floors.", specs: ["EPS · XPS · PIR", "20 mm – 200 mm", "EN 13163 / EN 13165", "Lambda value 0.022 – 0.038", "BBA Agrement available"] },
-    { name: "Acoustic Panels", description: "Fibreglass and mineral wool acoustic panels for noise control in commercial, hospitality, and industrial buildings.", specs: ["25 mm – 100 mm", "NRC 0.70 – 0.99", "Class A fire rated", "Fabric wrapped options", "Suspended & direct fix"] },
+    {
+      name: "HDPE & TPO Sheet Membranes",
+      description:
+        "High-density polyethylene and thermoplastic polyolefin sheet membranes for basement, below-grade, reservoir, and civil waterproofing applications.",
+      specs: ["1.0 mm – 2.0 mm", "HDPE · TPO · LLDPE", "EN 13967 · ASTM D7176", "Smooth & textured surface", "UV stabilised, weld-seam jointed"],
+    },
+    {
+      name: "Bituminous Waterproofing Membranes",
+      description:
+        "SBS and APP-modified bituminous waterproofing membranes for flat roofs, podiums, terraces, and below-grade applications. Torch-on and self-adhesive grades.",
+      specs: ["SBS · APP modified", "3 mm – 5 mm thickness", "EN 13707 compliant", "Torch-on & self-adhesive", "Mineral or aluminium foil surface"],
+    },
+    {
+      name: "Liquid-Applied Waterproofing Systems",
+      description:
+        "Single and two-component polyurethane and cementitious liquid waterproofing coatings for wet rooms, roofs, and podium decks. Seamless application around penetrations.",
+      specs: ["1-part PU · 2-part PU · cementitious", "1.5 – 3.0 mm DFT", "Crack-bridging grade", "UV-stable topcoat option", "Approved to EN 14695"],
+    },
+    {
+      name: "Thermal Insulation Boards (EPS / XPS / PIR)",
+      description:
+        "Expanded polystyrene, extruded polystyrene, and polyisocyanurate rigid insulation boards for roofs, walls, floors, and cold-store applications.",
+      specs: ["EPS · XPS · PIR", "20 mm – 200 mm", "EN 13163 / EN 13165", "Lambda 0.022 – 0.038 W/mK", "BBA Agrement available"],
+    },
+    {
+      name: "Acoustic & Mineral Wool Panels",
+      description:
+        "Glass wool and mineral wool acoustic panels and insulation batts for noise control in commercial, hospitality, and industrial buildings.",
+      specs: ["25 mm – 100 mm", "NRC 0.70 – 0.99", "Euroclass A1 / A2 fire rated", "Fabric-wrapped & bare finish", "Suspended & direct-fix systems"],
+    },
   ],
   applications: [
-    { icon: "infrastructure", title: "Infrastructure & Civil Waterproofing", description: "HDPE liner systems for reservoirs, canals, and tunnels. Bituminous membrane for bridge decks and underground car parks." },
-    { icon: "commercial", title: "Commercial Roofing", description: "TPO and SBS membrane systems for flat roof commercial buildings across East Africa and the GCC." },
-    { icon: "hospitality", title: "Hotel & Luxury Residential", description: "Acoustic panels and thermal insulation for premium fit-out — guest room noise control and energy performance compliance." },
+    {
+      icon: "infrastructure",
+      title: "Infrastructure & Civil Waterproofing",
+      description:
+        "HDPE liner systems for water reservoirs, canals, and landfill applications. Bituminous membrane for bridge decks, tunnel linings, and underground car parks across East Africa.",
+    },
+    {
+      icon: "commercial",
+      title: "Commercial & Industrial Roofing",
+      description:
+        "TPO and SBS membrane systems for flat-roof commercial buildings, warehouses, and industrial facilities across East Africa and the GCC. Avelion issues one invoice for membrane, insulation, and adhesive together.",
+    },
+    {
+      icon: "hospitality",
+      title: "Hotel & High-End Residential",
+      description:
+        "Liquid-applied systems for wet rooms and podium decks, acoustic mineral wool for guest-room noise control, and PIR insulation for energy performance compliance on five-star hotel projects.",
+    },
   ],
   certifications: [
-    { code: "CE", name: "European Conformity", jurisdiction: "EU · GCC", note: "EN 13967 (membranes), EN 13163 (EPS), EN 13165 (PIR)" },
-    { code: "KEBS", name: "Kenya Bureau of Standards", jurisdiction: "East Africa", note: "KEBS standards for waterproofing materials" },
-    { code: "ASTM", name: "American Society for Testing & Materials", jurisdiction: "Global", note: "ASTM D7176 (HDPE liner), ASTM D6878 (TPO membrane)" },
+    { code: "CE",   name: "European Conformity",                          jurisdiction: "EU · GCC",     note: "EN 13967 (sheet membranes), EN 13163 (EPS), EN 13165 (PIR), EN 14695 (liquid-applied)" },
+    { code: "KEBS", name: "Kenya Bureau of Standards",                    jurisdiction: "East Africa",  note: "KEBS-approved waterproofing and insulation materials for Kenyan and East African imports" },
+    { code: "SASO", name: "Saudi Arabia Standards Organisation",           jurisdiction: "Saudi Arabia", note: "SASO construction materials standards — coordinated for GCC project specifications" },
+    { code: "ASTM", name: "American Society for Testing & Materials",      jurisdiction: "Global",       note: "ASTM D7176 (HDPE geomembrane), ASTM D6878 (TPO membrane), ASTM E84 (surface burning)" },
   ],
   relatedSlugs: ["construction-chemicals", "steel-structural", "cement-clinker"],
   whyAvelion: {
-    headline: "Waterproofing and insulation as part of the full project package.",
-    para1: "Avelion trades waterproofing and insulation as principal — HDPE membrane, bituminous systems, and thermal insulation on one commercial invoice. For projects ordering waterproofing alongside cement and steel, Avelion consolidates all categories under one multi-category quotation.",
-    para2: "KEBS and CE certification is coordinated pre-shipment. SGS inspection at Beijing factories is managed as standard.",
+    headline: "Full waterproofing specification — sheet to liquid-applied — one invoice.",
+    para1:
+      "Avelion trades waterproofing and insulation as principal — HDPE and TPO membranes, bituminous systems, liquid-applied coatings, thermal insulation boards, and acoustic panels on one commercial invoice. For infrastructure developers and contractors managing separate purchases across membrane, insulation, and construction chemicals, Avelion's consolidated trading model means one counterparty, one pre-shipment inspection, and one Letter of Credit drawn against Avelion.",
+    para2:
+      "CE, KEBS, and SASO certification is coordinated as part of the standard order process. Waterproofing is frequently combined with cement and steel orders — Avelion consolidates the full structural and envelope specification under one multi-category quotation at no incremental logistics cost. SGS or Bureau Veritas inspection is managed at Oriental Yuhong and BNBM factories in Beijing before loading.",
   },
   rfqHeadline: "Request a Waterproofing & Insulation Quotation",
-  rfqSubtext: "Specify membrane type, thickness, area (sqm), insulation board specification, and destination port.",
+  rfqSubtext:
+    "Specify system type (HDPE, TPO, bituminous, liquid-applied), area coverage (sqm), insulation specification (board type, thickness), certification requirements (CE, KEBS, SASO), and destination port. Indicative quotation in 5 business days.",
 };
 
 const constructionChemicals: CategoryPageData = {
   metaDescription:
-    "Admixtures, tile adhesives, epoxy grouts, and sealants from Sika, BASF, Mapei manufacturing in China. SASO, CE certified. Avelion trades as principal.",
-  headline: "Construction Chemicals.\nGlobal Brands. Factory-Gate Pricing.",
+    "Concrete admixtures, tile adhesives, epoxy grouts, sealants, and crystalline waterproofing from Sika, BASF, Mapei China facilities. CE, SASO, KEBS certified. Avelion trades as principal.",
+  headline: "Construction Chemicals.\nGlobal Brands.\nFactory-Gate Pricing.",
   intro:
-    "Avelion delivers admixtures, tile adhesives, epoxy grouts, and sealants for construction projects across East Africa and the GCC. We contract as principal with manufacturers including Sika China, BASF Construction Chemicals, and Mapei China.",
+    "Avelion delivers the full construction chemicals range — concrete admixtures, tile adhesives, epoxy grouts, joint sealants, curing compounds, and crystalline waterproofing systems — for infrastructure and building projects across East Africa and the GCC. We contract as principal with global manufacturers operating from their China facilities, issuing the commercial invoice as exporter of record on every transaction.",
   categoryId: "12",
   factoryCount: 4,
   factoryRegions: "Shanghai, Guangzhou, Nanjing",
   productTypes: [
-    { name: "Concrete Admixtures", description: "High-range water reducers, retarders, accelerators, and shrinkage-reducing admixtures for concrete.", specs: ["HRWR · Retarder · Accelerator", "EN 934-2 · ASTM C494", "Liquid & powder form", "Ready-mix & precast grade", "Dosage 0.5–2% by binder weight"] },
-    { name: "Tile Adhesives & Grouts", description: "C2TE and C2TES1 tile adhesives for large-format porcelain. Epoxy grout for swimming pools and hygienic environments.", specs: ["C2TE · C2TES1 EN 12004", "For large-format up to 3 m²", "Epoxy grout EN 13888", "Pool-grade rated", "20 kg bags"] },
-    { name: "Epoxy & Polyurethane Sealants", description: "Industrial sealants for expansion joints, construction joints, and facade sealing.", specs: ["Two-part epoxy · PU sealant", "Movement capacity ±25%", "Paintable grades", "Chemical-resistant option", "Cartridges & bulk"] },
-    { name: "Curing Compounds & Surface Treatments", description: "Membrane-forming curing compounds and surface hardeners for concrete.", specs: ["EN 934-4 compliant", "Clear & white pigmented", "Loss of water < 40g/m²", "Water-based & solvent-based", "4L–200L packing"] },
+    {
+      name: "Concrete Admixtures",
+      description:
+        "High-range water reducers (HRWR/superplasticisers), retarders, accelerators, shrinkage-reducing admixtures, and corrosion inhibitors for ready-mix, precast, and mass concrete.",
+      specs: ["HRWR · Retarder · Accelerator", "EN 934-2 · ASTM C494", "Liquid & powder form", "Ready-mix & precast grade", "Dosage 0.5–2% by binder weight"],
+    },
+    {
+      name: "Tile Adhesives & Grouts",
+      description:
+        "C2TE and C2TES1 polymer-modified tile adhesives for large-format porcelain and stone. Epoxy grout for swimming pools, food-preparation zones, and hygienic environments.",
+      specs: ["C2TE · C2TES1 EN 12004", "Large-format up to 3 m²", "Epoxy grout EN 13888", "Pool & hygienic grade", "20 kg bags"],
+    },
+    {
+      name: "Epoxy & Polyurethane Sealants",
+      description:
+        "High-performance sealants for expansion joints, construction joints, facade sealing, and industrial flooring. Two-part epoxy and one/two-part polyurethane formulations.",
+      specs: ["Two-part epoxy · 1K & 2K PU", "Movement capacity ±25%", "Paintable & colour-match grades", "Chemical-resistant option", "Cartridges & bulk pail"],
+    },
+    {
+      name: "Curing Compounds & Surface Hardeners",
+      description:
+        "Membrane-forming curing compounds and dry-shake surface hardeners for concrete slabs, industrial floors, and precast elements.",
+      specs: ["EN 934-4 compliant", "Clear & white pigmented", "Water loss < 40 g/m²", "Water-based & solvent-based", "4L – 200L packing"],
+    },
+    {
+      name: "Crystalline & Integral Waterproofing Systems",
+      description:
+        "Crystalline waterproofing additives for concrete mix design, plus topical slurry coatings and penetrating sealers for below-grade and water-retaining structures.",
+      specs: ["Crystalline self-sealing mechanism", "ASTM C1202 permeability test", "Potable water contact rated", "Integral mix admixture", "Brush-applied slurry coat"],
+    },
   ],
   applications: [
-    { icon: "infrastructure", title: "Infrastructure & Civil Works", description: "Admixtures and curing compounds for bridge decks, mass concrete, and precast infrastructure across East Africa." },
-    { icon: "hospitality", title: "Tile & Stone Installation", description: "C2TES1 adhesives and epoxy grouts for large-format porcelain and marble installation in hotel fit-out projects." },
-    { icon: "residential", title: "Mass Residential Construction", description: "High-volume tile adhesives and grouts for government housing programmes across East Africa." },
+    {
+      icon: "infrastructure",
+      title: "Infrastructure & Civil Works",
+      description:
+        "Admixtures, curing compounds, and crystalline waterproofing for bridges, tunnels, water treatment plants, and mass-concrete infrastructure across East Africa. High-volume container-lot delivery coordinated with cement and steel orders.",
+    },
+    {
+      icon: "hospitality",
+      title: "Tile & Stone Installation — Hotel Fit-Out",
+      description:
+        "C2TES1 large-format tile adhesives and epoxy grout for porcelain and marble installation in five-star hotel fit-out projects across the GCC and Indian Ocean. Combined with tiles and stone on one Avelion invoice.",
+    },
+    {
+      icon: "residential",
+      title: "Mass Residential & Government Housing",
+      description:
+        "High-volume tile adhesives, grouts, and admixtures for government housing programmes and large residential developments in East Africa and South Asia. Consistent batch certification and SGS inspection included.",
+    },
   ],
   certifications: [
-    { code: "CE", name: "European Conformity", jurisdiction: "EU · GCC", note: "EN 12004 (tile adhesives), EN 934-2 (admixtures)" },
-    { code: "SASO", name: "Saudi Arabia Standards Organisation", jurisdiction: "Saudi Arabia", note: "SASO construction chemicals standard" },
+    { code: "CE",   name: "European Conformity",                    jurisdiction: "EU · GCC",     note: "EN 12004 (tile adhesives), EN 13888 (grouts), EN 934-2 (admixtures), EN 1504 (concrete repair)" },
+    { code: "SASO", name: "Saudi Arabia Standards Organisation",     jurisdiction: "Saudi Arabia", note: "SASO construction chemicals standards — coordinated for GCC project specifications" },
+    { code: "KEBS", name: "Kenya Bureau of Standards",               jurisdiction: "East Africa",  note: "KEBS-approved construction chemicals for Kenya and East Africa" },
+    { code: "ASTM", name: "American Society for Testing & Materials", jurisdiction: "Global",      note: "ASTM C494 (admixtures), ASTM C1202 (permeability), ASTM E96 (vapour transmission)" },
   ],
   relatedSlugs: ["tiles-surfaces", "waterproofing-insulation", "cement-clinker"],
   whyAvelion: {
-    headline: "Global brands, factory-gate pricing, one invoice.",
-    para1: "Avelion contracts with Sika China, BASF Construction Chemicals, Mapei China, and Sobute as principal trader — issuing the commercial invoice and managing shipment documentation. For projects ordering tiles alongside tile adhesive and grout, Avelion consolidates all on one multi-category quotation.",
-    para2: "CE and SASO certification is coordinated as part of the standard order process. Construction chemicals are frequently added to steel, cement, or tile orders at no incremental logistics cost.",
+    headline: "Global brand formulations. Factory-gate pricing. One invoice.",
+    para1:
+      "Avelion contracts with Sika China, BASF Construction Chemicals, Mapei China, and Sobute New Materials as principal trader — issuing the commercial invoice as exporter of record and managing factory inspection and certification documentation. For projects ordering tiles, stone, or waterproofing alongside construction chemicals, Avelion consolidates all categories under one multi-category quotation, eliminating multiple purchase orders and separate counterparties for chemical products.",
+    para2:
+      "CE and SASO certification is coordinated as part of the standard order process at no additional cost. Construction chemicals are routinely added to steel, cement, tile, or waterproofing orders on a shared container or co-loaded shipment basis — providing factory-gate pricing on global formulations without airfreight or spot-purchase premiums. SGS or Bureau Veritas inspection at Shanghai, Guangzhou, and Nanjing facilities is standard.",
   },
   rfqHeadline: "Request a Construction Chemicals Quotation",
-  rfqSubtext: "Specify admixture or chemical type, approximate quantity, and project type. Indicative quotation in 5 business days.",
+  rfqSubtext:
+    "Specify chemical type (admixture, tile adhesive, grout, sealant, crystalline system), project application, approximate quantity, certification requirements (CE, SASO, KEBS), and destination port. Indicative quotation in 5 business days.",
 };
 
 const solarGreenTech: CategoryPageData = {
   metaDescription:
-    "Monocrystalline solar panels, hybrid inverters, mounting systems, and battery storage from Jiangsu and Zhejiang. CE, IEC certified. Avelion trades as principal.",
+    "Monocrystalline solar panels, string inverters, mounting systems, battery storage, and EV charging from Jiangsu and Zhejiang. IEC, CE, SASO certified. Avelion trades as principal.",
   headline: "Solar & Green Tech.\nIEC Certified.\nFactory-Gate Pricing.",
   intro:
-    "Avelion delivers mono and polycrystalline solar panels, hybrid inverters, roof and ground mounting systems, and lithium battery storage for commercial and government solar projects across East Africa, the GCC, and South Asia.",
+    "Avelion delivers the complete solar system specification — mono PERC and bifacial panels, string and hybrid inverters, aluminium mounting systems, LiFePO4 battery storage, and EV charging infrastructure — for government, commercial, and residential solar projects across East Africa, the GCC, and South Asia. We contract as principal, coordinate IEC, CE, and SASO certification, and issue one commercial invoice for the full solar balance of system.",
   categoryId: "13",
   factoryCount: 1,
   factoryRegions: "Jiangsu, Zhejiang (Solar Factory Network)",
   productTypes: [
-    { name: "Monocrystalline Solar Panels", description: "High-efficiency mono PERC and bifacial panels for commercial and utility-scale installations.", specs: ["400W – 700W+", "Mono PERC · bifacial", "IEC 61215 · IEC 61730", "IP67 junction box", "25-year linear guarantee"] },
-    { name: "String & Hybrid Inverters", description: "On-grid string inverters and hybrid inverters with battery input for commercial solar systems.", specs: ["5 kW – 250 kW", "MPPT efficiency > 99%", "IEC 62109-1 / IEC 62109-2", "WiFi monitoring", "10-year warranty"] },
-    { name: "Mounting & Racking Systems", description: "Aluminium roof mounting and ground mounting systems for residential, commercial, and utility installations.", specs: ["Aluminium 6005-T5", "Roof: pitched & flat", "Ground: fixed & tracking", "Wind load to 60 m/s", "Galvanised steel option"] },
-    { name: "Lithium Battery Storage (LiFePO4)", description: "Lithium iron phosphate battery storage systems for commercial and off-grid solar applications.", specs: ["LiFePO4 chemistry", "5 kWh – 500 kWh", "3000+ cycle life", "BMS included", "IEC 62619 certified"] },
+    {
+      name: "Monocrystalline Solar Panels",
+      description:
+        "High-efficiency mono PERC and bifacial TOPCon solar panels for commercial rooftop, ground-mount, and utility-scale installations. 25-year linear power output guarantee.",
+      specs: ["400W – 700W+", "Mono PERC · TOPCon bifacial", "IEC 61215 · IEC 61730", "IP67 junction box", "25-year linear guarantee"],
+    },
+    {
+      name: "String & Hybrid Inverters",
+      description:
+        "On-grid string inverters and hybrid inverters with integrated battery management for commercial and C&I solar projects. MPPT optimisation and remote monitoring included.",
+      specs: ["5 kW – 250 kW", "MPPT efficiency > 99%", "IEC 62109-1 / -2", "WiFi · RS485 monitoring", "10-year warranty"],
+    },
+    {
+      name: "Mounting & Racking Systems",
+      description:
+        "Aluminium roof mounting systems (pitched and flat) and ground-mount racking for residential, commercial, and utility solar installations. Designed for tropical and high-wind coastal climates.",
+      specs: ["Aluminium 6005-T5", "Pitched & flat roof", "Ground-mount fixed & tracker", "Wind load to 60 m/s", "Anodised finish"],
+    },
+    {
+      name: "Lithium Battery Storage (LiFePO4)",
+      description:
+        "Modular lithium iron phosphate battery energy storage systems for commercial peak-shaving, off-grid, and grid-tied solar-plus-storage applications.",
+      specs: ["LiFePO4 chemistry", "5 kWh – 500 kWh", "3000+ cycle life at 80% DoD", "Active BMS included", "IEC 62619 · UL 9540 certified"],
+    },
+    {
+      name: "EV Charging Infrastructure",
+      description:
+        "AC Type 2 and DC fast-charge EV charging stations for commercial car parks, hotels, and government facilities. Smart charging with load management and energy metering.",
+      specs: ["AC 7.4 kW – 22 kW Type 2", "DC 30 kW – 150 kW CCS/CHAdeMO", "IEC 61851 · OCPP 1.6", "IP54 weatherproof enclosure", "Cloud monitoring & access control"],
+    },
   ],
   applications: [
-    { icon: "government", title: "Government & Utility Solar Projects", description: "Utility-scale solar panel supply for government renewable energy programmes across East Africa and South Asia." },
-    { icon: "commercial", title: "Commercial Rooftop Solar", description: "Panels, inverters, and mounting systems for commercial building rooftop installations in the GCC and Indian Ocean." },
-    { icon: "residential", title: "Residential & Off-Grid Solar", description: "Hybrid systems with battery storage for off-grid and grid-tied residential applications in East Africa." },
+    {
+      icon: "government",
+      title: "Government & Utility Solar Projects",
+      description:
+        "Utility-scale solar panel and mounting system supply for government renewable energy programmes across East Africa and South Asia. IEC 61215 certification and SGS inspection as standard.",
+    },
+    {
+      icon: "commercial",
+      title: "Commercial Rooftop & C&I Solar",
+      description:
+        "Complete C&I solar packages — panels, inverters, mounting, and battery storage — for commercial buildings, hotels, warehouses, and industrial facilities in the GCC and Indian Ocean.",
+    },
+    {
+      icon: "residential",
+      title: "Residential & Off-Grid Solar",
+      description:
+        "Hybrid inverter and LiFePO4 battery storage systems for off-grid and grid-tied residential applications in East Africa. Combined with EV charging infrastructure for green residential developments.",
+    },
   ],
   certifications: [
-    { code: "IEC", name: "International Electrotechnical Commission", jurisdiction: "Global", note: "IEC 61215 (panels), IEC 62109 (inverters), IEC 62619 (battery)" },
-    { code: "CE", name: "European Conformity", jurisdiction: "EU · GCC", note: "Required for European and some GCC solar project specifications" },
+    { code: "IEC",  name: "International Electrotechnical Commission",  jurisdiction: "Global",        note: "IEC 61215 (panels), IEC 62109 (inverters), IEC 62619 (battery), IEC 61851 (EV charging)" },
+    { code: "CE",   name: "European Conformity",                         jurisdiction: "EU · GCC",     note: "Required for European projects and accepted across many GCC solar specifications" },
+    { code: "SASO", name: "Saudi Arabia Standards Organisation",          jurisdiction: "Saudi Arabia", note: "SASO solar equipment standards — coordinated for Saudi Vision 2030 project compliance" },
+    { code: "ESMA", name: "Emirates Authority for Standardisation",       jurisdiction: "UAE",          note: "UAE conformity marking for solar and EV charging equipment" },
   ],
-  relatedSlugs: ["electrical-systems", "architectural-glass", "aluminium-facades"],
+  relatedSlugs: ["electrical-systems", "aluminium-facades", "architectural-glass"],
   whyAvelion: {
-    headline: "Complete solar packages — panels, inverters, mounting, storage.",
-    para1: "Avelion trades solar as principal across the full system — panels, inverters, mounting, and battery storage on one commercial invoice. IEC 61215 and IEC 62109 certification is coordinated as part of the order process.",
-    para2: "For commercial and government solar projects requiring structural, electrical, and solar categories on one project — Avelion consolidates all under one multi-category quotation.",
+    headline: "Complete solar balance of system. Panels to storage. One invoice.",
+    para1:
+      "Avelion trades solar and green technology as principal across the full balance of system — solar panels, inverters, mounting structures, battery storage, and EV charging on one commercial invoice. For government energy programmes and commercial developers ordering the complete solar package, this means one counterparty, one SGS or Bureau Veritas pre-shipment inspection, and one Letter of Credit drawn against Avelion.",
+    para2:
+      "IEC, CE, and SASO certification is coordinated as part of the standard order process. For projects combining solar with electrical systems — the standard MEP+solar package for commercial developments — Avelion consolidates both categories under one multi-category quotation. The Jiangsu and Zhejiang solar factory network gives Avelion direct access to tier-1 panel production capacity, delivering IEC-certified panels at factory-gate pricing to Mombasa, Jebel Ali, Port Louis, and Nhava Sheva.",
   },
   rfqHeadline: "Request a Solar & Green Tech Quotation",
-  rfqSubtext: "Specify panel wattage, quantity, inverter size, battery storage requirement, and mounting type. Indicative quotation in 5 business days.",
+  rfqSubtext:
+    "Specify system type (rooftop, ground-mount, off-grid, utility), panel wattage and quantity, inverter capacity, battery storage requirement (kWh), EV charging points, certification requirements (IEC, SASO, CE), and destination port. Indicative quotation in 5 business days.",
 };
 
 const doorsHardwareJoinery: CategoryPageData = {
   metaDescription:
-    "Fire-rated steel doors, architectural hardware, aluminium frames, and automatic door systems. UL/FM, CE certified. Avelion trades as principal.",
+    "Fire-rated steel doors, timber and composite doors, architectural hardware, aluminium frames, and automatic door systems. UL/FM, BS 476, CE, SASO certified. Avelion trades as principal.",
   headline: "Doors, Hardware & Joinery.\nFire-Rated to Architectural.\nOne Invoice.",
   intro:
-    "Avelion delivers fire-rated steel doors, architectural hardware sets, aluminium door and window frames, and automatic door systems for commercial, hospitality, and residential projects across the GCC and East Africa.",
+    "Avelion delivers the full door and hardware specification — UL/FM-listed fire-rated steel doors, timber and composite internal doors, architectural hardware sets, thermally-broken aluminium frames, and automatic entrance systems — for hotels, hospitals, commercial buildings, and residential developments across the GCC and East Africa. We contract as principal, coordinate UL/FM, BS 476, CE, and SASO certification, and issue one commercial invoice per order.",
   categoryId: "14",
   factoryCount: 1,
   factoryRegions: "Guangdong, Zhejiang (Door & Hardware Network)",
   productTypes: [
-    { name: "Fire-Rated Steel Doors", description: "UL-listed and FM-approved fire-rated steel doors for hotels, hospitals, and commercial buildings. 30, 60, and 90-minute ratings.", specs: ["30 / 60 / 90 min rating", "UL Listed · FM Approved", "BS 476 Part 22", "Panic hardware option", "Powder coat finish"] },
-    { name: "Architectural Hardware Sets", description: "Door handles, locksets, hinges, closers, and exit devices for commercial and hospitality specification.", specs: ["Grade 1 ANSI / BHMA", "SS304 · SS316 · Brass", "Mortise · cylindrical locksets", "Floor spring · overhead closer", "Custom lever & knob design"] },
-    { name: "Aluminium Door & Window Frames", description: "Thermally broken aluminium doors and windows for commercial and residential buildings. Powder coat and anodised finish.", specs: ["Thermally broken", "AAMA 2605 powder coat", "Double / triple glazed", "Tilt-turn · casement · sliding", "Custom RAL colour"] },
-    { name: "Automatic Door Systems", description: "Sliding, swing, and revolving automatic door systems for commercial entrances and hospitals.", specs: ["Sliding · swing · revolving", "Low-energy & full-power", "EN 16005 safety standard", "IP54 drive unit", "Hold-open fire interface"] },
+    {
+      name: "Fire-Rated Steel Door Assemblies",
+      description:
+        "UL-listed and FM-approved fire-rated steel door assemblies for hotels, hospitals, and commercial buildings. 30, 60, and 90-minute ratings with coordinated panic hardware and closers.",
+      specs: ["30 / 60 / 90 min rating", "UL Listed · FM Approved", "BS 476 Part 22", "Panic hardware option", "Powder coat & stainless finish"],
+    },
+    {
+      name: "Timber & Composite Internal Doors",
+      description:
+        "Solid timber, timber veneer, and composite core internal doors for hotel guest rooms, residential developments, and commercial interiors. FSC-certified timber options available.",
+      specs: ["Solid timber · HDF composite core", "MDF · veneer face options", "Pre-hung & pre-finished", "Fire-rated D30/D60 option", "Custom size & glazing panel"],
+    },
+    {
+      name: "Architectural Hardware Sets",
+      description:
+        "Specification-grade door handles, locksets, hinges, floor springs, and overhead closers for commercial and hospitality buildings. Grade 1 security and custom finishing available.",
+      specs: ["Grade 1 ANSI / BHMA", "SS304 · SS316 · Brass", "Mortise · cylindrical locksets", "Floor spring · overhead closer", "Custom lever & knob design"],
+    },
+    {
+      name: "Thermally-Broken Aluminium Frames",
+      description:
+        "Thermally broken aluminium door and window frames for commercial and high-end residential buildings. Double and triple glazed, powder coat and anodised finish, custom RAL colours.",
+      specs: ["Thermally broken extrusion", "AAMA 2605 powder coat", "Double / triple glazed", "Tilt-turn · casement · sliding", "Custom RAL & anodised colour"],
+    },
+    {
+      name: "Automatic Entrance Systems",
+      description:
+        "Sliding, swing, and revolving automatic door systems for commercial entrances, hotels, hospitals, and airports. EN 16005 safety compliance with fire interface and remote management.",
+      specs: ["Sliding · swing · revolving", "Low-energy & full-power", "EN 16005 safety standard", "IP54 drive unit", "Hold-open & fire release interface"],
+    },
   ],
   applications: [
-    { icon: "hospitality", title: "Hotel Fit-Out", description: "Full door and hardware packages for hotel guest rooms, corridors, and public areas — fire doors, locksets, and closers on one invoice." },
-    { icon: "commercial", title: "Commercial & Office Buildings", description: "Architectural hardware and aluminium windows for commercial buildings across the GCC and East Africa." },
-    { icon: "government", title: "Hospitals & Government Buildings", description: "Fire-rated doors and automatic systems for hospitals, government offices, and schools." },
+    {
+      icon: "hospitality",
+      title: "Hotel Fit-Out — Full Door Package",
+      description:
+        "Complete door and hardware packages for five-star hotel projects — fire-rated steel doors for corridors, timber veneer internal doors for guest rooms, and automatic entrance systems for lobbies. All on one Avelion commercial invoice.",
+    },
+    {
+      icon: "government",
+      title: "Hospitals & Government Buildings",
+      description:
+        "UL/FM and BS 476-certified fire-rated door assemblies for hospital and government building specifications in the GCC and East Africa. Avelion coordinates all fire certification documentation as part of the standard order process.",
+    },
+    {
+      icon: "commercial",
+      title: "Commercial & Mixed-Use Developments",
+      description:
+        "Aluminium curtain wall frames, automatic entrance systems, and architectural hardware for commercial offices, retail developments, and mixed-use towers across the GCC.",
+    },
   ],
   certifications: [
-    { code: "UL/FM", name: "Underwriters Lab / Factory Mutual", jurisdiction: "Global fire-rated", note: "UL Listed fire door assemblies — required for hotel and hospital specification" },
-    { code: "CE", name: "European Conformity", jurisdiction: "EU · GCC", note: "EN 16005 (automatic doors), EN 1125 (panic hardware)" },
-    { code: "BS 476", name: "British Standard Fire Resistance", jurisdiction: "East Africa · UK", note: "BS 476 Part 22 fire door certification — common in East African specs" },
+    { code: "UL/FM",  name: "Underwriters Lab / Factory Mutual",       jurisdiction: "Global fire-rated", note: "UL Listed fire door assemblies — required for hotel and hospital specifications worldwide" },
+    { code: "BS 476", name: "British Standard Fire Resistance",         jurisdiction: "East Africa · UK",  note: "BS 476 Part 22 — standard fire door specification for East African projects" },
+    { code: "CE",     name: "European Conformity",                      jurisdiction: "EU · GCC",          note: "EN 16005 (automatic doors), EN 1125 (panic hardware), EN 1634 (fire resistance)" },
+    { code: "SASO",   name: "Saudi Arabia Standards Organisation",       jurisdiction: "Saudi Arabia",      note: "SASO fire door and hardware standards — coordinated for GCC project compliance" },
   ],
-  relatedSlugs: ["aluminium-facades", "lighting-systems", "wood-timber-panels"],
+  relatedSlugs: ["aluminium-facades", "wood-timber-panels", "lighting-systems"],
   whyAvelion: {
-    headline: "Fire-rated doors to architectural hardware — one package.",
-    para1: "Avelion trades doors, hardware, and joinery as principal across the full specification — fire-rated steel doors, architectural hardware sets, aluminium frames, and automatic systems on one commercial invoice. UL/FM and BS 476 certification is coordinated pre-production.",
-    para2: "For hotel fit-out projects ordering doors alongside tiles, bathroom, and lighting — Avelion consolidates all on one multi-category quotation.",
+    headline: "Fire-rated steel doors to architectural hardware — full package, one invoice.",
+    para1:
+      "Avelion trades doors, hardware, and joinery as principal across the full specification — UL/FM fire-rated steel doors, timber and composite internal doors, architectural hardware sets, aluminium frames, and automatic entrance systems on one commercial invoice. For hotel fit-out projects specifying a complete door and hardware package across guest rooms, corridors, and public areas, this means one counterparty, one SGS or Bureau Veritas pre-shipment inspection, and one Letter of Credit drawn against Avelion.",
+    para2:
+      "UL/FM, BS 476, CE, and SASO certification is coordinated pre-production as standard. For hotel projects ordering doors alongside tiles, bathroom, and lighting, Avelion issues one multi-category quotation covering the complete interior package. The Guangdong and Zhejiang door and hardware network gives Avelion access to the full specification range — from basic internal doors to UL-listed fire assemblies — without managing multiple manufacturers.",
   },
   rfqHeadline: "Request a Doors & Hardware Quotation",
-  rfqSubtext: "Specify door type (fire-rated, standard), hardware grade, quantity, and finish preference. Indicative quotation in 5 business days.",
+  rfqSubtext:
+    "Specify door type (fire-rated steel, timber, composite, automatic), hardware grade and finish, frame type (aluminium, steel), quantities, certification requirements (UL/FM, BS 476, SASO), and destination port. Indicative quotation in 5 business days.",
 };
 
 const woodTimberPanels: CategoryPageData = {
   metaDescription:
-    "MDF, plywood, solid timber, HPL, and engineered wood from Guangdong, Jiangsu, and Shandong. CE certified. Avelion trades as principal.",
+    "MDF, structural plywood, solid timber, HPL decorative panels, and acoustic fire-rated boards from Guangdong, Jiangsu, and Shandong. CE, FSC, E0 formaldehyde certified. Avelion trades as principal.",
   headline: "Wood, Timber & Panels.\nEngineered to Solid.\nOne Principal Trader.",
   intro:
-    "Avelion delivers MDF, structural plywood, solid timber, HPL, and engineered wood panels for fit-out and construction projects across the Indian Ocean, GCC, and Europe. We contract as principal and coordinate CE certification.",
+    "Avelion delivers the complete wood, timber, and panel specification — MDF and HDF boards, structural and marine plywood, kiln-dried solid timber, HPL decorative panels, and acoustic fire-rated boards — for interior fit-out and construction projects across the Indian Ocean, GCC, and Europe. We contract as principal, coordinate CE, FSC, and formaldehyde compliance documentation, and issue one commercial invoice per order.",
   categoryId: "15",
   factoryCount: 1,
   factoryRegions: "Guangdong, Jiangsu, Shandong (Wood & Panel Network)",
   productTypes: [
-    { name: "MDF & HDF Boards", description: "Medium-density and high-density fibreboard for furniture, cabinetry, and interior panelling.", specs: ["3 mm – 30 mm", "E0 · E1 formaldehyde", "EN 622", "Moisture-resistant MR grade", "Pre-laminated option"] },
-    { name: "Structural Plywood", description: "Marine-grade and structural plywood for construction, formwork, and marine applications.", specs: ["9 mm – 30 mm", "Marine WBP grade", "EN 314 / BS 1088", "Hardwood face veneer", "F7 / F14 / F17 structural"] },
-    { name: "Solid Timber & Engineered Wood", description: "Kiln-dried solid timber and engineered lumber for structural framing and architectural applications.", specs: ["KD19 moisture content", "C16 / C24 graded", "Glulam & LVL options", "Hardwood & softwood", "FSC-certified option"] },
-    { name: "HPL & Decorative Panels", description: "High-pressure laminate and decorative wall panels for commercial and hospitality interiors.", specs: ["0.6 mm – 12 mm", "EN 438 standard", "1200+ decor options", "Postforming grade", "Exterior grade HPL"] },
+    {
+      name: "MDF & HDF Boards",
+      description:
+        "Medium-density and high-density fibreboard for furniture manufacturing, cabinetry, and interior panelling. E0 and E1 formaldehyde classes, moisture-resistant MR and ultra-light grades available.",
+      specs: ["3 mm – 30 mm", "E0 · E1 formaldehyde class", "EN 622-5 compliant", "MR moisture-resistant grade", "Pre-laminated & raw finish"],
+    },
+    {
+      name: "Structural & Marine Plywood",
+      description:
+        "Marine WBP-grade and structural plywood for construction, concrete formwork, flooring substrate, and marine applications. Hardwood face veneer, boil-proof adhesive bond.",
+      specs: ["9 mm – 30 mm", "Marine WBP · structural grade", "EN 314 / BS 1088", "Hardwood face veneer", "F7 / F14 / F17 structural grading"],
+    },
+    {
+      name: "Solid Timber & Engineered Wood",
+      description:
+        "Kiln-dried solid hardwood and softwood lumber, glulam beams, and LVL engineered lumber for structural framing, joinery, and architectural feature applications.",
+      specs: ["KD19 moisture content", "C16 / C24 structural grading", "Glulam · LVL engineered options", "Hardwood & softwood species", "FSC-certified option available"],
+    },
+    {
+      name: "HPL & Decorative Wall Panels",
+      description:
+        "High-pressure laminate sheets and pre-mounted decorative wall panels for commercial and hospitality interiors. Interior, postforming, and exterior grades. 1200+ decor options.",
+      specs: ["0.6 mm – 12 mm", "EN 438 standard", "1200+ decor & woodgrain patterns", "Postforming & exterior grade", "Fire-rated Euroclass B option"],
+    },
+    {
+      name: "Acoustic & Fire-Rated Timber Panels",
+      description:
+        "Acoustic-rated timber slat panels, perforated MDF acoustic boards, and fire-rated composite panels for noise control and fire compliance in commercial and hospitality buildings.",
+      specs: ["NRC 0.65 – 0.90", "Euroclass B-s1,d0 fire rated", "Timber slat · perforated MDF", "Concealed fixing system", "Custom spacing & veneer options"],
+    },
   ],
   applications: [
-    { icon: "hospitality", title: "Hotel Interior Fit-Out", description: "MDF, HPL, and engineered wood for hotel room joinery, public area cladding, and F&B fitouts in the Indian Ocean and GCC." },
-    { icon: "residential", title: "Residential Furniture & Cabinetry", description: "E0 MDF and pre-laminated panels for residential furniture manufacturing in East Africa and South Asia." },
-    { icon: "commercial", title: "Commercial Interiors & Retail", description: "HPL feature walls, timber cladding, and decorative panels for commercial and retail interior fit-out." },
+    {
+      icon: "hospitality",
+      title: "Hotel Interior Fit-Out",
+      description:
+        "MDF, HPL, solid timber, and acoustic panels for hotel guest-room joinery, public area wall cladding, and F&B interior fit-out across the Indian Ocean and GCC. Avelion combines wood panels with doors and lighting on one multi-category invoice.",
+    },
+    {
+      icon: "residential",
+      title: "Residential Furniture & Cabinetry",
+      description:
+        "E0 MDF, pre-laminated boards, and structural plywood for residential furniture manufacturing and built-in cabinetry programmes in East Africa and South Asia. Container-lot supply with consistent batch certification.",
+    },
+    {
+      icon: "commercial",
+      title: "Commercial Interiors & Retail",
+      description:
+        "HPL feature walls, acoustic timber slat panels, and decorative boards for commercial offices, retail fit-out, and mixed-use developments. Fire-rated panel options for areas requiring Euroclass B compliance.",
+    },
   ],
   certifications: [
-    { code: "CE", name: "European Conformity", jurisdiction: "EU · GCC", note: "EN 622 (MDF), EN 636 (plywood), EN 438 (HPL)" },
-    { code: "EN", name: "European Norm", jurisdiction: "EU · Global", note: "EN 314 (plywood bond), EN 622-5 (MDF)" },
+    { code: "CE",  name: "European Conformity",        jurisdiction: "EU · GCC",    note: "EN 622 (MDF/HDF), EN 636 (plywood), EN 438 (HPL), EN 13986 (wood-based panels)" },
+    { code: "EN",  name: "European Norm",               jurisdiction: "EU · Global", note: "EN 314 (plywood bond), EN 622-5 (MDF), EN 438-2 (HPL performance)" },
+    { code: "FSC", name: "Forest Stewardship Council",  jurisdiction: "Global",      note: "FSC-certified chain-of-custody available for solid timber and plywood on request" },
   ],
-  relatedSlugs: ["doors-hardware-joinery", "lighting-systems", "bathroom-sanitary"],
+  relatedSlugs: ["doors-hardware-joinery", "stone-marble-exterior", "bathroom-sanitary"],
   whyAvelion: {
-    headline: "Complete panel and timber packages for interior fit-out.",
-    para1: "Avelion trades wood, timber, and panels as principal — MDF, plywood, solid timber, and HPL on one commercial invoice. For interior fit-out projects ordering panels alongside doors, lighting, and bathroom, Avelion combines all categories under one quotation.",
-    para2: "CE certification and E0/E1 formaldehyde compliance documentation is coordinated as part of the order process.",
+    headline: "Complete panel and timber package — MDF to solid timber — one invoice.",
+    para1:
+      "Avelion trades wood, timber, and panels as principal — MDF, structural plywood, solid timber, HPL, and acoustic panels on one commercial invoice. For interior fit-out contractors and developers managing separate purchases across panel board, decorative cladding, and structural timber, Avelion's consolidated model means one counterparty, one pre-shipment inspection, and one Letter of Credit covering the full wood specification.",
+    para2:
+      "CE certification and E0/E1 formaldehyde compliance documentation is coordinated as part of the standard order process. For hotel fit-out projects ordering wood panels alongside doors, stone, and bathroom fittings, Avelion issues one multi-category quotation covering the complete interior package. FSC chain-of-custody certification is available for solid timber and plywood on request — relevant for LEED-rated and European-specification projects.",
   },
   rfqHeadline: "Request a Wood & Panels Quotation",
-  rfqSubtext: "Specify board type, thickness, sheet size, finish, and quantity. Indicative quotation in 5 business days.",
+  rfqSubtext:
+    "Specify board type (MDF, plywood, HPL, acoustic panel, solid timber), thickness, sheet size, finish, formaldehyde class (E0/E1), quantity, certification requirements (CE, FSC), and destination port. Indicative quotation in 5 business days.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
