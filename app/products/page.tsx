@@ -219,7 +219,7 @@ export default async function ProductsPage() {
                       <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 text-gold">
                         <CategoryIcon slug={cat.slug} className="h-6 w-6" />
                       </div>
-                      <span className="font-body text-[10px] font-bold uppercase tracking-widest text-white/30">
+                      <span className="font-body text-[10px] font-bold uppercase tracking-widest text-white/50">
                         Cat. {cat.id}
                       </span>
                     </div>

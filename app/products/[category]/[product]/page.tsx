@@ -181,17 +181,17 @@ export default async function ProductPage({ params }: Props) {
               {/* Quick-facts strip */}
               <div className="flex flex-wrap gap-4">
                 <div className="flex items-center gap-2">
-                  <span className="font-body text-xs text-white/40 uppercase tracking-wider">MOQ</span>
+                  <span className="font-body text-xs text-white/60 uppercase tracking-wider">MOQ</span>
                   <span className="font-body text-sm font-semibold text-white">{product.minimumOrderQuantity}</span>
                 </div>
                 <span className="text-white/20" aria-hidden="true">·</span>
                 <div className="flex items-center gap-2">
-                  <span className="font-body text-xs text-white/40 uppercase tracking-wider">Lead time</span>
+                  <span className="font-body text-xs text-white/60 uppercase tracking-wider">Lead time</span>
                   <span className="font-body text-sm font-semibold text-white">{product.leadTimeWeeks} weeks FOB</span>
                 </div>
                 <span className="text-white/20" aria-hidden="true">·</span>
                 <div className="flex items-center gap-2">
-                  <span className="font-body text-xs text-white/40 uppercase tracking-wider">Incoterms</span>
+                  <span className="font-body text-xs text-white/60 uppercase tracking-wider">Incoterms</span>
                   <span className="font-body text-sm font-semibold text-white">{product.incotermsAvailable.join(" · ")}</span>
                 </div>
               </div>
@@ -215,19 +215,19 @@ export default async function ProductPage({ params }: Props) {
 
                 <dl className="flex flex-col gap-3">
                   <div className="flex justify-between">
-                    <dt className="font-body text-xs text-white/40">Lead time</dt>
+                    <dt className="font-body text-xs text-white/60">Lead time</dt>
                     <dd className="font-body text-xs font-semibold text-white">{product.leadTimeWeeks} wks FOB</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="font-body text-xs text-white/40">MOQ</dt>
+                    <dt className="font-body text-xs text-white/60">MOQ</dt>
                     <dd className="font-body text-xs font-semibold text-white text-right max-w-[60%]">{product.minimumOrderQuantity}</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="font-body text-xs text-white/40">Incoterms</dt>
+                    <dt className="font-body text-xs text-white/60">Incoterms</dt>
                     <dd className="font-body text-xs font-semibold text-white">{product.incotermsAvailable.join(" / ")}</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="font-body text-xs text-white/40">Inspection</dt>
+                    <dt className="font-body text-xs text-white/60">Inspection</dt>
                     <dd className="font-body text-xs font-semibold text-white">SGS / Bureau Veritas</dd>
                   </div>
                 </dl>
@@ -541,7 +541,7 @@ export default async function ProductPage({ params }: Props) {
               { label: "Standard lead time",   value: "8–14 weeks FOB" },
             ].map(({ label, value }) => (
               <div key={label} className="text-center">
-                <dt className="font-body text-xs uppercase tracking-wider text-white/40">{label}</dt>
+                <dt className="font-body text-xs uppercase tracking-wider text-white/60">{label}</dt>
                 <dd className="font-body text-sm font-semibold text-white mt-1">{value}</dd>
               </div>
             ))}

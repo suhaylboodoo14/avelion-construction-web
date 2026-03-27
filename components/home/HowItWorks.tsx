@@ -37,7 +37,7 @@ export default function HowItWorks() {
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Section header */}
         <div className="mb-16 max-w-2xl">
-          <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+          <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold" aria-hidden="true">
             How It Works
           </p>
           <h2

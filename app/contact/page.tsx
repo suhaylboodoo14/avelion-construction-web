@@ -117,7 +117,7 @@ export default function ContactPage() {
                       </svg>
                     </span>
                     <div>
-                      <p className="font-body text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1">Email</p>
+                      <p className="font-body text-[10px] font-semibold text-white/60 uppercase tracking-wider mb-1">Email</p>
                       <a
                         href="mailto:contact@avelion.mu"
                         className="font-body text-sm text-white hover:text-gold transition-colors focus-visible:outline-none focus-visible:underline"
@@ -135,7 +135,7 @@ export default function ContactPage() {
                       </svg>
                     </span>
                     <div>
-                      <p className="font-body text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1">WhatsApp</p>
+                      <p className="font-body text-[10px] font-semibold text-white/60 uppercase tracking-wider mb-1">WhatsApp</p>
                       <a
                         href="https://wa.me/message/avelion"
                         target="_blank"
@@ -144,7 +144,7 @@ export default function ContactPage() {
                       >
                         Message us on WhatsApp
                       </a>
-                      <p className="font-body text-xs text-white/40 mt-0.5">
+                      <p className="font-body text-xs text-white/60 mt-0.5">
                         Number confirmed upon company registration
                       </p>
                     </div>
@@ -159,9 +159,9 @@ export default function ContactPage() {
                       </svg>
                     </span>
                     <div>
-                      <p className="font-body text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1">Registered Office</p>
+                      <p className="font-body text-[10px] font-semibold text-white/60 uppercase tracking-wider mb-1">Registered Office</p>
                       <p className="font-body text-sm text-white">Republic of Mauritius</p>
-                      <p className="font-body text-xs text-white/40 mt-0.5">UTC+4 · Overlaps China AM and Gulf/Africa business hours</p>
+                      <p className="font-body text-xs text-white/60 mt-0.5">UTC+4 · Overlaps China AM and Gulf/Africa business hours</p>
                     </div>
                   </div>
 
@@ -173,7 +173,7 @@ export default function ContactPage() {
                       </svg>
                     </span>
                     <div>
-                      <p className="font-body text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1">Website</p>
+                      <p className="font-body text-[10px] font-semibold text-white/60 uppercase tracking-wider mb-1">Website</p>
                       <p className="font-body text-sm text-white">www.avelion.mu</p>
                     </div>
                   </div>

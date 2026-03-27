@@ -94,7 +94,7 @@ export default function Navbar() {
         <div className="flex items-center gap-1 lg:hidden">
           <button
             onClick={() => setSearchOpen(true)}
-            className="p-2 text-white/70 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="p-2.5 text-white/70 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             aria-label="Open search"
           >
             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
@@ -158,7 +158,7 @@ export default function Navbar() {
           {/* Search icon */}
           <button
             onClick={() => setSearchOpen(true)}
-            className="p-2 text-white/60 hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+            className="p-3 text-white/60 hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
             aria-label="Search products"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
@@ -216,7 +216,7 @@ export default function Navbar() {
           </div>
           <button
             onClick={() => setMobileOpen(false)}
-            className="text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="p-2 text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
             aria-label="Close menu"
           >
             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

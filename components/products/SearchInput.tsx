@@ -141,7 +141,7 @@ export default function SearchInput({
           <button
             type="button"
             onClick={() => { setQuery(""); setResults([]); setOpen(false); onQueryChange?.(""); inputRef.current?.focus(); }}
-            className="absolute right-3 text-white/30 hover:text-white/70 focus-visible:outline-none"
+            className="absolute right-2 p-2 text-white/50 hover:text-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
             aria-label="Clear search"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -183,7 +183,7 @@ export default function SearchInput({
                 {/* Match type badge */}
                 <span className="w-2 h-2 rounded-full bg-gold flex-shrink-0" aria-hidden="true" />
                 <span className="flex-1 font-medium">{result.category.name}</span>
-                <span className="text-xs text-white/40">{result.category.tagline}</span>
+                <span className="text-xs text-white/60">{result.category.tagline}</span>
               </Link>
             </li>
           ))}

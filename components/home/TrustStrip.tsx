@@ -69,7 +69,7 @@ export default function TrustStrip() {
                 <p className="font-body text-sm font-semibold text-white">
                   {item.label}
                 </p>
-                <p className="mt-0.5 font-body text-xs text-white/40">
+                <p className="mt-0.5 font-body text-xs text-white/60">
                   {item.sublabel}
                 </p>
               </div>

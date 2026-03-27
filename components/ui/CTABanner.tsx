@@ -109,7 +109,7 @@ export default function CTABanner({
           >
             {COMMITMENTS.map(({ label, value }) => (
               <div key={label} className="text-center">
-                <dt className={`font-body text-xs uppercase tracking-wider ${isNavy ? "text-white/40" : "text-dark"}`}>
+                <dt className={`font-body text-xs uppercase tracking-wider ${isNavy ? "text-white/60" : "text-dark"}`}>
                   {label}
                 </dt>
                 <dd className={`font-body text-sm font-semibold mt-1 ${isNavy ? "text-white" : "text-navy"}`}>

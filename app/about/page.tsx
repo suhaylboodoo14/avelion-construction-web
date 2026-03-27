@@ -151,7 +151,7 @@ export default function AboutPage() {
                   { label: "Website",      value: "www.avelion.mu" },
                 ].map(({ label, value }) => (
                   <div key={label} className="flex gap-4">
-                    <dt className="font-body text-xs font-semibold text-white/40 uppercase tracking-wider w-24 flex-shrink-0 pt-0.5">
+                    <dt className="font-body text-xs font-semibold text-white/60 uppercase tracking-wider w-24 flex-shrink-0 pt-0.5">
                       {label}
                     </dt>
                     <dd className="font-body text-sm text-white/80">{value}</dd>

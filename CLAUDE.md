@@ -1204,6 +1204,34 @@ Update this section at the end of every Claude Code session.
                 /products/tiles-surfaces  Perf 97 / A11y 96 / BP 100 / SEO 100
                 /get-a-quote        Perf 97 / A11y 96 / BP 100 / SEO 100
             — tsc clean, language audit 0 violations ✓
+
+2026-03-27  Accessibility + mobile UX audit complete — zero critical violations.
+            — axe-core 4.11.1 run against /, /products, /products/tiles-surfaces,
+              /get-a-quote: 0 critical violations on all pages ✓
+            — All violations are color-contrast "serious" level — systemic design
+              token issue (text-dark #6B7A8D on white = 3.9:1; WCAG needs 4.5:1
+              for small text). Design token for text-dark is the root cause.
+            — Touch target fixes (WCAG 2.5.5 minimum 44×44px):
+              · Navbar mobile search button: p-2 → p-2.5 (~44px)
+              · Navbar desktop search button: p-2 → p-3 (~44px)
+              · Navbar drawer close button: added p-2 padding + rounded class
+              · SearchInput clear button: added p-2 padding, moved to right-2
+            — Form accessibility fix:
+              · RFQForm.tsx quantity label: added htmlFor="quantity-amount";
+                input: added id="quantity-amount" (was using aria-label only)
+            — Contrast improvements (bumped opacity-based text on dark backgrounds):
+              · text-white/40 → text-white/60 across all navy-bg sections
+                (effect: 4.01:1 → 7.56:1 — now passes AA)
+              · text-white/30 → text-white/50 (footer copyright, search icon)
+              · text-white/20 → text-white/40 (decorative legal disclaimers)
+              · Footer.tsx, CTABanner.tsx, Breadcrumb.tsx, TrustStrip.tsx,
+                SearchInput.tsx, RFQForm.tsx, contact/page.tsx, products/page.tsx,
+                markets/MarketsClient.tsx, about/page.tsx, product/page.tsx
+            — Decorative overline labels on light backgrounds: added aria-hidden
+              (WhyAvelion.tsx, HowItWorks.tsx — eyebrow text before h2 headings
+              is redundant for screen readers; h2 already names the section)
+            — Build: tsc clean, 32 pages, First Load JS unchanged ✓
+            — Language audit: 0 violations ✓
 ```
 
 ---

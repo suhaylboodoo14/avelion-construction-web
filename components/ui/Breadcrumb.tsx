@@ -16,9 +16,9 @@ interface BreadcrumbProps {
  * Renders structured JSON-LD-friendly markup with aria-label and aria-current.
  */
 export default function Breadcrumb({ items, variant = "light" }: BreadcrumbProps) {
-  const baseText  = variant === "dark" ? "text-dark"         : "text-white/40";
-  const linkText  = variant === "dark" ? "text-navy hover:text-gold" : "text-white/60 hover:text-white";
-  const sepText   = variant === "dark" ? "text-mid"          : "text-white/20";
+  const baseText  = variant === "dark" ? "text-dark"         : "text-white/60";
+  const linkText  = variant === "dark" ? "text-navy hover:text-gold" : "text-white/70 hover:text-white";
+  const sepText   = variant === "dark" ? "text-mid"          : "text-white/30";
   const activeText = variant === "dark" ? "text-navy"        : "text-white/80";
 
   return (

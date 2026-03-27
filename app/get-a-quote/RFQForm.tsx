@@ -225,17 +225,17 @@ function Step2({ data, errors, onChange, onMultiToggle }: {
 
       {/* Quantity */}
       <div>
-        <label className={labelCls}>
+        <label htmlFor="quantity-amount" className={labelCls}>
           Quantity <span className="text-gold">*</span>
         </label>
         <div className="flex gap-2">
           <input
+            id="quantity-amount"
             type="text"
             placeholder="e.g. 500"
             value={data.quantity}
             onChange={(e) => onChange("quantity", e.target.value)}
             className={`${inputCls} flex-1`}
-            aria-label="Quantity amount"
             aria-describedby={errors.quantity ? "quantity-error" : undefined}
           />
           <select
@@ -540,7 +540,7 @@ function Sidebar({ currentStep, selectedCategories }: {
           <span className="h-4 w-[3px] rounded-full bg-gold" aria-hidden="true" />
           <span className="font-display text-lg font-semibold text-white">Avelion</span>
         </div>
-        <p className="font-body text-xs text-white/40">
+        <p className="font-body text-xs text-white/60">
           Principal Trading Company · Mauritius
         </p>
       </div>
@@ -559,7 +559,7 @@ function Sidebar({ currentStep, selectedCategories }: {
                   ? "text-white/50 line-through decoration-gold/40"
                   : s.number === currentStep
                   ? "font-semibold text-white"
-                  : "text-white/30"
+                  : "text-white/50"
               }`}
             >
               <span className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
@@ -567,7 +567,7 @@ function Sidebar({ currentStep, selectedCategories }: {
                   ? "bg-gold text-navy"
                   : s.number === currentStep
                   ? "border border-gold text-gold"
-                  : "border border-white/20 text-white/30"
+                  : "border border-white/20 text-white/50"
               }`}>
                 {s.number < currentStep ? "✓" : s.number}
               </span>
@@ -613,7 +613,7 @@ function Sidebar({ currentStep, selectedCategories }: {
         </ul>
       </div>
 
-      <p className="font-body text-xs text-white/20">
+      <p className="font-body text-xs text-white/60">
         All prices in USD · ICC Incoterms 2020
       </p>
     </aside>

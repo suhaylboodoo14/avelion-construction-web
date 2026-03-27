@@ -74,15 +74,15 @@ function CorridorPanel({ corridor }: { corridor: CorridorData }) {
           </p>
           <div className="flex flex-col gap-3 border-t border-white/10 pt-4">
             <div>
-              <p className="font-body text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1">Preferred port</p>
+              <p className="font-body text-[10px] font-semibold text-white/60 uppercase tracking-wider mb-1">Preferred port</p>
               <p className="font-body text-sm text-white">{corridor.tradeRoute.preferredPort}</p>
             </div>
             <div>
-              <p className="font-body text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1">Transit time</p>
+              <p className="font-body text-[10px] font-semibold text-white/60 uppercase tracking-wider mb-1">Transit time</p>
               <p className="font-body text-sm text-white">{corridor.tradeRoute.transitTime}</p>
             </div>
             <div>
-              <p className="font-body text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1">Trade framework</p>
+              <p className="font-body text-[10px] font-semibold text-white/60 uppercase tracking-wider mb-1">Trade framework</p>
               <p className="font-body text-xs text-white/70 leading-relaxed">{corridor.tradeRoute.treatyNote}</p>
             </div>
           </div>

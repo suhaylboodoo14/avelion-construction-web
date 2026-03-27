@@ -160,7 +160,7 @@ export default function Footer() {
                 ["Jurisdiction", "Republic of Mauritius"],
               ].map(([label, value]) => (
                 <li key={label}>
-                  <span className="font-body text-xs font-semibold text-white/40">
+                  <span className="font-body text-xs font-semibold text-white/60">
                     {label}
                   </span>
                   <p className="font-body text-sm text-white/70">{value}</p>
@@ -175,15 +175,15 @@ export default function Footer() {
       <div className="border-t border-white/10 bg-navy-800">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left lg:px-12">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-            <p className="font-body text-xs text-white/30">
+            <p className="font-body text-xs text-white/50">
               © {year} Avelion Construction Supply Ltd. All rights reserved.
             </p>
             <span className="hidden text-white/20 sm:inline" aria-hidden="true">·</span>
-            <p className="font-body text-xs text-white/30">
+            <p className="font-body text-xs text-white/50">
               Incorporated in the Republic of Mauritius · Principal Trading Company
             </p>
           </div>
-          <p className="font-body text-xs text-white/20">
+          <p className="font-body text-xs text-white/50">
             All transactions governed by ICC Incoterms 2020. Prices in USD.
           </p>
         </div>
