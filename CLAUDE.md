@@ -1233,24 +1233,29 @@ Update this section at the end of every Claude Code session.
             — Build: tsc clean, 32 pages, First Load JS unchanged ✓
             — Language audit: 0 violations ✓
 
-2026-03-27  Full website audit — 4 errors corrected.
+2026-03-27  Full website audit — 3 errors corrected.
+            — AUDIT CHECKS PASSED: all 12 routes present, all 23 components
+              present, tsc clean, 0 raw <img> tags, 27 get-a-quote links (≥25),
+              language audit 0 violations, sitemap + robots correct,
+              next.config.mjs correct (experimental.optimizeCss already present),
+              all 15 category slugs correct, JSON-LD present on homepage +
+              products index + all category pages.
             — ERRORS FOUND AND FIXED:
               1. lib/analytics.ts was MISSING — created with all 7 GA4 typed
                  functions from CLAUDE.md §16: trackRFQStart, trackRFQStep,
                  trackRFQSubmit, trackCategoryView, trackProductView,
-                 trackCorridorView, trackSearch. Guards against SSR.
+                 trackCorridorView, trackSearch. SSR-safe (typeof window guard).
               2. GA4 + Clarity not loaded in layout — @next/third-parties
                  installed; GoogleAnalytics component + Clarity Script added
                  to app/layout.tsx with strategy="afterInteractive"; both
-                 guarded behind env var checks so build succeeds without keys.
+                 wrapped in env var checks so build succeeds without keys set.
               3. app/markets/page.tsx missing JSON-LD BreadcrumbList — added
-                 breadcrumbSchema import and <script> tag per CLAUDE.md §14.
-              4. next.config.mjs missing experimental.optimizeCss: true —
-                 restored (critters devDep already present).
-            — .env.local template created with all 13 env vars from CLAUDE.md §10
-              (placeholder values; real keys to be filled per Open Decisions)
+                 breadcrumbSchema import and <script type="application/ld+json">
+                 per CLAUDE.md §14 requirement.
+            — .env.local template created (gitignored, .env*.local in .gitignore)
+              with all 13 env vars from CLAUDE.md §10; placeholder values;
+              real keys to be filled in before deployment.
             — Build: tsc clean, 32 pages ✓ · Language audit: 0 violations ✓
-            — NO NEW FEATURES — audit-and-fix only
 ```
 
 ---
