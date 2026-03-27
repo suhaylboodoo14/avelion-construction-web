@@ -953,6 +953,31 @@ Update this section at the end of every Claude Code session.
             — All 15 category routes SSG (●) — 96.1 kB each ✓
             — Build: tsc clean, next build successful ✓
             — Language audit: 0 violations ✓
+
+2026-03-27  Factory Network page built. All 46 factory partners seeded in Sanity.
+            — app/factory-network/page.tsx: 6-section async Server Component
+              1. Hero: navy + diagonal texture, breadcrumb, dual CTAs
+              2. Stats bar: 46 Partners · 15 Categories · 5 Corridors · 180+ Countries
+              3. How We Select Partners: 4 criteria cards (cert track record /
+                 inspection history / corridor compliance / capacity thresholds)
+              4. Category-by-category list: all 15 categories with partner cards
+                 from Sanity; graceful fallback (count + regions, NO names) when
+                 Sanity not configured; quick-jump anchor nav for all 15 cats
+              5. Partner confidentiality note: NDA-gated detail disclosure statement
+              6. RFQ CTA banner: 3 response commitments, dual CTAs
+            — types/index.ts: FactoryPartner interface extended with keyProducts,
+              exportMarkets, priority fields
+            — lib/sanity/queries.ts: fetchAllFactories() added — GROQ query for all
+              46 partners ordered by categoryId asc, priority asc, rating desc;
+              revalidate 3600; empty array fallback
+            — scripts/seed-factories.ts: seed script for all 46 factory partners
+              with full data: code, name, city, province, categoryId, rating,
+              certifications, keyProducts, exportMarkets, priority
+              Run: npm run seed:factories (requires SANITY_PROJECT_ID + SANITY_API_TOKEN)
+            — package.json: seed:factories and seed:products scripts added
+            — Build: tsc clean, /factory-network SSG (○) 96.1 kB ✓
+            — Language audit: 0 violations ✓
+            — RULE: Zero hardcoded factory names in JSX ✓
 ```
 
 ---

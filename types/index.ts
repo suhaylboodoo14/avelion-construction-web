@@ -62,6 +62,12 @@ export interface FactoryPartner {
   categoryId: string; // e.g. "01"
   rating: 1 | 2 | 3 | 4 | 5;
   certifications: string[];
+  /** Key product types this partner exports */
+  keyProducts?: string[];
+  /** Export corridors this partner serves */
+  exportMarkets?: string[];
+  /** Display sort priority within a category (lower = higher priority) */
+  priority?: number;
 }
 
 // ─── Certification standard ───────────────────────────────────────────────────

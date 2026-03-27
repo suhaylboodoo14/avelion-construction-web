@@ -35,6 +35,43 @@ export async function fetchCategories(): Promise<Category[]> {
   }
 }
 
+// ─── All factory partners (factory network page) ──────────────────────────────
+
+const ALL_FACTORIES_QUERY = `
+  *[_type == "factoryPartner"] | order(categoryId asc, priority asc, rating desc) {
+    _id,
+    code,
+    name,
+    city,
+    province,
+    categoryId,
+    rating,
+    certifications,
+    keyProducts,
+    exportMarkets,
+    priority
+  }
+`;
+
+/**
+ * Fetch all 46 factory partners for the factory network page.
+ * Returns empty array if Sanity is not configured — callers render a graceful
+ * fallback without hardcoding any partner names.
+ */
+export async function fetchAllFactories(): Promise<FactoryPartner[]> {
+  if (!sanityClient) return [];
+
+  try {
+    const data = await sanityClient.fetch<FactoryPartner[]>(ALL_FACTORIES_QUERY, {}, {
+      next: { revalidate: 3600 },
+    });
+    return Array.isArray(data) ? data : [];
+  } catch (err) {
+    console.warn("[Sanity] fetchAllFactories failed:", err);
+    return [];
+  }
+}
+
 // ─── Factory partners by category ─────────────────────────────────────────────
 
 const FACTORIES_BY_CATEGORY_QUERY = `
