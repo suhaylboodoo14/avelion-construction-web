@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/performance";
+import { generatePageMetadata } from "@/lib/metadata";
 import { fetchAllFactories } from "@/lib/sanity/queries";
 import { CATEGORIES } from "@/types/index";
 import { CATEGORY_PAGE_DATA } from "@/lib/category-data";

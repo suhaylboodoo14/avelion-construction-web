@@ -1049,6 +1049,38 @@ Update this section at the end of every Claude Code session.
             — /about 96.2 kB, /contact 99.1 kB (client form JS) ✓
             — New env var required: NEXT_PUBLIC_CONTACT_FORMSPREE_ENDPOINT
               (separate from FORMSPREE_ENDPOINT used by RFQ API route)
+
+2026-03-27  SEO foundation — metadata factory, JSON-LD, sitemap, robots, breadcrumbs.
+            — lib/metadata.ts: canonical generatePageMetadata() — title/description/
+              path/type/options params; 155-char desc cap; canonical URL from
+              NEXT_PUBLIC_SITE_URL; OG with type/siteName/images; Twitter
+              summary_large_image card; noIndex option
+            — lib/performance.ts: removed duplicate generatePageMetadata(); now
+              re-exports from lib/metadata.ts for backward compatibility
+            — lib/schema.ts: 4 JSON-LD schema generators:
+              · organizationSchema() — Organization with contactPoint, address,
+                areaServed, foundingLocation, logo
+              · productCategorySchema(category) — Product with offers, seller,
+                hasCertification
+              · breadcrumbSchema(items[]) — BreadcrumbList from href+label array
+              · faqSchema(faqs[]) — FAQPage from question+answer array
+            — app/page.tsx (homepage): switched to generatePageMetadata() from
+              lib/metadata; added Organization JSON-LD <script> tag
+            — app/products/[category]/page.tsx: switched import to lib/metadata;
+              added 3 JSON-LD <script> tags — Product + BreadcrumbList + FAQPage
+              (4 FAQs per category: products, certifications, lead time, markets)
+            — app/products/page.tsx: added BreadcrumbList JSON-LD + Breadcrumb
+              UI component in hero (Home > Products); switched to lib/metadata
+            — All other pages (markets, certifications, about, contact, factory-
+              network): switched import to lib/metadata (no behaviour change —
+              performance.ts re-export was bridging)
+            — app/sitemap.ts: MetadataRoute.Sitemap — static routes + all 15
+              category slugs from CATEGORIES constant; priorities per CLAUDE.md
+              (homepage 1.0, categories 0.9, other 0.7–0.6–0.5)
+            — app/robots.ts: allow /, disallow /api/ and /thank-you,
+              sitemap pointer to ${SITE_URL}/sitemap.xml
+            — Build: /robots.txt ○ /sitemap.xml ○ both static ✓
+            — tsc clean, all 31 pages generated ✓
 ```
 
 ---

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { fetchCategories } from "@/lib/sanity/queries";
 import CategoryIcon from "@/components/icons/CategoryIcon";
-import { generatePageMetadata } from "@/lib/performance";
+import { generatePageMetadata } from "@/lib/metadata";
+import { breadcrumbSchema } from "@/lib/schema";
+import Breadcrumb from "@/components/ui/Breadcrumb";
 import type { Category } from "@/types/index";
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
@@ -12,6 +14,11 @@ export const metadata: Metadata = generatePageMetadata(
   "Steel, aluminium, cement, glass, tiles, stone, bathroom, plumbing, electrical, lighting — 15 categories, 46 factory partners, one principal trading company.",
   "/products"
 );
+
+const bcSchema = breadcrumbSchema([
+  { label: "Home", href: "/" },
+  { label: "Products" },
+]);
 
 // ─── Supplementary static data ────────────────────────────────────────────────
 // Key products and factory counts are display configuration — not CMS content.
@@ -92,6 +99,8 @@ export default async function ProductsPage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bcSchema) }} />
+
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section
         className="relative overflow-hidden bg-navy py-24 lg:py-32"
@@ -108,6 +117,10 @@ export default async function ProductsPage() {
         />
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
+          <Breadcrumb
+            items={[{ label: "Home", href: "/" }, { label: "Products" }]}
+            variant="light"
+          />
           <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold/70">
             Product Categories
           </p>

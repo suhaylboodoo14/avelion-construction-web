@@ -4,7 +4,8 @@ import Link from "next/link";
 import { CATEGORIES, type FactoryPartner } from "@/types/index";
 import { fetchCategoryFactories } from "@/lib/sanity/queries";
 import { CATEGORY_PAGE_DATA, type ApplicationData } from "@/lib/category-data";
-import { generatePageMetadata } from "@/lib/performance";
+import { generatePageMetadata } from "@/lib/metadata";
+import { productCategorySchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import CategoryIcon from "@/components/icons/CategoryIcon";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 
@@ -243,8 +244,44 @@ export default async function CategoryPage({
   // Headline split for multi-line display
   const headlineLines = data.headline.split("\n");
 
+  // ── JSON-LD schemas ──────────────────────────────────────────────────────
+  const productSchema = productCategorySchema({
+    name: cat.name,
+    description: data.metaDescription,
+    slug: cat.slug,
+    certifications: data.certifications.map((c) => c.code),
+  });
+
+  const bcSchema = breadcrumbSchema([
+    { label: "Home", href: "/" },
+    { label: "Products", href: "/products" },
+    { label: cat.name },
+  ]);
+
+  const faqs = faqSchema([
+    {
+      question: `What ${cat.name} products does Avelion supply?`,
+      answer: data.productTypes.map((pt) => pt.name).join(", ") + ". Avelion trades as principal — one invoice, one inspection, one contract.",
+    },
+    {
+      question: `What certifications are available for ${cat.name}?`,
+      answer: `Avelion supports the following certifications for ${cat.name}: ${data.certifications.map((c) => `${c.code} (${c.jurisdiction})`).join(", ")}. Pre-shipment inspection by SGS or Bureau Veritas is available on every order.`,
+    },
+    {
+      question: `What is the lead time for ${cat.name} from China?`,
+      answer: "Standard lead time is 8–14 weeks FOB from order confirmation. This includes factory production time, pre-shipment inspection, documentation, and loading. Avelion provides an indicative quotation within 5 business days of receiving your RFQ.",
+    },
+    {
+      question: `Which markets does Avelion supply ${cat.name} to?`,
+      answer: "Avelion supplies construction materials across East Africa (Kenya, Tanzania, Ethiopia), the GCC (Saudi Arabia, UAE, Qatar), Indian Ocean (Mauritius, Seychelles, Maldives), South Asia (Pakistan, Bangladesh), and selected European markets — all via Mauritius as exporter of record.",
+    },
+  ]);
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bcSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqs) }} />
       {/* ── 1. CategoryHero ────────────────────────────────────────────── */}
       <section
         className="relative overflow-hidden bg-navy pb-20 pt-12 lg:pt-16 lg:pb-24"

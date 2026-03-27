@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/performance";
+import { generatePageMetadata } from "@/lib/metadata";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import ContactForm from "./ContactForm";
 
