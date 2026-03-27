@@ -869,6 +869,39 @@ Update this section at the end of every Claude Code session.
             — First Load JS (/products): 96.1 kB (<120 kB ✓)
             — Language audit: 0 violations ✓
             — Raw img audit: 0 violations ✓
+
+2026-03-27  Category page template + first 5 categories built.
+            — lib/category-data.ts: full editorial content for all 15
+              categories; first 5 (Steel, Aluminium, Cement, Glass, Tiles)
+              fully populated with product types (5 each), applications (3),
+              certifications, WhyAvelion copy, RFQ CTAs; categories 6–15
+              complete stubs — ready to fill with copy in subsequent sessions
+            — lib/sanity/queries.ts: fetchCategoryFactories(categoryId) added
+              — GROQ query filtering factoryPartner by categoryId, returns
+              top 3 by rating; returns [] when Sanity not configured — callers
+              show graceful fallback without hardcoding any partner data
+            — components/ui/Breadcrumb.tsx: accessible breadcrumb with light
+              (white text on navy) and dark (navy text on white) variants;
+              aria-current="page" on final item; aria-label on nav element
+            — app/products/[category]/page.tsx: 8-section template
+              1. CategoryHero: navy + diagonal texture, large icon (80→112px),
+                 h1 headline (multi-line from data), intro, breadcrumb, dual CTAs
+              2. ProductTypes: stone-50 grid (3-col desktop), spec badge pills
+              3. Applications: white bg, 3 cards with inline SVG application icons
+              4. CertificationsBlock: navy + texture, cert cards with code/name/
+                 jurisdiction/note, dual CTAs
+              5. FactoryHighlights: fetched from Sanity; graceful fallback when
+                 Sanity not configured (count + regions, no partner names/ratings)
+              6. WhyAvelionForCategory: navy + gold left bar, gold h2, 2 paras
+              7. RelatedCategories: 3 linked category cards with hover gold border
+              8. CategoryRFQBanner: full-width navy, gold top bar, category-specific
+                 headline + subtext, 4 response commitments, dual CTAs
+            — generateStaticParams: all 15 slugs from static CATEGORIES constant
+            — generateMetadata: dynamic title + description per category
+            — RULE enforced: zero hardcoded factory partner names in JSX ✓
+            — All 15 category routes built as SSG (●) — 96.1 kB each ✓
+            — Language audit: 0 violations ✓
+            — tsc --noEmit: clean ✓
 ```
 
 ---
