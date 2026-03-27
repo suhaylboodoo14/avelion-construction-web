@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useRef, type ChangeEvent } from "react";
+import { useState, useRef, useEffect, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
+import { trackRFQStart, trackRFQStep, trackRFQSubmit } from "@/lib/analytics";
 import { CATEGORIES } from "@/types/index";
 import {
   step1Schema,
@@ -630,6 +631,26 @@ export default function RFQForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
+  // Fire trackRFQStart once on mount — source derived from document.referrer
+  useEffect(() => {
+    const referrer = document.referrer;
+    let source = "direct";
+    if (referrer) {
+      try {
+        const url = new URL(referrer);
+        // Internal referrer: use pathname as source (e.g. "/products/tiles-surfaces")
+        if (url.hostname === window.location.hostname) {
+          source = url.pathname;
+        } else {
+          source = url.hostname;
+        }
+      } catch {
+        source = "direct";
+      }
+    }
+    trackRFQStart(source);
+  }, []);
+
   function updateField<K extends keyof AllFormData>(field: K, value: AllFormData[K]) {
     setData((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
@@ -678,7 +699,9 @@ export default function RFQForm() {
 
   function handleNext() {
     if (validateStep(step)) {
-      setStep((s) => s + 1);
+      const nextStep = (step + 1) as 1 | 2 | 3;
+      trackRFQStep(nextStep);
+      setStep(nextStep);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
@@ -707,6 +730,12 @@ export default function RFQForm() {
         setSubmitError(json.error ?? "Submission failed. Please try again.");
         return;
       }
+
+      // Fire conversion event before navigating
+      trackRFQSubmit(
+        data.categories,
+        data.destinationPort || "unspecified"
+      );
 
       router.push(`/thank-you?id=${json.submissionId}`);
     } catch {

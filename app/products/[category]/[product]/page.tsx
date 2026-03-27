@@ -8,6 +8,7 @@ import CategoryIcon from "@/components/icons/CategoryIcon";
 import { CATEGORIES } from "@/types/index";
 import { fetchProduct, fetchProductsByCategory } from "@/lib/sanity/queries";
 import { CATEGORY_PAGE_DATA } from "@/lib/category-data";
+import TrackPageView from "@/components/analytics/TrackPageView";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -126,6 +127,7 @@ export default async function ProductPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
+      <TrackPageView event="product" categorySlug={params.category} productSlug={params.product} />
 
       {/* ── 1. Product Hero ─────────────────────────────────────────────────── */}
       <section

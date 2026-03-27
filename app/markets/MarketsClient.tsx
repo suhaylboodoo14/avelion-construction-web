@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CORRIDORS, type CorridorData, type BuyerType } from "@/lib/corridors-data";
+import { trackCorridorView } from "@/lib/analytics";
 
 // ─── Buyer type icon ──────────────────────────────────────────────────────────
 
@@ -208,9 +209,17 @@ export default function MarketsClient() {
     return () => window.removeEventListener("hashchange", syncHash);
   }, []);
 
+  // Track the initially-visible corridor on mount
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    const initialId = (hash && CORRIDORS.some((c) => c.id === hash)) ? hash : CORRIDORS[0].id;
+    trackCorridorView(initialId);
+  }, []);
+
   function selectTab(id: string) {
     setActiveId(id);
     window.history.replaceState(null, "", `#${id}`);
+    trackCorridorView(id);
   }
 
   return (

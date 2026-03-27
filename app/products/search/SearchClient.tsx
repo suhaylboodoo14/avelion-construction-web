@@ -6,6 +6,7 @@ import Link from "next/link";
 import { searchCategories, EMPTY_FILTERS, type SearchFilters, type SearchResult } from "@/lib/search";
 import FilterSidebar from "@/components/products/FilterSidebar";
 import CategoryIcon from "@/components/icons/CategoryIcon";
+import { trackSearch } from "@/lib/analytics";
 
 // ─── Category result card ──────────────────────────────────────────────────────
 
@@ -118,6 +119,10 @@ export default function SearchClient({ initialQuery, initialFilters }: SearchCli
     const trimmed = inputValue.trim();
     setQuery(trimmed);
     updateURL(trimmed, filters);
+    if (trimmed) {
+      const count = searchCategories(trimmed, filters).length;
+      trackSearch(trimmed, count);
+    }
   }
 
   function handleFilterChange(next: SearchFilters) {

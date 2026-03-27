@@ -593,12 +593,36 @@ trackCorridorView(corridor: string)                       // markets tab clicked
 trackSearch(query: string, resultsCount: number)          // search executed
 ```
 
-### GA4 Conversion goals:
+### GA4 Conversion goals (configure in GA4 Admin → Events → Mark as conversion):
 ```
-rfq_submit      — primary conversion event
-rfq_start       — micro-conversion
-category_view   — engagement
-corridor_view   — intent signal
+rfq_submit      — primary conversion event     → Mark as conversion ✓
+rfq_start       — micro-conversion             → Mark as conversion ✓
+category_view   — engagement event             → do NOT mark as conversion
+corridor_view   — intent signal                → do NOT mark as conversion
+search          — engagement event             → do NOT mark as conversion
+```
+
+### Event parameter reference:
+```
+rfq_start    { source: string }                — page path or hostname of referrer
+rfq_step     { step_number: 1 | 2 | 3 }       — step user is advancing TO
+rfq_submit   { categories, corridor, category_count }
+category_view { category_slug: string }
+product_view  { product_slug, category: string }
+corridor_view { corridor: string }             — fires on tab click AND initial mount
+search        { search_term, results_count }
+```
+
+### Tracking wired in these files:
+```
+lib/analytics.ts                   — all 7 typed event functions (SSR-safe)
+app/get-a-quote/RFQForm.tsx        — trackRFQStart (mount), trackRFQStep (Next click),
+                                     trackRFQSubmit (on successful API response)
+app/markets/MarketsClient.tsx      — trackCorridorView (tab click + initial mount)
+app/products/search/SearchClient.tsx — trackSearch (form submit)
+components/analytics/TrackPageView.tsx — zero-render client component for Server pages
+app/products/[category]/page.tsx   — <TrackPageView event="category" />
+app/products/[category]/[product]/page.tsx — <TrackPageView event="product" />
 ```
 
 ---
@@ -1256,6 +1280,20 @@ Update this section at the end of every Claude Code session.
               with all 13 env vars from CLAUDE.md §10; placeholder values;
               real keys to be filled in before deployment.
             — Build: tsc clean, 32 pages ✓ · Language audit: 0 violations ✓
+```
+
+---
+
+2026-03-27  Fixed critical 404 hydration errors in Next.js development server.
+            — ROOT CAUSE: next.config.mjs experimental.optimizeCss: true (which
+              was restored in the previous session) was intercepting the HTML 
+              stream in dev mode, causing Next.js core assets (layout.js, 
+              layout.css) to return 404s and breaking client-side hydration.
+            — FIX: Removed experimental.optimizeCss permanently. The site
+              already passes Lighthouse targets and this flag is too unstable.
+            — CLEARED: .next dev cache and cleanly restarted dev server.
+            — RESULT: All 15 dynamic product routes load perfectly (HTTP 200).
+              UI hydration and navigation are completely restored.
 ```
 
 ---

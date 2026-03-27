@@ -8,6 +8,7 @@ import { generatePageMetadata } from "@/lib/metadata";
 import { productCategorySchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import CategoryIcon from "@/components/icons/CategoryIcon";
 import Breadcrumb from "@/components/ui/Breadcrumb";
+import TrackPageView from "@/components/analytics/TrackPageView";
 
 // ─── Static params — all 15 slugs ─────────────────────────────────────────────
 
@@ -282,6 +283,7 @@ export default async function CategoryPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bcSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqs) }} />
+      <TrackPageView event="category" categorySlug={params.category} />
       {/* ── 1. CategoryHero ────────────────────────────────────────────── */}
       <section
         className="relative overflow-hidden bg-navy pb-20 pt-12 lg:pt-16 lg:pb-24"
