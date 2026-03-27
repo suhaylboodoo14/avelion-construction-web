@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
 import Breadcrumb from "@/components/ui/Breadcrumb";
+import CTABanner from "@/components/ui/CTABanner";
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
@@ -503,6 +504,16 @@ export default function CertificationsPage() {
           </div>
         </div>
       </section>
+
+      {/* ── Terminal CTA ─────────────────────────────────────────────────── */}
+      <CTABanner
+        variant="navy"
+        headline="Certifications Confirmed in Your RFQ."
+        subheadline="Select the standards your project requires — Avelion coordinates pre-shipment inspection and documentation through SGS or Bureau Veritas on every order."
+        primaryCTA={{ text: "Submit an RFQ", href: "/get-a-quote" }}
+        secondaryCTA={{ text: "Browse Product Categories", href: "/products" }}
+        showCommitments
+      />
     </>
   );
 }

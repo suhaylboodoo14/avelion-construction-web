@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import HowItWorks from "@/components/home/HowItWorks";
+import CTABanner from "@/components/ui/CTABanner";
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
@@ -354,57 +355,14 @@ export default function AboutPage() {
       <HowItWorks />
 
       {/* ── 7. Closing CTA banner ─────────────────────────────────────── */}
-      <section
-        className="bg-navy py-20 border-t-2 border-gold"
-        aria-labelledby="about-cta-heading"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-4">
-            Ready to Trade
-          </p>
-          <h2
-            id="about-cta-heading"
-            className="font-display text-3xl sm:text-4xl font-semibold text-white mb-6"
-          >
-            One invoice.
-            <br />
-            <span className="text-gold">One relationship. Regardless of category count.</span>
-          </h2>
-          <p className="font-body text-base text-white/70 max-w-xl mx-auto mb-10">
-            Submit an RFQ and Avelion will respond with an indicative quotation within
-            5 business days — covering every product category your project requires,
-            on one commercial invoice issued as principal trader.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/get-a-quote"
-              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-8 py-4 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              Submit an RFQ
-            </Link>
-            <Link
-              href="/products"
-              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-8 py-4 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              Browse 15 Categories
-            </Link>
-          </div>
-
-          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-14 pt-10 border-t border-white/10 max-w-2xl mx-auto">
-            {[
-              { label: "Acknowledgement",     value: "Within 24 hours" },
-              { label: "Indicative quotation", value: "Within 5 business days" },
-              { label: "Standard lead time",  value: "8–14 weeks FOB" },
-            ].map(({ label, value }) => (
-              <div key={label} className="text-center">
-                <dt className="font-body text-xs text-white/40 uppercase tracking-wider">{label}</dt>
-                <dd className="font-body text-sm font-semibold text-white mt-1">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <CTABanner
+        variant="navy"
+        headline={"One invoice.\nOne relationship. Regardless of category count."}
+        subheadline="Submit an RFQ and Avelion will respond with an indicative quotation within 5 business days — covering every product category your project requires, on one commercial invoice issued as principal trader."
+        primaryCTA={{ text: "Submit an RFQ", href: "/get-a-quote" }}
+        secondaryCTA={{ text: "Browse 15 Categories", href: "/products" }}
+        showCommitments
+      />
     </>
   );
 }

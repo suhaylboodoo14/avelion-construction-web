@@ -156,6 +156,12 @@ export default function MarketsPage() {
                 {label}
               </a>
             ))}
+            <Link
+              href="/get-a-quote"
+              className="font-body text-xs font-semibold text-gold border border-gold/40 rounded-full px-4 py-1.5 hover:bg-gold/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              Submit RFQ →
+            </Link>
           </div>
         </div>
       </section>

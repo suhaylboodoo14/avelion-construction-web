@@ -132,10 +132,10 @@ export default function ThankYouPage({ searchParams }: Props) {
               Browse all products
             </Link>
             <Link
-              href="/"
+              href="/get-a-quote"
               className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded bg-navy px-6 font-body text-sm font-semibold text-white transition-colors hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
             >
-              Return to homepage
+              Submit another RFQ
             </Link>
           </div>
         </div>

@@ -5,6 +5,7 @@ import { fetchAllFactories } from "@/lib/sanity/queries";
 import { CATEGORIES } from "@/types/index";
 import { CATEGORY_PAGE_DATA } from "@/lib/category-data";
 import Breadcrumb from "@/components/ui/Breadcrumb";
+import CTABanner from "@/components/ui/CTABanner";
 import type { FactoryPartner } from "@/types/index";
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
@@ -425,58 +426,14 @@ export default async function FactoryNetworkPage() {
       </section>
 
       {/* ── 6. RFQ CTA banner ─────────────────────────────────────────────── */}
-      <section
-        className="bg-navy py-20 border-t-2 border-gold"
-        aria-labelledby="factory-cta-heading"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-4">
-            Ready to Trade
-          </p>
-          <h2
-            id="factory-cta-heading"
-            className="font-display text-3xl sm:text-4xl font-semibold text-white mb-6"
-          >
-            One RFQ. One Invoice.
-            <br />
-            <span className="text-gold">The Full Network Behind It.</span>
-          </h2>
-          <p className="font-body text-base text-white/70 max-w-xl mx-auto mb-10">
-            Submit an RFQ and Avelion will match your project to the right factory partners
-            across any combination of the 15 categories — issuing one commercial invoice as
-            principal trader on every transaction.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/get-a-quote"
-              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-8 py-4 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              Submit an RFQ
-            </Link>
-            <Link
-              href="/products"
-              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-8 py-4 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              Browse All Categories
-            </Link>
-          </div>
-
-          {/* Commitments */}
-          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-14 pt-10 border-t border-white/10 max-w-2xl mx-auto">
-            {[
-              { label: "Acknowledgement", value: "Within 24 hours" },
-              { label: "Indicative quotation", value: "Within 5 business days" },
-              { label: "Standard lead time", value: "8–14 weeks FOB" },
-            ].map(({ label, value }) => (
-              <div key={label} className="text-center">
-                <dt className="font-body text-xs text-white/40 uppercase tracking-wider">{label}</dt>
-                <dd className="font-body text-sm font-semibold text-white mt-1">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <CTABanner
+        variant="navy"
+        headline="One RFQ. One Invoice. The Full Network Behind It."
+        subheadline="Submit an RFQ and Avelion will match your project to the right factory partners across any combination of the 15 categories — one commercial invoice, one principal trader."
+        primaryCTA={{ text: "Submit an RFQ", href: "/get-a-quote" }}
+        secondaryCTA={{ text: "Browse All Categories", href: "/products" }}
+        showCommitments
+      />
     </>
   );
 }

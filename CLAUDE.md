@@ -1081,6 +1081,42 @@ Update this section at the end of every Claude Code session.
               sitemap pointer to ${SITE_URL}/sitemap.xml
             — Build: /robots.txt ○ /sitemap.xml ○ both static ✓
             — tsc clean, all 31 pages generated ✓
+
+2026-03-27  CTA system audit — CTABanner component, sticky mobile bar, 25+ links.
+            — components/ui/CTABanner.tsx: reusable full-width CTA section;
+              props: headline, subheadline, primaryCTA{text,href}, secondaryCTA?,
+              variant('navy'|'gold'), showCommitments; navy variant: navy bg,
+              white headline, gold subtext, gold button; gold variant: gold/10
+              bg, navy headline, dark body, navy button; optional 3-column
+              response commitment row (acknowledgement / quotation / lead time)
+            — components/ui/StickyMobileCTA.tsx: rebuilt; layout now:
+              WhatsApp (left, 64px) | Get a Quote (centre, flex-1, gold bg) |
+              Phone (right, 64px); WhatsApp href pre-filled with
+              "Hi Avelion, I have a procurement enquiry"; scroll reveal via
+              scroll event listener — bar hidden until window.scrollY > 300px,
+              translates in with 300ms ease-in-out; hidden on /get-a-quote
+            — app/about/page.tsx: inline closing CTA section (40+ lines)
+              replaced with CTABanner (navy, showCommitments)
+            — app/factory-network/page.tsx: inline RFQ CTA banner section
+              replaced with CTABanner (navy, showCommitments)
+            — app/certifications/page.tsx: CTABanner added as terminal section
+              below existing "How to specify compliance" navy panel
+            — app/thank-you/page.tsx: "Return to homepage" nav button replaced
+              with "Submit another RFQ" → /get-a-quote
+            — app/markets/page.tsx: "Submit RFQ →" link added to corridor
+              quick-links row (gold border pill)
+            — get-a-quote count: grep -r 'get-a-quote' ./app/ → 25 occurrences ✓
+              (previous: 22)
+            — CTA inventory verified:
+              Homepage:       8 CTAs in components/home/ (> 4 minimum ✓)
+              Category pages: 4 CTAs in products/[category]/page.tsx ✓
+              Products index: 3 CTAs ✓
+              Markets:        3 code occurrences × corridor map = 7 DOM CTAs ✓
+              Certifications: 3 CTAs ✓
+              Factory Network: 4 CTAs ✓
+              About:          2 CTAs ✓
+              Contact:        form is the CTA ✓
+            — tsc clean, build passes, 31 pages ✓
 ```
 
 ---
