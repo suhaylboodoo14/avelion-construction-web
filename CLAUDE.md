@@ -550,8 +550,12 @@ First Load JS (homepage):   < 120kB
 
 ### Lighthouse baseline (record actual scores here after each audit):
 ```
-Homepage:                 [PENDING — record after Day 16 audit]
-/products:                [PENDING]
+Homepage (prod build, 2026-03-27):
+  Performance: 94  Accessibility: 96  Best Practices: 96  SEO: 100
+  FCP: 1.0s  LCP: 2.8s  TBT: 140ms  CLS: 0  Speed Index: 2.0s
+  First Load JS: 99.6 kB
+
+/products:                [PENDING — run after Day 6 complete]
 /products/tiles-surfaces: [PENDING]
 /get-a-quote:             [PENDING]
 ```
@@ -841,6 +845,30 @@ Update this section at the end of every Claude Code session.
               Download Catalogue CTAs
             — Build: tsc clean, homepage 99.6 kB (<120 kB ✓), language
               audit 0 violations ✓
+
+2026-03-27  Products index page + performance baseline established.
+            — app/products/page.tsx: async Server Component; hero (navy,
+              diagonal texture, stats row, dual CTAs); sticky quick-jump
+              nav (gold pill links, all 15 categories, scrollbar hidden);
+              full 15-card grid (3-col desktop / 1-col mobile) with icon,
+              key products list, tier badge, margin badge, factory count
+              badge, and Explore CTA; 'Not sure which category?' RFQ strip;
+              certifications quick reference (10 standards, dual CTAs)
+            — lib/performance.ts: IMAGE_SIZES constant (hero/card/grid3/
+              grid2/thumb), BLUR_PLACEHOLDER (navy base64 SVG), and
+              generatePageMetadata() factory enforcing 155-char description
+              cap + canonical + OG tags
+            — next.config.mjs: images.formats ['image/avif','image/webp'],
+              images.deviceSizes [640,768,1024,1280,1920],
+              experimental.optimizeCss: true; critters installed as devDep
+            — Image strategy: hero backgrounds CSS-only (no raster), icons
+              inline SVG, all next/image with explicit dimensions — zero
+              raw <img> tags in codebase ✓
+            — Lighthouse (prod build): Performance 94 / Accessibility 96 /
+              Best Practices 96 / SEO 100 — all targets passed ✓
+            — First Load JS (/products): 96.1 kB (<120 kB ✓)
+            — Language audit: 0 violations ✓
+            — Raw img audit: 0 violations ✓
 ```
 
 ---
