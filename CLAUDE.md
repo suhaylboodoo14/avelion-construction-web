@@ -902,6 +902,29 @@ Update this section at the end of every Claude Code session.
             — All 15 category routes built as SSG (●) — 96.1 kB each ✓
             — Language audit: 0 violations ✓
             — tsc --noEmit: clean ✓
+
+2026-03-27  Categories 6–10 fully populated (Stone, Bathroom, Plumbing,
+            Electrical, Lighting).
+            — lib/category-data.ts: all stubs for Cat 06–10 replaced with
+              full editorial data; each category has:
+              · 5 product types with 5 spec pills each
+              · 3 applications with inline SVG icon types
+              · 4–5 certifications with jurisdiction and note
+              · relatedSlugs: [string, string, string] tuple — cross-sell
+                targets per CLAUDE.md matrix
+              · Full WhyAvelion copy (2 paragraphs)
+              · rfqHeadline + rfqSubtext
+            — Cross-sell targets corrected:
+              Stone      → tiles-surfaces, waterproofing-insulation, construction-chemicals
+              Bathroom   → plumbing-systems, tiles-surfaces, stone-marble-exterior
+              Plumbing   → electrical-systems, waterproofing-insulation, construction-chemicals
+              Electrical → lighting-systems, plumbing-systems, solar-green-tech
+              Lighting   → electrical-systems, bathroom-sanitary, stone-marble-exterior
+            — Cat 10 Lighting: 5th product type (Outdoor & Exterior Lighting)
+              added; ESMA cert added alongside CE, SASO, IEC
+            — All 15 category routes confirmed SSG (●) — 96.1 kB each ✓
+            — Build: tsc clean, next build successful ✓
+            — Language audit: 0 violations ✓
 ```
 
 ---

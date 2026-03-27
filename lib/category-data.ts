@@ -480,71 +480,162 @@ const tilesSurfaces: CategoryPageData = {
 
 const stoneMarbleExterior: CategoryPageData = {
   metaDescription:
-    "Book-matched marble, granite, travertine, quartzite, and slate from Fujian and Shandong. CE and ASTM certified. Avelion's highest-margin category. Trades as principal.",
-  headline: "Stone, Marble & Exterior.\nAvelion's Highest-Margin Category.",
+    "Book-matched Calacatta marble, granite, travertine, quartzite, and exterior stone cladding from Fujian and Shandong. CE, ASTM, SASO certified. 30–55% margin. Avelion trades as principal.",
+  headline: "Stone, Marble & Exterior.\nAvelion's Highest-Margin Category.\n30–55% Gross Margin.",
   intro:
-    "Avelion delivers book-matched marble, granite, travertine, and quartzite for luxury villa, hospitality, and premium commercial projects. We contract as principal, coordinate CE and ASTM certification, and manage factory inspection before FOB or DDP shipment.",
+    "Stone, marble, and exterior stone is Avelion's highest-margin category. We contract as principal trader for book-matched marble, granite, travertine, quartzite, and exterior stone cladding — issuing the commercial invoice, coordinating sample approval before production, and managing SGS or Bureau Veritas inspection before FOB or DDP shipment to the GCC, Indian Ocean, and East Africa.",
   categoryId: "06",
   factoryCount: 1,
   factoryRegions: "Fujian, Shandong (Stone & Marble Network)",
   productTypes: [
-    { name: "Calacatta & Carrara-Style Marble", description: "Book-matched Italian-style marble slabs and tiles for premium interiors.", specs: ["Slabs 2 cm / 3 cm", "Tiles 60×60 · 60×120", "Honed & polished", "Book-match available", "CE certified"] },
-    { name: "Granite Slabs & Tiles", description: "Structural and decorative granite for flooring, cladding, and countertops.", specs: ["G603 · G654 · G664 · Black Galaxy", "Polished · flamed · bush-hammered", "Slabs 2 cm / 3 cm", "Custom cut-to-size", "ASTM C615"] },
-    { name: "Travertine & Sandstone", description: "Natural travertine and sandstone for outdoor cladding and pool surrounds.", specs: ["Travertine filled & honed", "Sandstone brushed", "30×60 · 40×80 cm", "Exterior grade", "Non-slip finish"] },
-    { name: "Quartzite & Slate", description: "High-performance quartzite and slate for heavy-traffic and outdoor applications.", specs: ["Quartzite 2 cm", "Slate 10 mm", "Split face or honed", "Frost resistant", "ASTM C1526"] },
+    {
+      name: "Calacatta & Carrara-Style Marble",
+      description:
+        "Book-matched Italian-style marble slabs in the Calacatta Gold, Calacatta Oro, and Statuario vein patterns. Produced in Fujian and Shandong from Chinese white marble with European-equivalent veining. Available as 2 cm or 3 cm slabs, tiles, and cut-to-size pieces.",
+      specs: ["Slabs 2 cm / 3 cm · tiles 60×60 · 60×120", "Honed · polished · leathered finish", "Book-match sets available", "Water absorption < 0.5%", "ASTM C503 certified"],
+    },
+    {
+      name: "Granite Slabs & Tiles",
+      description:
+        "Structural and decorative granite for flooring, countertops, and exterior cladding. Available in popular grades including G603 (Bianco Crystal), G654 (Padang Dark), G664 (Bianco Sardo), and Black Galaxy. Bush-hammered, flamed, and polished finishes.",
+      specs: ["G603 · G654 · G664 · Black Galaxy", "Polished · flamed · bush-hammered", "Slabs 2 cm / 3 cm · tiles 30×60 · 60×60", "Custom cut-to-size", "ASTM C615 certified"],
+    },
+    {
+      name: "Travertine & Sandstone",
+      description:
+        "Natural travertine and sandstone for pool surrounds, outdoor paving, and interior wall cladding. Travertine in Roman, Silver, and Classic varieties. Filled-and-honed or unfilled finishes.",
+      specs: ["Roman · Silver · Classic travertine", "Filled & honed · unfilled", "30×60 · 40×80 · 60×60 cm", "Exterior frost-resistant grade", "Non-slip bush-hammered option"],
+    },
+    {
+      name: "Quartzite & Premium Slate",
+      description:
+        "High-performance quartzite for heavy-traffic flooring and feature walls. Premium Brazilian-style white and grey quartzite slabs from Fujian. Slate in split-face or honed finish for rustic exterior and interior applications.",
+      specs: ["White · grey · blue quartzite", "Slate 10 mm split face · honed", "Slabs 2 cm · tiles 60×60 · 30×60", "Frost resistant class F", "ASTM C1526 quartzite"],
+    },
+    {
+      name: "Exterior Stone Cladding Panels",
+      description:
+        "Pre-cut natural stone cladding panels for commercial tower facades, podiums, and feature walls. Available in granite, limestone, and sandstone. Cut to thickness and dimension for direct dry-fix or wet-fix installation.",
+      specs: ["Granite · limestone · sandstone", "Thickness 20–40 mm", "Custom panel sizes", "Dry-fix anchor system option", "CE marked for cladding use"],
+    },
   ],
   applications: [
-    { icon: "hospitality", title: "Luxury Hotel Lobbies & Public Areas", description: "Book-matched marble for five-star hotel lobbies in Riyadh, Dubai, and Grand Baie. Avelion manages sample and slab selection before production and ships DDP to site." },
-    { icon: "residential", title: "Ultra-Luxury Villa & Residential", description: "Premium marble, granite, and quartzite for private villa projects in the Indian Ocean and GCC. Full DDP delivery including customs and last-mile coordination." },
-    { icon: "commercial", title: "Commercial Facades & Exterior Cladding", description: "Granite and quartzite cladding panels for commercial towers and public buildings across the GCC and East Africa." },
+    {
+      icon: "hospitality",
+      title: "Luxury Hotel Lobbies & Bathrooms",
+      description:
+        "Book-matched Calacatta marble for five-star hotel lobbies, feature walls, and bathroom vanity tops in Riyadh, Dubai, Abu Dhabi, and Grand Baie, Mauritius. Avelion manages slab selection and sample approval before full production and ships DDP to site where required.",
+    },
+    {
+      icon: "residential",
+      title: "Ultra-Luxury Villa & Private Residential",
+      description:
+        "Premium marble, quartzite, and travertine for private villa projects in the Indian Ocean and GCC. Full DDP delivery to site — including port handling, customs clearance, and last-mile coordination — is available for Mauritius-destination projects.",
+    },
+    {
+      icon: "commercial",
+      title: "Commercial Facades & Exterior Cladding",
+      description:
+        "Granite and quartzite cladding panels for commercial tower podiums, shopping mall facades, and government buildings across the GCC and East Africa. Avelion coordinates SASO certification and consolidates stone cladding with aluminium and glass on one invoice.",
+    },
   ],
   certifications: [
-    { code: "CE", name: "European Conformity", jurisdiction: "EU · GCC", note: "EN 1341/1342/1343 for stone paving and cladding" },
-    { code: "ASTM", name: "American Society for Testing & Materials", jurisdiction: "Global", note: "ASTM C615 (granite), C503 (marble), C1526 (quartzite)" },
+    { code: "CE",   name: "European Conformity",                    jurisdiction: "EU · GCC",       note: "EN 1341 (paving), EN 1342 (setts), EN 1343 (kerbstones), EN 13161 (bending)" },
+    { code: "ASTM", name: "American Society for Testing & Materials", jurisdiction: "Global",         note: "ASTM C503 (marble), C615 (granite), C568 (limestone), C1526 (quartzite)" },
+    { code: "SASO", name: "Saudi Arabia Standards Organisation",     jurisdiction: "Saudi Arabia",   note: "Required for natural stone imports into the Kingdom — coordinated pre-production" },
+    { code: "KEBS", name: "Kenya Bureau of Standards",              jurisdiction: "East Africa",    note: "KEBS stone standard for commercial and infrastructure projects in Kenya" },
   ],
-  relatedSlugs: ["tiles-surfaces", "bathroom-sanitary", "aluminium-facades"],
+  relatedSlugs: ["tiles-surfaces", "waterproofing-insulation", "construction-chemicals"],
   whyAvelion: {
-    headline: "The highest-margin category in Avelion's portfolio.",
-    para1: "Stone and marble is Avelion's highest-margin category — 30–55% gross margin — and the category where the combination of Chinese manufacturing quality, factory-gate pricing, and Avelion's principal trading model delivers the greatest commercial advantage.",
-    para2: "For Indian Ocean and GCC luxury projects, Avelion combines stone with tiles, bathroom, and lighting on a single multi-category quotation. DDP delivery to site — including port handling, customs clearance, and last-mile — is available for Mauritius-destination projects.",
+    headline: "30–55% margin. Slab selection before production. One invoice.",
+    para1:
+      "Stone and marble is Avelion's highest-margin category — 30–55% gross margin — and the category where factory-gate trading advantage is most pronounced. China's Fujian and Shandong provinces produce natural stone that matches European quality at a fraction of the European price. Avelion contracts as principal trader, issuing the commercial invoice as exporter of record and managing slab selection, sample approval, and SGS or Bureau Veritas pre-shipment inspection.",
+    para2:
+      "For Indian Ocean and GCC luxury projects combining stone with tiles, bathroom, and waterproofing — Avelion issues one multi-category quotation and one commercial invoice. DDP delivery to site, including customs clearance and last-mile logistics, is available for Mauritius-destination projects. SASO certification for Saudi Arabia and KEBS for East Africa are coordinated before production begins.",
   },
   rfqHeadline: "Request a Stone & Marble Quotation",
-  rfqSubtext: "Specify stone type, finish, slab or tile format, quantity (sqm), and destination. Sample approval before full production.",
+  rfqSubtext:
+    "Specify stone type (marble, granite, travertine, quartzite), finish, format (slabs or tiles), quantity (sqm), certifications required, and destination port. Sample approval is standard before full production.",
 };
 
 const bathroomSanitary: CategoryPageData = {
   metaDescription:
-    "Sanitaryware, shower enclosures, vanity units, and freestanding baths from Foshan's leading bathroom manufacturers. SASO, CE certified. Avelion trades as principal.",
-  headline: "Bathroom & Sanitary.\nPremium Specification.\nOne Principal Trader.",
+    "Sanitaryware, shower enclosures, vanity units, freestanding baths, and tapware from Foshan and Nan'an. SASO, ESMA, CE certified. 30–50% margin. Avelion trades as principal.",
+  headline: "Bathroom & Sanitary.\nFull Package per Key.\nOne Commercial Invoice.",
   intro:
-    "Avelion delivers sanitaryware, shower systems, vanity units, and bespoke freestanding baths for hospitality and residential projects across the GCC and Indian Ocean. We contract as principal, coordinate SASO and CE certification, and manage inspection before shipment.",
+    "Avelion delivers complete bathroom fit-out packages — sanitaryware, shower systems, vanity units, freestanding baths, and tapware — for hotel and residential projects across the GCC and Indian Ocean. We contract as principal, coordinate SASO and ESMA certification, and consolidate the full bathroom specification on one commercial invoice.",
   categoryId: "07",
   factoryCount: 3,
   factoryRegions: "Foshan, Nan'an",
   productTypes: [
-    { name: "Sanitaryware Sets (WC, Basin, Bidet)", description: "Vitreous china sanitaryware for hotels and residential fit-out. Standard and rimless WC designs with soft-close seats.", specs: ["Vitreous china", "Rimless flush design", "SASO · CE marked", "Water efficiency rated", "Wall-hung & floor-standing"] },
-    { name: "Shower Enclosures & Trays", description: "Frameless and semi-frameless glass shower enclosures with stainless steel or chrome hardware.", specs: ["8 mm / 10 mm tempered glass", "Frameless & semi-frameless", "Custom sizes available", "Brass or SS hardware", "CE marked"] },
-    { name: "Vanity Units & Basin Sets", description: "Freestanding and wall-hung vanity units with integrated or counter-top basins. Available in timber-effect, gloss, and matte finishes.", specs: ["Wall-hung & freestanding", "Soft-close drawers", "Counter-top · undermount · vessel basin", "Custom RAL colour", "PVC moisture-resistant carcass"] },
-    { name: "Freestanding Baths", description: "Acrylic and stone resin freestanding baths for ultra-luxury residential and hospitality fit-out.", specs: ["Acrylic · stone resin", "Standard 1500–1800 mm", "Gloss white & custom colours", "Overflow & waste included", "Bespoke sizing available"] },
+    {
+      name: "Sanitaryware Sets (WC, Basin, Bidet)",
+      description:
+        "Vitreous china sanitaryware for hotel and residential fit-out. Standard and rimless WC designs with dual-flush mechanisms and soft-close quick-release seats. Wall-hung and floor-standing configurations.",
+      specs: ["Vitreous china", "Rimless dual-flush WC", "SASO 521 · CE EN 997", "Water efficiency rated", "Wall-hung & floor-standing"],
+    },
+    {
+      name: "Shower Enclosures & Trays",
+      description:
+        "Frameless and semi-frameless glass shower enclosures with 304 stainless steel or chrome-plated brass hardware. Walk-in, pivot, and sliding door configurations. Acrylic and stone resin trays.",
+      specs: ["8 mm / 10 mm tempered glass", "Frameless & semi-frameless", "Custom sizes to 1500 mm", "SS304 or brass hardware", "CE EN 14428 marked"],
+    },
+    {
+      name: "Vanity Units & Basin Sets",
+      description:
+        "Freestanding and wall-hung vanity units in timber-effect, gloss, and matte PVC carcasses with soft-close drawer systems. Counter-top, undermount, and vessel basin options in ceramic and stone resin.",
+      specs: ["Wall-hung & freestanding", "Soft-close full-extension drawers", "Counter-top · undermount · vessel basin", "Custom RAL colour spray finish", "Moisture-resistant PVC carcass"],
+    },
+    {
+      name: "Freestanding Baths",
+      description:
+        "Acrylic and stone resin freestanding baths for ultra-luxury residential and hospitality fit-out. Double-ended and slipper designs. Stone resin for superior heat retention and bespoke colour specification.",
+      specs: ["Acrylic · stone resin", "1500 mm – 1800 mm standard", "Gloss white · matte · custom colour", "Floor-mounted waste & overflow", "Bespoke sizing on 20-unit MOQ"],
+    },
+    {
+      name: "Tapware & Shower Mixers",
+      description:
+        "Basin mixers, bath fillers, and thermostatic shower systems in chrome, brushed nickel, matt black, and brushed gold finishes. Matching collections available across basin, bath, and shower.",
+      specs: ["Chrome · brushed nickel · matt black · gold", "Ceramic disc cartridge", "Thermostatic bar valve option", "WRAS approved option", "Matching collection sets"],
+    },
   ],
   applications: [
-    { icon: "hospitality", title: "Hotel Fit-Out (Key Count Orders)", description: "Full bathroom fit-out packages — WC, basin, shower, vanity — for five-star hotel key counts in Saudi Arabia, UAE, and Mauritius. One invoice per project." },
-    { icon: "residential", title: "Luxury Residential Development", description: "Premium bathroom specification for high-end villa and apartment projects. Avelion combines bathroom with tiles and stone on a single multi-category invoice." },
-    { icon: "commercial", title: "Commercial & Serviced Apartments", description: "Mid-range sanitaryware programmes for serviced apartments and commercial offices, SASO-certified for GCC projects." },
+    {
+      icon: "hospitality",
+      title: "Hotel Fit-Out (Full Key Count Packages)",
+      description:
+        "Complete per-key bathroom packages — sanitaryware, shower, vanity, tapware — for five-star hotel key counts in Saudi Arabia, UAE, and Mauritius. Avelion issues one invoice for the complete bathroom specification, regardless of the number of rooms.",
+    },
+    {
+      icon: "residential",
+      title: "Luxury Residential & Villa Development",
+      description:
+        "Premium bathroom specification for high-end villa and apartment projects in the Indian Ocean and GCC. Avelion combines bathroom with tiles, stone, and lighting on a single multi-category invoice for the full interior fit-out.",
+    },
+    {
+      icon: "commercial",
+      title: "Serviced Apartments & Commercial Offices",
+      description:
+        "Mid-range sanitaryware and tapware programmes for serviced apartment complexes and commercial offices. SASO-certified for GCC projects, KEBS-certified options available for East Africa.",
+    },
   ],
   certifications: [
-    { code: "SASO", name: "Saudi Arabia Standards Organisation", jurisdiction: "Saudi Arabia", note: "SASO 521 sanitaryware standard" },
-    { code: "CE", name: "European Conformity", jurisdiction: "EU · GCC", note: "EN 997 (WC), EN 14688 (basins)" },
-    { code: "ESMA", name: "Emirates Authority for Standardisation", jurisdiction: "UAE", note: "UAE conformity for sanitaryware" },
+    { code: "SASO", name: "Saudi Arabia Standards Organisation", jurisdiction: "Saudi Arabia",   note: "SASO 521 sanitaryware standard — coordinated before production begins" },
+    { code: "ESMA", name: "Emirates Authority for Standardisation", jurisdiction: "UAE",          note: "UAE conformity marking for sanitaryware and tapware" },
+    { code: "CE",   name: "European Conformity",                    jurisdiction: "EU · GCC",    note: "EN 997 (WC suites), EN 14688 (ceramic basins), EN 14428 (shower enclosures)" },
+    { code: "GSO",  name: "Gulf Standards Organisation",            jurisdiction: "GCC collective", note: "GCC-wide bathroom products standard accepted across all six Gulf states" },
   ],
-  relatedSlugs: ["tiles-surfaces", "stone-marble-exterior", "lighting-systems"],
+  relatedSlugs: ["plumbing-systems", "tiles-surfaces", "stone-marble-exterior"],
   whyAvelion: {
-    headline: "Full bathroom packages on one invoice.",
-    para1: "Avelion trades bathroom and sanitary as principal, combining sanitaryware, shower enclosures, and vanity units on a single commercial invoice. For hotel fit-out projects specifying full bathroom packages — a common GCC and Indian Ocean requirement — this means one quotation, one inspection, and one Letter of Credit.",
-    para2: "For the highest-margin fit-out combinations — tiles, stone, bathroom, and lighting — Avelion issues one multi-category quotation covering the entire interior package. This is Avelion's target transaction for GCC and Indian Ocean hospitality projects.",
+    headline: "One invoice for the complete bathroom package.",
+    para1:
+      "Avelion trades bathroom and sanitary as principal — sanitaryware, shower enclosures, vanity units, freestanding baths, and tapware on one commercial invoice. For hotel fit-out projects specifying a full bathroom package per key count, this means one quotation, one SGS or Bureau Veritas inspection at the factory in Foshan or Nan'an, and one Letter of Credit drawn against Avelion.",
+    para2:
+      "For the highest-value interior fit-out combination — tiles, stone, bathroom, and lighting — Avelion issues one multi-category quotation covering the entire interior package. SASO certification for Saudi Arabia and ESMA for UAE are coordinated before production begins, and the full certification documentation is included in the shipping package alongside the commercial invoice.",
   },
   rfqHeadline: "Request a Bathroom & Sanitary Quotation",
-  rfqSubtext: "Specify product types, quantity (units or key count), finish preferences, and destination port. Indicative quotation in 5 business days.",
+  rfqSubtext:
+    "Specify product types (sanitaryware, shower, vanity, tapware), quantity (units or key count), finish preference, certification requirement, and destination port.",
 };
 
 const plumbingSystems: CategoryPageData = {
@@ -569,90 +660,184 @@ const plumbingSystems: CategoryPageData = {
     { icon: "residential", title: "Residential Development Fit-Out", description: "PPR hot and cold water systems for multi-storey residential developments. Full container-lot supply with consistent batch certification." },
   ],
   certifications: [
-    { code: "UL/FM", name: "Underwriters Lab / Factory Mutual", jurisdiction: "Global fire-rated", note: "UL Listed and FM Approved CPVC sprinkler pipe" },
-    { code: "KEBS", name: "Kenya Bureau of Standards", jurisdiction: "East Africa", note: "KEBS-approved PVC and PPR pipe for Kenya" },
-    { code: "SASO", name: "Saudi Arabia Standards Organisation", jurisdiction: "Saudi Arabia", note: "SASO 1163 for PVC pipe, SASO 2737 for PPR" },
-    { code: "IEC", name: "International Electrotechnical Commission", jurisdiction: "Global", note: "IEC standards for plumbing system components" },
+    { code: "UL/FM", name: "Underwriters Lab / Factory Mutual",        jurisdiction: "Global fire-rated", note: "UL Listed and FM Approved CPVC sprinkler pipe — required for hotel and hospital specifications" },
+    { code: "KEBS",  name: "Kenya Bureau of Standards",                 jurisdiction: "East Africa",       note: "KEBS-approved PVC and PPR pipe for Kenya and East Africa" },
+    { code: "SASO",  name: "Saudi Arabia Standards Organisation",       jurisdiction: "Saudi Arabia",      note: "SASO 1163 (PVC pipe), SASO 2737 (PPR pipe) — coordinated pre-shipment" },
+    { code: "ESMA",  name: "Emirates Authority for Standardisation",    jurisdiction: "UAE",               note: "UAE conformity for plumbing system components" },
+    { code: "ISO",   name: "International Organisation for Standardisation", jurisdiction: "Global",      note: "ISO 15874 (PPR), ISO 4422 (PVC-U), ISO 5211 (valve actuation)" },
   ],
   relatedSlugs: ["electrical-systems", "waterproofing-insulation", "construction-chemicals"],
   whyAvelion: {
     headline: "CPVC fire-rated to PPR potable — one plumbing package.",
-    para1: "Avelion trades plumbing systems as principal across the full specification range — from CPVC fire-rated sprinkler pipe for GCC hotel projects to PPR potable water systems for East African residential developments. We issue the commercial invoice and manage UL/FM, KEBS, and SASO certification as part of the order process.",
-    para2: "MEP contractors working across multiple system types — fire suppression, potable water, HVAC — can order all pipe and valve categories under one Avelion quotation. This eliminates multiple counterparties and multiple inspection appointments.",
+    para1:
+      "Avelion trades plumbing systems as principal across the full specification range — from UL/FM-listed CPVC fire-rated sprinkler pipe for GCC hotel and hospital projects to PPR potable water systems for East African residential developments. We issue the commercial invoice as exporter of record and manage UL/FM, KEBS, SASO, and ESMA certification as part of the standard order process.",
+    para2:
+      "MEP contractors working across multiple plumbing system types — fire suppression, potable water, HVAC hydronic — can order all pipe and valve categories under one Avelion quotation. This means one counterparty, one pre-shipment inspection, and one Letter of Credit, regardless of the number of pipe specifications or valve types in the order.",
   },
   rfqHeadline: "Request a Plumbing Systems Quotation",
-  rfqSubtext: "Specify pipe type (PPR, CPVC, PVC), size ranges, valve requirements, and whether UL/FM fire-rated certification is needed. Indicative quotation in 5 business days.",
+  rfqSubtext:
+    "Specify pipe type (PPR, CPVC, PVC), diameter ranges, valve types, quantity, certification requirements (UL/FM, KEBS, SASO), and destination port. Indicative quotation in 5 business days.",
 };
 
 const electricalSystems: CategoryPageData = {
   metaDescription:
-    "Power cable, switchgear, conduit, and distribution panels from Wenzhou and Suzhou. SASO, IEC, CE certified. Avelion trades as principal.",
-  headline: "Electrical Systems.\nIEC Certified.\nOne Invoice per Project.",
+    "Power cable, switchgear, conduit, distribution panels, and earthing systems from Wenzhou and Suzhou. IEC, SASO, CE, KEBS certified. Avelion trades as principal.",
+  headline: "Electrical Systems.\nIEC and SASO Certified.\nOne MEP Invoice.",
   intro:
-    "Avelion delivers power and control cable, switchgear, conduit, and distribution panels for MEP contractors and developers across the GCC and East Africa. We contract as principal, coordinate SASO and IEC certification, and issue one commercial invoice per order.",
+    "Avelion delivers full LV electrical packages — power cable, switchgear, conduit, distribution panels, and earthing systems — for MEP contractors and developers across the GCC, East Africa, and South Asia. We contract as principal, coordinate IEC, SASO, and KEBS certification, and consolidate the full electrical specification on one commercial invoice.",
   categoryId: "09",
   factoryCount: 4,
   factoryRegions: "Wenzhou, Suzhou",
   productTypes: [
-    { name: "Power & Control Cable", description: "Low and medium voltage power cable for building services and infrastructure. XLPE and PVC insulated, armoured and unarmoured.", specs: ["LV 0.6/1kV · MV 11kV", "XLPE / PVC insulated", "SWA armoured option", "IEC 60502 · BS 5467", "Drum or cut length"] },
-    { name: "Switchgear & MCBs", description: "Miniature circuit breakers, RCDs, and distribution boards for LV electrical systems in buildings and infrastructure.", specs: ["MCB · RCCB · RCBO", "6 kA – 36 kA breaking capacity", "IEC 60898 · IEC 61009", "DIN rail mount", "SASO approved"] },
-    { name: "Conduit & Cable Management", description: "PVC, galvanised steel, and flexible conduit with fittings for cable protection and management systems.", specs: ["PVC · GI · flexible", "16 mm – 63 mm dia", "IEC 61386", "KEBS approved PVC sizes", "Complete fittings range"] },
-    { name: "Distribution Panels & MDB", description: "Main distribution boards and sub-distribution boards for LV electrical distribution in commercial and residential buildings.", specs: ["IEC 61439 certified", "Busbar rating to 4000A", "Form 2b / Form 4b", "IP31 – IP65 rating", "Custom configuration"] },
+    {
+      name: "Power & Control Cable",
+      description:
+        "Low and medium voltage power cable for building services and infrastructure. XLPE and PVC insulated, armoured and unarmoured. Available in copper and aluminium conductor. Supplied on drums or cut to length.",
+      specs: ["LV 0.6/1 kV · MV 6 kV · 11 kV", "Cu / Al conductor", "XLPE · PVC insulated", "SWA armoured option", "IEC 60502 · BS 5467"],
+    },
+    {
+      name: "Switchgear & Circuit Breakers",
+      description:
+        "Miniature circuit breakers, RCBOs, residual current devices, and moulded case circuit breakers for LV switchboards. DIN rail and fixed mounting. SASO-approved for GCC markets.",
+      specs: ["MCB · RCCB · RCBO · MCCB", "6 kA – 50 kA breaking capacity", "IEC 60898 · IEC 61009 · IEC 60947", "DIN rail & fixed mount", "SASO approved"],
+    },
+    {
+      name: "Conduit & Cable Management",
+      description:
+        "PVC rigid conduit, galvanised steel conduit, and flexible conduit with full fittings ranges. Steel cable tray and ladder rack for large cable runs in commercial and industrial buildings.",
+      specs: ["PVC rigid · GI · flexible conduit", "16 mm – 63 mm diameter", "Steel cable tray & ladder", "IEC 61386 · IEC 61537", "KEBS approved PVC conduit"],
+    },
+    {
+      name: "Distribution Panels & Main Distribution Boards",
+      description:
+        "Main distribution boards (MDB), sub-distribution boards (SDB), and motor control centres (MCC) for LV electrical distribution in commercial, hospitality, and residential buildings. Custom configuration per schedule of loads.",
+      specs: ["IEC 61439-1 / IEC 61439-2", "Busbar rating to 4000 A", "Form 2b / Form 3b / Form 4b", "IP31 – IP65 enclosure rating", "Custom layout per load schedule"],
+    },
+    {
+      name: "Earthing & Lightning Protection Systems",
+      description:
+        "Copper and copper-bonded earthing rods, flat copper tape, and lightning protection components for building earthing systems compliant with IEC 62305 and BS 7671.",
+      specs: ["Copper-bonded · solid copper rod", "1.2 m – 3.0 m rod lengths", "IEC 62305 · BS 7671", "Flat copper tape 25×3 mm · 50×6 mm", "Chemical earthing option"],
+    },
   ],
   applications: [
-    { icon: "mep", title: "MEP Electrical Packages", description: "Complete LV electrical packages — cable, switchgear, conduit, and panels — for MEP contractors on hotel, hospital, and commercial projects in the GCC and East Africa." },
-    { icon: "infrastructure", title: "Power Infrastructure Projects", description: "MV and LV cable for municipal power distribution, street lighting, and utility projects across East Africa. KEBS-certified and container-lot supply." },
-    { icon: "residential", title: "Residential Development Fit-Out", description: "LV cable and distribution boards for multi-storey residential developments. Avelion consolidates electrical with plumbing and waterproofing on one invoice." },
+    {
+      icon: "mep",
+      title: "MEP Electrical Packages — GCC & East Africa",
+      description:
+        "Complete LV electrical packages — cable, switchgear, conduit, panels, and earthing — for MEP contractors on hotel, hospital, and commercial projects. Avelion consolidates the full electrical specification on one quotation and one commercial invoice.",
+    },
+    {
+      icon: "infrastructure",
+      title: "Power Infrastructure & Utility Projects",
+      description:
+        "MV and LV cable for municipal power distribution, street lighting, and rural electrification projects across East Africa and South Asia. KEBS-certified and container-lot supply with consistent batch documentation.",
+    },
+    {
+      icon: "residential",
+      title: "Residential & Mixed-Use Development",
+      description:
+        "LV cable, wiring accessories, and distribution boards for multi-storey residential developments. Avelion consolidates electrical with plumbing and solar on one multi-category invoice for the full MEP package.",
+    },
   ],
   certifications: [
-    { code: "IEC", name: "International Electrotechnical Commission", jurisdiction: "Global", note: "IEC 60502 (cable), IEC 60898 (MCBs), IEC 61439 (panels)" },
-    { code: "SASO", name: "Saudi Arabia Standards Organisation", jurisdiction: "Saudi Arabia", note: "SASO 197 electrical equipment standard" },
-    { code: "CE", name: "European Conformity", jurisdiction: "EU", note: "LVD compliance for electrical equipment" },
-    { code: "KEBS", name: "Kenya Bureau of Standards", jurisdiction: "East Africa", note: "KEBS electrical standards for East African imports" },
+    { code: "IEC",  name: "International Electrotechnical Commission", jurisdiction: "Global",        note: "IEC 60502 (cable), IEC 60898 (MCBs), IEC 61439 (panels), IEC 62305 (lightning)" },
+    { code: "SASO", name: "Saudi Arabia Standards Organisation",        jurisdiction: "Saudi Arabia",  note: "SASO 197 electrical equipment — mandatory for GCC imports" },
+    { code: "ESMA", name: "Emirates Authority for Standardisation",     jurisdiction: "UAE",           note: "UAE electrical equipment conformity marking" },
+    { code: "CE",   name: "European Conformity",                        jurisdiction: "EU",            note: "Low Voltage Directive (LVD) and EMC Directive compliance" },
+    { code: "KEBS", name: "Kenya Bureau of Standards",                  jurisdiction: "East Africa",   note: "KEBS electrical standards — coordinated for East African imports" },
   ],
-  relatedSlugs: ["plumbing-systems", "lighting-systems", "solar-green-tech"],
+  relatedSlugs: ["lighting-systems", "plumbing-systems", "solar-green-tech"],
   whyAvelion: {
-    headline: "Full LV electrical package. One invoice.",
-    para1: "Avelion trades electrical systems as principal — cable, switchgear, conduit, and panels on one commercial invoice. For MEP contractors coordinating separate purchases from multiple manufacturers, Avelion's consolidated trading model reduces the number of counterparties, inspections, and Letters of Credit.",
-    para2: "IEC, SASO, and KEBS certification is coordinated as part of the standard order process. For projects ordering electrical alongside plumbing and waterproofing — a common MEP package — Avelion issues one multi-category quotation.",
+    headline: "Full LV electrical package. One invoice. IEC to SASO.",
+    para1:
+      "Avelion trades electrical systems as principal — power cable, switchgear, conduit, distribution panels, and earthing on one commercial invoice. For MEP contractors managing separate purchases from multiple manufacturers across cable, switchgear, and panel categories, Avelion's consolidated trading model means one counterparty, one pre-shipment inspection, and one Letter of Credit.",
+    para2:
+      "IEC, SASO, ESMA, and KEBS certification is coordinated as part of the standard order process. For projects ordering electrical alongside plumbing and lighting — the standard MEP package — Avelion issues one multi-category quotation. Factory inspection at Chint, Delixi, Tongou, and Hengtong is managed through SGS or Bureau Veritas before loading.",
   },
   rfqHeadline: "Request an Electrical Systems Quotation",
-  rfqSubtext: "Specify cable specifications (voltage, size range, length), switchgear ratings, panel configuration, and destination port.",
+  rfqSubtext:
+    "Specify cable type (LV/MV, conductor, insulation), switchgear ratings, panel load schedule, conduit specification, and certifications required (IEC, SASO, KEBS). Indicative quotation in 5 business days.",
 };
 
 const lightingSystems: CategoryPageData = {
   metaDescription:
-    "LED commercial, architectural, and smart lighting systems from Zhejiang and Huizhou. SASO, CE, IEC certified. Avelion trades as principal.",
+    "LED commercial, architectural, smart controls, outdoor, and emergency lighting from Zhejiang and Huizhou. SASO, ESMA, CE, IEC certified. Avelion trades as principal.",
   headline: "Lighting Systems.\nArchitectural LED.\nOne Principal Trader.",
   intro:
-    "Avelion delivers LED commercial, architectural, emergency, and smart lighting systems for hospitality and commercial projects across the GCC and Indian Ocean. We contract as principal, coordinate SASO and CE certification, and manage factory inspection before shipment.",
+    "Avelion delivers the full LED lighting specification — commercial downlights, architectural linear profiles, smart controls, outdoor luminaires, and emergency lighting — for hospitality and commercial projects across the GCC and Indian Ocean. We contract as principal, coordinate SASO, ESMA, and CE certification, and manage pre-shipment inspection at Yankon, NVC, and Klite factories.",
   categoryId: "10",
   factoryCount: 3,
   factoryRegions: "Zhejiang, Huizhou, Jiujiang",
   productTypes: [
-    { name: "LED Commercial Downlights & Panels", description: "Recessed and surface-mounted LED downlights and panel lights for office, retail, and hospitality lighting.", specs: ["10W – 60W LED", "CRI > 90", "CCT 2700K – 6500K", "IP44 – IP65 rating", "DALI / 0–10V dimming"] },
-    { name: "Architectural Linear Lighting", description: "Recessed and surface linear LED profiles for feature lighting, cove lighting, and architectural illumination.", specs: ["IP20 – IP67", "RGB / RGBW / Tunable white", "CRI > 95 option", "Extrusion or bespoke", "DMX512 / KNX control"] },
-    { name: "Smart Lighting Controls", description: "DALI and KNX-compatible smart lighting control systems for intelligent building management.", specs: ["DALI · KNX · Zigbee", "Scene programming", "Occupancy sensors", "Daylight harvesting", "BMS integration"] },
-    { name: "Emergency & Exit Lighting", description: "Self-contained emergency luminaires and maintained exit signs for life-safety compliance.", specs: ["IEC 60598-2-22", "3-hour / 8-hour battery", "Self-test option", "IP65 weatherproof option", "CE marked"] },
+    {
+      name: "LED Commercial Downlights & Panels",
+      description:
+        "Recessed and surface-mounted LED downlights and flat panel lights for office, retail, and hospitality interior lighting programmes.",
+      specs: ["10W – 60W LED", "CRI > 90", "CCT 2700K – 6500K", "IP44 – IP65 rating", "DALI / 0–10V dimming"],
+    },
+    {
+      name: "Architectural Linear Lighting",
+      description:
+        "Recessed and surface linear LED profiles for feature lighting, cove lighting, and architectural illumination. Custom extrusions available for specified projects.",
+      specs: ["IP20 – IP67", "RGB / RGBW / Tunable white", "CRI > 95 option", "Extrusion or bespoke profile", "DMX512 / KNX control"],
+    },
+    {
+      name: "Smart Lighting Controls",
+      description:
+        "DALI-2 and KNX-compatible smart lighting control systems for intelligent building management. Enables scene programming, occupancy-based control, and BMS integration.",
+      specs: ["DALI-2 · KNX · Zigbee", "Scene & schedule programming", "Occupancy & daylight sensors", "Energy metering", "BMS / BACnet integration"],
+    },
+    {
+      name: "Emergency & Exit Lighting",
+      description:
+        "Self-contained emergency luminaires and maintained exit signs for life-safety compliance. IEC 60598-2-22 certified with self-test functionality.",
+      specs: ["IEC 60598-2-22", "3-hour / 8-hour battery", "Self-test & remote monitoring", "IP65 weatherproof option", "CE marked"],
+    },
+    {
+      name: "Outdoor & Exterior Lighting",
+      description:
+        "Exterior LED luminaires for car parks, landscaping, façade washing, and street lighting. High ingress protection for coastal and humid climates across East Africa and the Indian Ocean.",
+      specs: ["IP65 – IP68 rated", "20W – 400W LED", "IK10 vandal resistant", "5000K / 4000K CCT", "Photocell & DALI control"],
+    },
   ],
   applications: [
-    { icon: "hospitality", title: "Hotel & Hospitality Lighting", description: "Full interior lighting packages for five-star hotels — guest rooms, lobbies, F&B, and exterior — combining architectural and smart controls on one invoice." },
-    { icon: "commercial", title: "Commercial & Office Lighting", description: "Energy-efficient LED office lighting with DALI controls and daylight harvesting for LEED-rated buildings in Riyadh, Dubai, and Nairobi." },
-    { icon: "residential", title: "Luxury Residential Lighting", description: "Architectural lighting specification for luxury villas and high-end residential projects in the Indian Ocean and GCC." },
+    {
+      icon: "hospitality",
+      title: "Hotel & Hospitality Lighting",
+      description:
+        "Full interior and exterior lighting packages for five-star hotels — guest rooms, lobbies, F&B, pool deck, and façade — combining architectural, smart controls, and outdoor luminaires on one commercial invoice.",
+    },
+    {
+      icon: "commercial",
+      title: "Commercial & Office Lighting",
+      description:
+        "Energy-efficient LED office lighting with DALI-2 controls and daylight harvesting for LEED-rated buildings in Riyadh, Dubai, and Nairobi. Avelion consolidates lighting with electrical systems on one MEP invoice.",
+    },
+    {
+      icon: "residential",
+      title: "Luxury Residential & Villa Lighting",
+      description:
+        "Architectural lighting specification for luxury villas and high-end residential projects in the Indian Ocean and GCC. Combined with tiles, stone, and bathroom fittings on a single multi-category quotation.",
+    },
   ],
   certifications: [
-    { code: "CE", name: "European Conformity", jurisdiction: "EU · GCC", note: "EN 60598 luminaires, EN 62386 DALI systems" },
-    { code: "SASO", name: "Saudi Arabia Standards Organisation", jurisdiction: "Saudi Arabia", note: "SASO lighting standard for GCC" },
-    { code: "IEC", name: "International Electrotechnical Commission", jurisdiction: "Global", note: "IEC 60598 (luminaires), IEC 60598-2-22 (emergency lighting)" },
+    { code: "CE",   name: "European Conformity",                        jurisdiction: "EU · GCC",      note: "EN 60598 (luminaires), EN 62386 (DALI-2 systems), EN 62471 (photobiological safety)" },
+    { code: "SASO", name: "Saudi Arabia Standards Organisation",         jurisdiction: "Saudi Arabia",  note: "SASO lighting standards — mandatory for GCC imports; coordinated pre-production" },
+    { code: "ESMA", name: "Emirates Authority for Standardisation",      jurisdiction: "UAE",           note: "UAE conformity marking for lighting products and control systems" },
+    { code: "IEC",  name: "International Electrotechnical Commission",   jurisdiction: "Global",        note: "IEC 60598 (luminaires), IEC 60598-2-22 (emergency lighting), IEC 62031 (LED modules)" },
   ],
-  relatedSlugs: ["bathroom-sanitary", "electrical-systems", "doors-hardware-joinery"],
+  relatedSlugs: ["electrical-systems", "bathroom-sanitary", "stone-marble-exterior"],
   whyAvelion: {
-    headline: "Full lighting packages for hospitality and commercial projects.",
-    para1: "Avelion trades lighting systems as principal — commercial LED, architectural linear, smart controls, and emergency lighting on one commercial invoice. For hotel and hospitality fit-out projects requiring a complete lighting package, this means one counterparty, one inspection, and one Letter of Credit.",
-    para2: "For the highest-value fit-out combination — tiles, stone, bathroom, and lighting — Avelion issues one multi-category quotation covering the full interior package. This is Avelion's target transaction type for GCC and Indian Ocean hospitality projects.",
+    headline: "Full lighting package — interior to exterior — one commercial invoice.",
+    para1:
+      "Avelion trades lighting systems as principal — commercial downlights, architectural linear profiles, smart controls, outdoor luminaires, and emergency lighting on one commercial invoice. For hotel and hospitality fit-out projects requiring a complete lighting specification across interior and exterior zones, this means one counterparty, one SGS or Bureau Veritas pre-shipment inspection, and one Letter of Credit drawn against Avelion.",
+    para2:
+      "For the highest-value interior fit-out combination — tiles, stone, bathroom, and lighting — Avelion issues one multi-category quotation covering the full specification. SASO certification for Saudi Arabia and ESMA for UAE are coordinated as part of the standard order process. For MEP contractors ordering electrical and lighting together, both categories are covered under one invoice — one consolidated inspection, one set of certification documents, one counterparty.",
   },
   rfqHeadline: "Request a Lighting Systems Quotation",
-  rfqSubtext: "Specify luminaire types, wattages, IP ratings, control system requirements, and project area. Indicative quotation in 5 business days.",
+  rfqSubtext:
+    "Specify luminaire types (commercial, architectural, outdoor, emergency), wattages, IP ratings, control system requirements (DALI, KNX), certification needs (SASO, ESMA, CE), and destination port. Indicative quotation in 5 business days.",
 };
 
 const waterproofingInsulation: CategoryPageData = {
