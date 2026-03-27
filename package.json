@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "seed:factories": "tsx scripts/seed-factories.ts",
+    "seed:corridors": "tsx scripts/seed-corridors.ts",
     "seed:products": "tsx scripts/seed-products.ts"
   },
   "dependencies": {

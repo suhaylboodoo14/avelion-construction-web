@@ -978,6 +978,40 @@ Update this section at the end of every Claude Code session.
             — Build: tsc clean, /factory-network SSG (○) 96.1 kB ✓
             — Language audit: 0 violations ✓
             — RULE: Zero hardcoded factory names in JSX ✓
+
+2026-03-27  Markets page (5 corridors) + Certifications page (10 standards) built.
+            — lib/corridors-data.ts: static editorial data for all 5 corridors;
+              each has: id, name, countries, headline, subheadline, opportunity,
+              marketSize, tradeRoute (treatyNote/port/transit), buyerTypes (3 per
+              corridor with icon), priorityCategories (with slugs), certifications,
+              complianceNote, whyAvelion, rfqHeadline
+            — app/markets/page.tsx: Server Component, exports metadata;
+              Hero (navy, breadcrumb, dual CTAs), Treaty advantage bar (5 CEPAs/FTAs),
+              renders MarketsClient, page-level CTA banner with corridor quick-links
+            — app/markets/MarketsClient.tsx: Client Component for tab interactivity;
+              5 corridor tabs with hash-based URL sync (onhashchange + history.replaceState);
+              each panel: OpportunityHero + TradeRoute panel + BuyerTypes (3 cards) +
+              PriorityCategories (badge links → /products/[category]) +
+              ComplianceNote with cert badges linking to /certifications +
+              WhyAvelion (navy panel, gold headline) + per-corridor CTA → /get-a-quote
+              Markets page CTA count: 5 corridor CTAs + 2 page-level = 7 total ≥ 6 min ✓
+            — app/certifications/page.tsx: Server Component, fully static;
+              Hero (navy, breadcrumb), 10 certification standard cards (SASO/ESMA/
+              KEBS/CE/IEC/GSO/ASTM/EN/UL-FM/BS476) each with: large gold code,
+              jurisdiction, description, applicable categories (badge links →
+              /products/[category]), corridors; 3-step inspection process
+              (Pre-Production / SGS·BV Inspection / Documentation Package);
+              'How to specify compliance' navy panel with 6 gold-bulleted RFQ
+              instructions; CTA → /get-a-quote
+            — scripts/seed-corridors.ts: seed script for 5 marketCorridor documents;
+              run: npm run seed:corridors
+            — package.json: seed:corridors script added
+            — Internal linking: all corridor priority categories link to
+              /products/[category]; all cert applicable categories link to
+              /products/[category]; both pages link to /get-a-quote; Footer
+              already has markets + certifications links ✓
+            — Build: /markets 104 kB (client JS), /certifications 96.2 kB ✓
+            — tsc clean, language audit 0 violations ✓
 ```
 
 ---

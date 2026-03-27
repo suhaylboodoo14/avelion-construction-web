@@ -1,0 +1,164 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { generatePageMetadata } from "@/lib/performance";
+import Breadcrumb from "@/components/ui/Breadcrumb";
+import MarketsClient from "./MarketsClient";
+
+// ─── Metadata ─────────────────────────────────────────────────────────────────
+
+export const metadata: Metadata = generatePageMetadata(
+  "Market Corridors",
+  "Avelion trades into 5 corridors: East Africa, GCC, Indian Ocean, South Asia, and Europe. Mauritius-routed access under COMESA, UAE CEPA, AfCFTA, and India CEPA.",
+  "/markets"
+);
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
+
+export default function MarketsPage() {
+  return (
+    <>
+      {/* ── Hero ────────────────────────────────────────────────────────── */}
+      <section
+        className="relative bg-navy overflow-hidden py-20 lg:py-28"
+        aria-labelledby="markets-hero-heading"
+      >
+        {/* Diagonal texture */}
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(45deg, #D4A855 0, #D4A855 1px, transparent 0, transparent 50%)",
+            backgroundSize: "12px 12px",
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumb
+            items={[{ label: "Home", href: "/" }, { label: "Markets" }]}
+            variant="light"
+          />
+
+          <div className="w-12 h-0.5 bg-gold mb-6" aria-hidden="true" />
+
+          <h1
+            id="markets-hero-heading"
+            className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight max-w-3xl"
+          >
+            Five Corridors.{" "}
+            <span className="text-gold">Mauritius-Routed Access</span>{" "}
+            to Every One.
+          </h1>
+
+          <p className="font-body text-base sm:text-lg text-white/70 mt-6 max-w-2xl leading-relaxed">
+            Avelion operates under the Mauritius-UAE CEPA, COMESA, SADC, AfCFTA, and
+            India-Mauritius CEPA — preferential trade access across 80+ markets from a
+            single USD-banking jurisdiction. We trade as principal on every transaction.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 mt-10">
+            <Link
+              href="/get-a-quote"
+              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-6 py-3 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              Get a Quote for Your Corridor
+            </Link>
+            <Link
+              href="/certifications"
+              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              View Certifications
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Treaty advantage bar ────────────────────────────────────────── */}
+      <section
+        className="bg-navy-800 border-y border-gold/20"
+        aria-label="Mauritius trade treaty advantages"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 justify-center">
+            {[
+              { code: "UAE CEPA", note: "Active Jul 2024 · First African signatory" },
+              { code: "COMESA FTA", note: "20 African states" },
+              { code: "SADC FTA", note: "16 Southern African states" },
+              { code: "AfCFTA", note: "54 African countries" },
+              { code: "India CEPA", note: "Active 2025 · INR/MUR transactions" },
+            ].map(({ code, note }) => (
+              <div key={code} className="flex items-center gap-2">
+                <span className="font-body text-xs font-bold text-gold border border-gold/40 rounded px-2 py-0.5">
+                  {code}
+                </span>
+                <span className="font-body text-xs text-white/50">{note}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Tabbed corridor content (Client Component) ──────────────────── */}
+      <MarketsClient />
+
+      {/* ── Page-level CTA banner ────────────────────────────────────────── */}
+      <section
+        className="bg-navy py-20 border-t-2 border-gold"
+        aria-labelledby="markets-cta-heading"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-4">
+            Trade as Principal
+          </p>
+          <h2
+            id="markets-cta-heading"
+            className="font-display text-3xl sm:text-4xl font-semibold text-white mb-6"
+          >
+            One counterparty for every corridor.
+            <br />
+            <span className="text-gold">One commercial invoice per transaction.</span>
+          </h2>
+          <p className="font-body text-base text-white/70 max-w-xl mx-auto mb-10">
+            Avelion contracts directly with buyers across all five corridors — issuing the
+            commercial invoice as exporter of record on every transaction, regardless of
+            how many product categories the order includes.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/get-a-quote"
+              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-8 py-4 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              Submit an RFQ
+            </Link>
+            <Link
+              href="/factory-network"
+              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-8 py-4 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              View Factory Network
+            </Link>
+          </div>
+
+          {/* Corridor quick-links */}
+          <div className="flex flex-wrap gap-3 justify-center mt-12">
+            {[
+              { label: "East Africa", id: "east-africa" },
+              { label: "GCC",         id: "gcc" },
+              { label: "Indian Ocean", id: "indian-ocean" },
+              { label: "South Asia",   id: "south-asia" },
+              { label: "Europe",       id: "europe" },
+            ].map(({ label, id }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className="font-body text-xs font-medium text-white/50 border border-white/20 rounded-full px-4 py-1.5 hover:text-white hover:border-white/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
