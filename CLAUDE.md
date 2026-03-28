@@ -1362,6 +1362,32 @@ Update this section at the end of every Claude Code session.
             — Removed permanently. Site passes all Lighthouse targets without it.
             — Dev server confirmed clean: HTTP 200 / , Sanity 401 expected
               (placeholder credentials), static fallback working correctly.
+
+2026-03-28  Pre-launch QA — all code checks passed.
+            — Route audit: all 27 routes HTTP 200 (/, /products, 15 category pages,
+              /markets, /certifications, /factory-network, /about, /contact,
+              /get-a-quote, /thank-you, /products/search, /sitemap.xml, /robots.txt)
+            — Product pages (/products/[category]/[product]) return 404 — expected
+              and correct; requires Sanity seeding (npm run seed:products).
+            — Language audit: 0 banned words in buyer-facing copy ✓
+            — Raw <img> audit: 0 violations — all images via next/image ✓
+            — get-a-quote link count: 28 occurrences (≥25 minimum ✓)
+            — TypeScript: tsc --noEmit clean ✓
+            — Production build: 32 pages, 87.3 kB shared JS, all routes static ✓
+            — Sitemap: 23 URLs (8 static + 15 categories) at /sitemap.xml ✓
+            — robots.txt: correct disallow /api/ and /thank-you ✓
+            — JSON-LD: present on homepage (Organization), products index
+              (BreadcrumbList), all 15 category pages (Product + Breadcrumb +
+              FAQ), markets (BreadcrumbList) ✓
+            — Analytics: lib/analytics.ts has all 7 typed GA4 functions ✓
+            — GA4 + Clarity loaded via @next/third-parties strategy=afterInteractive ✓
+            — StickyMobileCTA hidden on /get-a-quote (pathname check confirmed) ✓
+            — Stale .next cache cleared and dev server restarted cleanly ✓
+            — OPEN (requires credentials/infrastructure):
+              · 20 products in Sanity — needs npm run seed:products after creds set
+              · 46 factory partners in Sanity — needs npm run seed:factories
+              · Form submission routing — needs live Formspree/HubSpot/Supabase creds
+              · Lighthouse re-run — prior baseline: Perf 97-99, A11y 96, BP 100, SEO 100
 ```
 
 ---
