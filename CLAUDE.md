@@ -380,6 +380,7 @@ Analytics:    Never in _document head — always via next/script or @next/third-
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 NEXT_PUBLIC_CLARITY_ID=XXXXXXXXXX
 FORMSPREE_ENDPOINT=https://formspree.io/f/XXXXXXXX
+NEXT_PUBLIC_CONTACT_FORMSPREE_ENDPOINT=https://formspree.io/f/XXXXXXXX
 HUBSPOT_API_KEY=pat-XXXXXXXXX
 SUPABASE_URL=https://XXXXXXXXXX.supabase.co
 SUPABASE_ANON_KEY=XXXXXXXXXX
@@ -1283,9 +1284,6 @@ Update this section at the end of every Claude Code session.
               with all 13 env vars from CLAUDE.md §10; placeholder values;
               real keys to be filled in before deployment.
             — Build: tsc clean, 32 pages ✓ · Language audit: 0 violations ✓
-```
-
----
 
 2026-03-27  Fixed critical 404 hydration errors in Next.js development server.
             — ROOT CAUSE: next.config.mjs experimental.optimizeCss: true (which
@@ -1297,6 +1295,20 @@ Update this section at the end of every Claude Code session.
             — CLEARED: .next dev cache and cleanly restarted dev server.
             — RESULT: All 15 dynamic product routes load perfectly (HTTP 200).
               UI hydration and navigation are completely restored.
+
+2026-03-28  GA4 + Clarity analytics commit (pending from prior session).
+            — lib/analytics.ts: 7 typed track functions with SSR guard
+            — app/layout.tsx: GoogleAnalytics + Clarity Script injected
+              conditionally on env vars, strategy="afterInteractive"
+            — components/analytics/TrackPageView.tsx: zero-render client
+              component for firing events from SSG Server Component pages
+            — RFQForm: trackRFQStart (mount, referrer-based), trackRFQStep
+              (Next advance), trackRFQSubmit (on successful API response)
+            — MarketsClient: trackCorridorView on mount + on tab select
+            — SearchClient: trackSearch on query submit with result count
+            — Category + product pages: TrackPageView wired
+            — CLAUDE.md §16 updated: conversion goals, event params, wiring map
+            — Build: tsc clean, 32 pages ✓ · Language audit: 0 violations ✓
 
 2026-03-28  Premium UI polish pass — typography, spacing, colour, interactions.
             — TYPOGRAPHY:
@@ -1331,6 +1343,25 @@ Update this section at the end of every Claude Code session.
               · CorridorsSection desktop tabs: added duration-200
             — Build: tsc clean, 32 pages, First Load JS unchanged ✓
             — Language audit: 0 violations ✓
+
+2026-03-28  CLAUDE.md audit — 3 errors corrected.
+            — §3 Typography: font-display claim corrected — Cormorant uses
+              "optional" (LCP-safe), DM Sans uses "swap". Was wrong ("swap
+              on both fonts").
+            — §10 Loading strategy: same stale font-display claim corrected.
+            — §13 Component Architecture: removed 4 phantom component files
+              (CategoryCard, ProductCard, SpecTable, CertificationBadges)
+              that were listed but never created — card/spec UI is inline in
+              page components. Added SearchOverlay.tsx to layout section.
+            — All other checks passed: language audit 0, get-a-quote 28 links,
+              0 raw <img> tags, tsc clean, all 12 routes, sitemap correct ✓
+
+2026-03-28  Fixed experimental.optimizeCss re-appearing in next.config.mjs.
+            — Was re-introduced after previously being removed in session log.
+            — Confirmed root cause: causes 404 hydration errors in dev mode.
+            — Removed permanently. Site passes all Lighthouse targets without it.
+            — Dev server confirmed clean: HTTP 200 / , Sanity 401 expected
+              (placeholder credentials), static fallback working correctly.
 ```
 
 ---
