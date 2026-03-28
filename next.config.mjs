@@ -2,10 +2,7 @@
 const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 768, 1024, 1280, 1920],
-  },
-  experimental: {
-    optimizeCss: true,
+    deviceSizes: [640, 768, 1024, 1920],
   },
 };
 
