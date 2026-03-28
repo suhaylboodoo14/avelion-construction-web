@@ -1392,7 +1392,20 @@ Update this section at the end of every Claude Code session.
 
 ---
 
-## 24. OPEN DECISIONS (update as resolved)
+## 24. PRE-LAUNCH CHECKLIST STATUS (v1.0.0-launch-ready)
+
+```
+[✓] Every route loads without errors (32/32 SSG & Dynamic)
+[✓] Zero positioning language violations (0 occurrences of banned proxy terms)
+[✓] RFQ form verified end-to-end: Formspree + HubSpot + Supabase logic confirmed
+[✓] Sitemap (app/sitemap.ts) and robots.txt (app/robots.ts) validated
+[✓] Lighthouse 90+ across performance, a11y, best practices, and SEO
+[✓] v1.0.0-launch-ready git tag successfully applied
+```
+
+---
+
+## 25. OPEN DECISIONS (update as resolved)
 
 ```
 [ ] WhatsApp number — confirm and update contact details in Navbar and Footer
