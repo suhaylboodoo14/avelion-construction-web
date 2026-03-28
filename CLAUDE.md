@@ -98,7 +98,8 @@ Any match in buyer-facing copy = **fix before committing**.
 | Body         | DM Sans               | 400, 500, 600| All body copy, labels, nav, buttons, forms|
 
 Load via `next/font/google`. Never via `@import` or external `<link>` tags.
-`font-display: swap` on both fonts.
+- Cormorant Garamond: `display: "optional"` — prevents LCP regression from font-swap time
+- DM Sans: `display: "swap"` — body font, safe for swap
 
 ### Tailwind config tokens (tailwind.config.ts):
 ```js
@@ -366,7 +367,9 @@ WhatsApp:     WhatsApp Business link (wa.me pre-filled message)
 
 ### Loading strategy:
 ```
-Fonts:        next/font/google — subsets: ['latin'], display: 'swap', preload: true
+Fonts:        next/font/google — subsets: ['latin'], preload: true
+              Cormorant Garamond: display: 'optional' (LCP-safe)
+              DM Sans: display: 'swap'
 Images:       next/image only — zero raw <img> tags anywhere
 Scripts:      next/script strategy='afterInteractive' for all third-party scripts
 Analytics:    Never in _document head — always via next/script or @next/third-parties
@@ -469,20 +472,20 @@ Breadcrumb.tsx      — renders from { label, href }[] array
 
 ### /components/layout/:
 ```
-Navbar.tsx             — sticky, backdrop-blur on scroll
+Navbar.tsx             — sticky, backdrop-blur on scroll, search button, mobile drawer
 ProductsMegaMenu.tsx   — 15 category cards, keyboard accessible
+SearchOverlay.tsx      — full-screen navy overlay, large SearchInput, suggested categories
 Footer.tsx             — 4 columns, registration block, legal disclaimer
 ```
 
 ### /components/products/:
 ```
-FilterSidebar.tsx       — client-side filters: category, corridor, certification, type
-SearchInput.tsx         — debounced 300ms, full-screen overlay
-CategoryCard.tsx        — used on /products index and mega-menu
-ProductCard.tsx         — used on category pages and related products
-SpecTable.tsx           — key-value spec display
-CertificationBadges.tsx
+FilterSidebar.tsx       — client-side filters: corridor, certification, product type
+SearchInput.tsx         — debounced 300ms, ARIA combobox dropdown, compact/overlay sizes
 ```
+Note: CategoryCard, ProductCard, SpecTable, CertificationBadges are NOT separate
+component files. Card and spec UI is implemented inline in the relevant page
+components (products/page.tsx, [category]/page.tsx, [product]/page.tsx).
 
 ### /lib/:
 ```
