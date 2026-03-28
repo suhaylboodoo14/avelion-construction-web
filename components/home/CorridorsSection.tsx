@@ -118,7 +118,7 @@ function DesktopTabs({ active, onSelect }: { active: string; onSelect: (id: stri
             aria-controls={`panel-${c.id}`}
             id={`tab-${c.id}`}
             onClick={() => onSelect(c.id)}
-            className={`relative px-6 py-4 font-body text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
+            className={`relative px-6 py-4 font-body text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
               active === c.id
                 ? "text-navy after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-gold"
                 : "text-dark hover:text-navy"
@@ -200,7 +200,7 @@ function CorridorPanel({ corridor }: { corridor: typeof CORRIDORS[number] }) {
 
         <Link
           href="/get-a-quote"
-          className="mt-auto inline-flex min-h-[44px] items-center justify-center rounded bg-gold px-6 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+          className="mt-auto inline-flex min-h-[44px] items-center justify-center rounded bg-gold px-6 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors duration-200 hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
         >
           Enquire for {corridor.name}
         </Link>
@@ -267,7 +267,7 @@ export default function CorridorsSection() {
   return (
     <section
       id="corridors"
-      className="bg-white py-24 lg:py-32"
+      className="bg-white py-28 lg:py-36"
       aria-labelledby="corridors-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-12">

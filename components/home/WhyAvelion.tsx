@@ -71,7 +71,7 @@ export default function WhyAvelion() {
               {/* CTA */}
               <Link
                 href={pillar.href}
-                className="mt-6 inline-flex items-center font-body text-sm font-semibold text-gold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="mt-6 inline-flex items-center font-body text-sm font-semibold text-gold underline-offset-4 transition-all duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
               >
                 {pillar.cta}
               </Link>
@@ -83,7 +83,7 @@ export default function WhyAvelion() {
         <div className="mt-16 border-t border-navy/10 pt-10 text-center">
           <Link
             href="/get-a-quote"
-            className="inline-flex min-h-[52px] items-center justify-center rounded bg-navy px-10 font-body text-sm font-bold uppercase tracking-widest text-white transition-colors hover:bg-navy-800 active:bg-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+            className="inline-flex min-h-[52px] items-center justify-center rounded bg-navy px-10 font-body text-sm font-bold uppercase tracking-widest text-white transition-colors duration-200 hover:bg-navy-800 active:bg-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
           >
             Start Your Enquiry
           </Link>

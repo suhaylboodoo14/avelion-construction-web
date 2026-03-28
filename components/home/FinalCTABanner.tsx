@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function FinalCTABanner() {
   return (
     <section
-      className="relative overflow-hidden bg-navy py-24 lg:py-32"
+      className="relative overflow-hidden bg-gradient-to-b from-navy to-[#0A1628] py-28 lg:py-36"
       aria-labelledby="final-cta-heading"
     >
       {/* Gold top border */}
@@ -69,13 +69,13 @@ export default function FinalCTABanner() {
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link
               href="/get-a-quote"
-              className="inline-flex min-h-[56px] w-full items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:w-auto"
+              className="inline-flex min-h-[56px] w-full items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors duration-200 hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:w-auto"
             >
               Get a Quote
             </Link>
             <Link
               href="/contact"
-              className="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded border-2 border-white/20 px-10 font-body text-sm font-semibold text-white transition-colors hover:border-gold/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:w-auto"
+              className="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded border-2 border-white/20 px-10 font-body text-sm font-semibold text-white transition-colors duration-200 hover:border-gold/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:w-auto"
             >
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />

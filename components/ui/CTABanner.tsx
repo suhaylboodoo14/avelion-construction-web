@@ -51,7 +51,7 @@ export default function CTABanner({
         <h2
           id="cta-banner-heading"
           className={[
-            "font-display text-3xl sm:text-4xl font-semibold mb-4 leading-tight",
+            "font-display text-4xl sm:text-5xl font-semibold mb-4 leading-tight",
             isNavy ? "text-white" : "text-navy",
           ].join(" ")}
         >
@@ -75,7 +75,7 @@ export default function CTABanner({
           <Link
             href={primaryCTA.href}
             className={[
-              "inline-flex items-center gap-2 font-body font-semibold text-sm px-8 py-4 rounded transition-colors focus-visible:outline-none focus-visible:ring-2",
+              "inline-flex items-center gap-2 font-body font-semibold text-sm px-8 py-4 rounded transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2",
               isNavy
                 ? "bg-gold text-navy hover:bg-gold-400 focus-visible:ring-white"
                 : "bg-navy text-white hover:bg-navy-800 focus-visible:ring-navy",
@@ -91,7 +91,7 @@ export default function CTABanner({
             <Link
               href={secondaryCTA.href}
               className={[
-                "inline-flex items-center gap-2 font-body font-medium text-sm px-8 py-4 rounded border transition-colors focus-visible:outline-none focus-visible:ring-2",
+                "inline-flex items-center gap-2 font-body font-medium text-sm px-8 py-4 rounded border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2",
                 isNavy
                   ? "border-white/30 text-white hover:border-white/60 hover:bg-white/5 focus-visible:ring-gold"
                   : "border-navy/30 text-navy hover:border-navy hover:bg-navy/5 focus-visible:ring-navy",

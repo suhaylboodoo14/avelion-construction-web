@@ -30,7 +30,7 @@ export default function MarketsPage() {
       />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section
-        className="relative bg-navy overflow-hidden py-20 lg:py-28"
+        className="relative bg-navy overflow-hidden py-20 lg:py-32"
         aria-labelledby="markets-hero-heading"
       >
         {/* Diagonal texture */}
@@ -70,13 +70,13 @@ export default function MarketsPage() {
           <div className="flex flex-col sm:flex-row gap-4 mt-10">
             <Link
               href="/get-a-quote"
-              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-6 py-3 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-6 py-3 rounded hover:bg-gold-400 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Get a Quote for Your Corridor
             </Link>
             <Link
               href="/certifications"
-              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               View Certifications
             </Link>
@@ -114,7 +114,7 @@ export default function MarketsPage() {
 
       {/* ── Page-level CTA banner ────────────────────────────────────────── */}
       <section
-        className="bg-navy py-20 border-t-2 border-gold"
+        className="bg-navy py-20 lg:py-32 border-t-2 border-gold"
         aria-labelledby="markets-cta-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -123,7 +123,7 @@ export default function MarketsPage() {
           </p>
           <h2
             id="markets-cta-heading"
-            className="font-display text-3xl sm:text-4xl font-semibold text-white mb-6"
+            className="font-display text-4xl sm:text-5xl font-semibold text-white mb-6"
           >
             One counterparty for every corridor.
             <br />
@@ -138,7 +138,7 @@ export default function MarketsPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/get-a-quote"
-              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-8 py-4 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-8 py-4 rounded hover:bg-gold-400 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Submit an RFQ
             </Link>

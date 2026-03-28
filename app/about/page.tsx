@@ -177,7 +177,7 @@ export default function AboutPage() {
           <blockquote aria-labelledby="thesis-heading">
             <p
               id="thesis-heading"
-              className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight"
+              className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold italic text-white leading-tight"
             >
               &ldquo;China has the capacity.
               <br className="hidden sm:block" />
@@ -219,7 +219,7 @@ export default function AboutPage() {
 
       {/* ── 3. Principal trader definition ───────────────────────────── */}
       <section
-        className="bg-stone-50 py-20"
+        className="bg-navy py-24 lg:py-32"
         aria-labelledby="principal-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -231,7 +231,7 @@ export default function AboutPage() {
               </p>
               <h2
                 id="principal-heading"
-                className="font-display text-3xl sm:text-4xl font-semibold text-navy leading-tight"
+                className="font-display text-3xl sm:text-4xl font-semibold text-white leading-tight"
               >
                 Avelion is not a trading desk.
                 <br />
@@ -239,16 +239,16 @@ export default function AboutPage() {
                 <br />
                 <span className="text-gold">The counterparty.</span>
               </h2>
-              <p className="font-body text-base text-dark mt-6 leading-relaxed">
+              <p className="font-body text-base text-white/70 mt-6 leading-relaxed">
                 The distinction matters commercially. When Avelion issues the commercial
                 invoice, the buyer has one entity to negotiate with, one entity on the
                 Letter of Credit, one entity responsible for delivery — and one entity
                 to hold accountable.
               </p>
-              <div className="mt-8">
+              <div className="mt-10">
                 <Link
                   href="/get-a-quote"
-                  className="inline-flex items-center gap-2 bg-navy text-white font-body font-semibold text-sm px-6 py-3 rounded hover:bg-navy-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="inline-flex items-center gap-2 bg-gold text-navy font-body font-bold text-sm px-8 py-4 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy uppercase tracking-widest"
                 >
                   Submit an RFQ
                 </Link>
@@ -264,21 +264,21 @@ export default function AboutPage() {
                     className={[
                       "flex gap-5 py-6",
                       index < PRINCIPAL_TRADER_ITEMS.length - 1
-                        ? "border-b border-mid"
+                        ? "border-b border-white/10"
                         : "",
                     ].join(" ")}
                   >
                     <span
-                      className="font-display text-3xl font-semibold text-gold/30 leading-none flex-shrink-0 w-10"
+                      className="font-display text-3xl font-semibold text-gold leading-none flex-shrink-0 w-10"
                       aria-hidden="true"
                     >
                       {item.number}
                     </span>
                     <div>
-                      <h3 className="font-body text-sm font-semibold text-navy mb-2">
+                      <h3 className="font-body text-sm font-semibold text-white mb-2">
                         {item.title}
                       </h3>
-                      <p className="font-body text-sm text-dark leading-relaxed">
+                      <p className="font-body text-sm text-white/60 leading-relaxed">
                         {item.description}
                       </p>
                     </div>
@@ -291,21 +291,25 @@ export default function AboutPage() {
       </section>
 
       {/* ── 4. Director statement ─────────────────────────────────────── */}
-      <section className="bg-white py-20 border-t border-mid">
+      <section className="bg-white py-24 lg:py-32 border-t border-mid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-6">
-              Founder&apos;s Note
-            </p>
-            <blockquote>
-              <p className="font-display text-xl sm:text-2xl font-semibold text-navy leading-relaxed italic mb-6">
-                &ldquo;{DIRECTOR.bio}&rdquo;
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
+            <div className="lg:col-span-1">
+              <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest">
+                Founder&apos;s Note
               </p>
-              <footer>
-                <p className="font-body text-sm font-semibold text-navy">{DIRECTOR.name}</p>
-                <p className="font-body text-xs text-dark mt-0.5">{DIRECTOR.title}, Avelion Construction Supply Ltd</p>
-              </footer>
-            </blockquote>
+            </div>
+            <div className="lg:col-span-3">
+              <blockquote className="border-l-2 border-gold pl-6 sm:pl-8">
+                <p className="font-display text-xl sm:text-2xl text-navy leading-relaxed mb-8">
+                  &ldquo;{DIRECTOR.bio}&rdquo;
+                </p>
+                <footer>
+                  <p className="font-body text-sm font-bold text-navy uppercase tracking-widest">{DIRECTOR.name}</p>
+                  <p className="font-body text-xs text-dark mt-1">{DIRECTOR.title}, Avelion Construction Supply Ltd</p>
+                </footer>
+              </blockquote>
+            </div>
           </div>
         </div>
       </section>

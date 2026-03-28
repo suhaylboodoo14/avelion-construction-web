@@ -316,7 +316,7 @@ export default async function ProductPage({ params }: Props) {
               {catData.applications.map((app) => (
                 <div
                   key={app.title}
-                  className="rounded-lg border border-mid p-6 hover:border-gold/40 hover:shadow-sm transition-all"
+                  className="rounded-lg border border-mid p-6 hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <div className="w-10 h-10 rounded-full bg-navy/5 flex items-center justify-center mb-4">
                     <ApplicationIcon type={app.icon} />
@@ -482,7 +482,7 @@ export default async function ProductPage({ params }: Props) {
                 <Link
                   key={rel.slug}
                   href={`/products/${params.category}/${rel.slug}`}
-                  className="group flex flex-col gap-3 rounded-lg border border-mid p-5 hover:border-gold/40 hover:shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="group flex flex-col gap-3 rounded-lg border border-mid p-5 hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <span className="w-9 h-9 rounded-full bg-navy/5 flex items-center justify-center group-hover:bg-gold/10 transition-colors">
                     <CategoryIcon slug={params.category} className="w-4 h-4 text-navy group-hover:text-gold transition-colors" />

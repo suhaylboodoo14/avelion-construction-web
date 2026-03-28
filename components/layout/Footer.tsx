@@ -93,7 +93,7 @@ export default function Footer() {
                 <li key={cat.slug}>
                   <Link
                     href={`/products/${cat.slug}`}
-                    className="font-body text-sm text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:underline"
+                    className="font-body text-sm text-white/60 transition-colors duration-200 hover:text-gold focus-visible:outline-none focus-visible:underline"
                   >
                     {cat.name}
                   </Link>
@@ -120,7 +120,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-body text-sm text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:underline"
+                    className="font-body text-sm text-white/60 transition-colors duration-200 hover:text-gold focus-visible:outline-none focus-visible:underline"
                   >
                     {link.label}
                   </Link>
@@ -136,7 +136,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-body text-sm text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:underline"
+                    className="font-body text-sm text-white/60 transition-colors duration-200 hover:text-gold focus-visible:outline-none focus-visible:underline"
                   >
                     {link.label}
                   </Link>

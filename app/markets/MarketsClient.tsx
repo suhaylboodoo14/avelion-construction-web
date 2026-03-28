@@ -99,7 +99,7 @@ function CorridorPanel({ corridor }: { corridor: CorridorData }) {
           {corridor.buyerTypes.map((buyer: BuyerType) => (
             <div
               key={buyer.type}
-              className="bg-stone-50 border border-mid rounded-lg p-5 flex flex-col gap-3"
+              className="bg-stone-50 border border-mid rounded-lg p-5 flex flex-col gap-3 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
             >
               <div className="flex items-center gap-3">
                 <span className="flex-shrink-0 w-9 h-9 rounded-full bg-navy/5 flex items-center justify-center text-navy">
@@ -243,7 +243,7 @@ export default function MarketsClient() {
                 aria-controls={`panel-${corridor.id}`}
                 onClick={() => selectTab(corridor.id)}
                 className={[
-                  "flex-shrink-0 px-5 py-4 font-body text-sm font-medium transition-colors border-b-2 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold",
+                  "flex-shrink-0 px-5 py-4 font-body text-sm font-medium transition-colors duration-200 border-b-2 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold",
                   isActive
                     ? "border-gold text-navy font-semibold"
                     : "border-transparent text-dark hover:text-navy hover:border-mid",

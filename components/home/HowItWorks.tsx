@@ -108,13 +108,13 @@ export default function HowItWorks() {
         <div className="mt-16 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <Link
             href="/get-a-quote"
-            className="inline-flex min-h-[52px] w-full items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex min-h-[52px] w-full items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors duration-200 hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:w-auto"
           >
             Submit Your RFQ
           </Link>
           <Link
             href="/certifications"
-            className="inline-flex min-h-[52px] w-full items-center justify-center rounded border-2 border-navy/20 px-10 font-body text-sm font-semibold text-navy transition-colors hover:border-navy hover:bg-navy/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex min-h-[52px] w-full items-center justify-center rounded border-2 border-navy/20 px-10 font-body text-sm font-semibold text-navy transition-colors duration-200 hover:border-navy hover:bg-navy/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:w-auto"
           >
             View certification standards
           </Link>

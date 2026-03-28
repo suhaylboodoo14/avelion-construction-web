@@ -258,7 +258,7 @@ export default function CertificationsPage() {
             </Link>
             <Link
               href="/markets"
-              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               View Markets & Corridors
             </Link>
@@ -291,7 +291,7 @@ export default function CertificationsPage() {
               <div
                 key={std.code}
                 id={std.code.toLowerCase().replace("/", "-")}
-                className="border border-mid rounded-lg overflow-hidden hover:border-gold/40 transition-colors scroll-mt-20"
+                className="border border-mid rounded-lg overflow-hidden hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 scroll-mt-20"
               >
                 {/* Card header */}
                 <div className="bg-navy px-6 pt-6 pb-5 flex items-start gap-4">

@@ -16,7 +16,7 @@ const CERTIFICATIONS = [
 export default function CertificationsStrip() {
   return (
     <section
-      className="bg-white py-20"
+      className="bg-white py-24 lg:py-32"
       aria-labelledby="certs-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
@@ -67,7 +67,7 @@ export default function CertificationsStrip() {
           </p>
           <Link
             href="/get-a-quote"
-            className="flex-shrink-0 inline-flex min-h-[44px] items-center justify-center rounded bg-gold px-6 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            className="flex-shrink-0 inline-flex min-h-[44px] items-center justify-center rounded bg-gold px-6 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors duration-200 hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
           >
             Include in RFQ
           </Link>

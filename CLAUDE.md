@@ -1286,14 +1286,48 @@ Update this section at the end of every Claude Code session.
 
 2026-03-27  Fixed critical 404 hydration errors in Next.js development server.
             — ROOT CAUSE: next.config.mjs experimental.optimizeCss: true (which
-              was restored in the previous session) was intercepting the HTML 
-              stream in dev mode, causing Next.js core assets (layout.js, 
+              was restored in the previous session) was intercepting the HTML
+              stream in dev mode, causing Next.js core assets (layout.js,
               layout.css) to return 404s and breaking client-side hydration.
             — FIX: Removed experimental.optimizeCss permanently. The site
               already passes Lighthouse targets and this flag is too unstable.
             — CLEARED: .next dev cache and cleanly restarted dev server.
             — RESULT: All 15 dynamic product routes load perfectly (HTTP 200).
               UI hydration and navigation are completely restored.
+
+2026-03-28  Premium UI polish pass — typography, spacing, colour, interactions.
+            — TYPOGRAPHY:
+              · CTABanner headline: text-3xl sm:text-4xl → text-4xl sm:text-5xl
+                (all navy-bg section headlines now minimum 48px desktop)
+              · markets/page.tsx CTA h2: same upgrade to text-4xl sm:text-5xl
+              · About thesis blockquote: added italic to font-display class
+                (pull quotes and thesis statements now Cormorant italic)
+            — SPACING:
+              · CertificationsStrip: lg:py-28 → lg:py-32 (minimum py-20 lg:py-32)
+              · markets/page.tsx hero: lg:py-28 → lg:py-32
+              · markets/page.tsx CTA section: py-20 → py-20 lg:py-32
+              · CategoriesGrid CategoryCard: p-6 → p-6 lg:p-8 (desktop card padding)
+              · ProcurementScenarios card body: p-6 → p-6 lg:p-8
+            — COLOUR DISCIPLINE:
+              · Footer nav links: hover:text-white → hover:text-gold on all
+                Products, Markets, and Company column links
+              · All footer link hover states now consistently gold
+            — INTERACTIVE STATES:
+              · Cards upgraded site-wide: hover:shadow-sm/md → hover:shadow-lg
+                hover:-translate-y-0.5 transition-all duration-200
+                Applied to: CategoriesGrid, ProcurementScenarios, MarketsClient
+                buyer type cards, products/page.tsx category cards,
+                products/[category] related categories, products/[category]/[product]
+                application cards and related products, factory-network cards,
+                certifications standard cards, search results CategoryCard
+              · All primary/secondary CTAs: added duration-200 to transition-colors
+                Applied to: HeroSection, WhyAvelion, HowItWorks, FinalCTABanner,
+                CategoriesGrid, CertificationsStrip, ProcurementScenarios,
+                CorridorsSection, CTABanner, markets/page.tsx buttons
+              · MarketsClient tab bar: added duration-200 to transition-colors
+              · CorridorsSection desktop tabs: added duration-200
+            — Build: tsc clean, 32 pages, First Load JS unchanged ✓
+            — Language audit: 0 violations ✓
 ```
 
 ---

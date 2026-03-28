@@ -26,7 +26,7 @@ function CategoryCard({ cat }: { cat: Category }) {
     <li>
       <Link
         href={`/products/${cat.slug}`}
-        className="group relative flex h-full flex-col gap-4 border-l-2 border-transparent bg-white p-6 shadow-sm ring-1 ring-navy/5 transition-all duration-150 hover:border-l-gold hover:bg-stone-50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+        className="group relative flex h-full flex-col gap-4 border-l-2 border-transparent bg-white p-6 lg:p-8 shadow-sm ring-1 ring-navy/5 transition-all duration-200 hover:border-l-gold hover:bg-stone-50 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
       >
         {/* Icon + id row */}
         <div className="flex items-center justify-between">
@@ -76,7 +76,7 @@ export default async function CategoriesGrid() {
   return (
     <section
       id="categories"
-      className="bg-stone-50 py-24 lg:py-32"
+      className="bg-stone-50 py-28 lg:py-36"
       aria-labelledby="categories-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
@@ -118,13 +118,13 @@ export default async function CategoriesGrid() {
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Link
             href="/products"
-            className="inline-flex min-h-[52px] w-full items-center justify-center rounded bg-navy px-10 font-body text-sm font-bold uppercase tracking-widest text-white transition-colors hover:bg-navy-800 active:bg-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex min-h-[52px] w-full items-center justify-center rounded bg-navy px-10 font-body text-sm font-bold uppercase tracking-widest text-white transition-colors duration-200 hover:bg-navy-800 active:bg-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:w-auto"
           >
             View All 15 Categories
           </Link>
           <Link
             href="/get-a-quote"
-            className="inline-flex min-h-[52px] w-full items-center justify-center rounded border-2 border-gold px-10 font-body text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex min-h-[52px] w-full items-center justify-center rounded border-2 border-gold px-10 font-body text-sm font-semibold text-gold transition-colors duration-200 hover:bg-gold hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:w-auto"
           >
             Get a Multi-Category Quote
           </Link>

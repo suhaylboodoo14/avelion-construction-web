@@ -8,7 +8,7 @@ export default function HeroSection() {
     >
       {/* Subtle diagonal grid texture — CSS only, no raster */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
+        className="pointer-events-none absolute inset-0 opacity-[0.015]"
         aria-hidden="true"
         style={{
           backgroundImage: `
@@ -58,13 +58,13 @@ export default function HeroSection() {
         <div className="mt-10 flex flex-wrap gap-4">
           <Link
             href="/get-a-quote"
-            className="inline-flex min-h-[52px] items-center justify-center rounded bg-gold px-8 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            className="inline-flex min-h-[52px] items-center justify-center rounded bg-gold px-8 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors duration-200 hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
           >
             Get a Quote
           </Link>
           <Link
             href="/products"
-            className="inline-flex min-h-[52px] items-center justify-center rounded border-2 border-gold/60 px-8 font-body text-sm font-bold uppercase tracking-widest text-gold transition-colors hover:border-gold hover:bg-gold/10 active:bg-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            className="inline-flex min-h-[52px] items-center justify-center rounded border-2 border-gold/60 px-8 font-body text-sm font-bold uppercase tracking-widest text-gold transition-colors duration-200 hover:border-gold hover:bg-gold/10 active:bg-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
           >
             Explore Categories
           </Link>

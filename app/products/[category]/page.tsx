@@ -125,7 +125,7 @@ function FactoryHighlights({
   categoryName: string;
 }) {
   return (
-    <section className="bg-stone-50 py-20 lg:py-24" aria-labelledby="factory-heading">
+    <section className="bg-stone-50 py-24 lg:py-32" aria-labelledby="factory-heading">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mb-10">
           <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
@@ -388,7 +388,7 @@ export default async function CategoryPage({
             {data.productTypes.map((product) => (
               <div
                 key={product.name}
-                className="flex flex-col rounded-xl border border-navy/8 bg-white p-6 shadow-sm"
+                className="flex flex-col rounded-xl border border-navy/8 border-t-2 border-t-gold/40 bg-white p-6 shadow-sm"
               >
                 <h3 className="mb-2 font-body text-sm font-bold text-navy">{product.name}</h3>
                 <p className="flex-1 font-body text-xs leading-relaxed text-dark">
@@ -510,13 +510,13 @@ export default async function CategoryPage({
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link
               href={`/get-a-quote?category=${cat.slug}`}
-              className="inline-flex min-h-[52px] items-center justify-center rounded bg-gold px-8 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center rounded bg-gold px-8 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
             >
               Include Certifications in RFQ
             </Link>
             <Link
               href="/certifications"
-              className="inline-flex min-h-[52px] items-center justify-center rounded border-2 border-white/20 px-8 font-body text-sm font-semibold text-white transition-colors hover:border-gold/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center rounded border-2 border-white/20 px-8 font-body text-sm font-semibold text-white transition-colors hover:border-gold/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
             >
               Full Standards Guide →
             </Link>
@@ -597,7 +597,7 @@ export default async function CategoryPage({
               <Link
                 key={related.slug}
                 href={`/products/${related.slug}`}
-                className="group flex flex-col gap-4 rounded-xl border border-navy/8 bg-stone-50 p-6 transition-all hover:border-gold/40 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="group flex flex-col gap-4 rounded-xl border border-navy/8 bg-stone-50 p-6 transition-all duration-200 hover:border-gold/40 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
               >
                 <div className="flex items-start justify-between">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy/5 text-navy transition-colors group-hover:bg-gold/10 group-hover:text-gold">
@@ -608,7 +608,7 @@ export default async function CategoryPage({
                   </span>
                 </div>
                 <div>
-                  <h3 className="font-body text-sm font-bold text-navy transition-colors group-hover:text-gold">
+                  <h3 className="font-display text-lg font-bold leading-tight text-navy transition-colors group-hover:text-gold">
                     {related.name}
                   </h3>
                   <p className="mt-1 font-body text-xs text-dark">{related.tagline}</p>

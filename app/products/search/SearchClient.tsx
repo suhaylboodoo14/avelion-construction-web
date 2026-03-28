@@ -15,7 +15,7 @@ function CategoryCard({ result }: { result: SearchResult }) {
   return (
     <Link
       href={`/products/${category.slug}`}
-      className="group flex gap-4 rounded-lg border border-mid bg-white p-5 hover:border-gold/40 hover:shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+      className="group flex gap-4 rounded-lg border border-mid bg-white p-5 hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
     >
       <span className="flex-shrink-0 w-10 h-10 rounded-full bg-navy/5 flex items-center justify-center text-navy group-hover:bg-gold/10 transition-colors">
         <CategoryIcon slug={category.slug} className="w-5 h-5" />

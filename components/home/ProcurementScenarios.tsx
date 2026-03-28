@@ -78,7 +78,7 @@ const CORRIDOR_COLOR: Record<string, string> = {
 export default function ProcurementScenarios() {
   return (
     <section
-      className="bg-stone-50 py-24 lg:py-32"
+      className="bg-stone-50 py-28 lg:py-36"
       aria-labelledby="scenarios-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
@@ -105,7 +105,7 @@ export default function ProcurementScenarios() {
           {SCENARIOS.map((s) => (
             <article
               key={s.id}
-              className="flex flex-col overflow-hidden rounded-xl border border-navy/10 bg-white shadow-sm"
+              className="flex flex-col overflow-hidden rounded-xl border border-navy/10 bg-white shadow-sm transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
             >
               {/* Card header */}
               <div className="border-b border-navy/5 bg-navy p-6">
@@ -123,7 +123,7 @@ export default function ProcurementScenarios() {
               </div>
 
               {/* Card body */}
-              <div className="flex flex-1 flex-col gap-5 p-6">
+              <div className="flex flex-1 flex-col gap-5 p-6 lg:p-8">
                 <p className="font-body text-sm leading-relaxed text-dark">
                   {s.description}
                 </p>
@@ -176,7 +176,7 @@ export default function ProcurementScenarios() {
               <div className="border-t border-navy/5 px-6 py-4">
                 <Link
                   href="/get-a-quote"
-                  className="inline-flex w-full min-h-[44px] items-center justify-center rounded bg-gold font-body text-xs font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                  className="inline-flex w-full min-h-[44px] items-center justify-center rounded bg-gold font-body text-xs font-bold uppercase tracking-widest text-navy transition-colors duration-200 hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                 >
                   Submit a Similar Enquiry
                 </Link>

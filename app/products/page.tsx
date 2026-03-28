@@ -173,7 +173,7 @@ export default async function ProductsPage() {
 
       {/* ── Quick-jump navigation ──────────────────────────────────────────── */}
       <nav
-        className="sticky top-16 z-20 border-b border-navy/10 bg-white py-3 shadow-sm"
+        className="sticky top-16 z-20 border-b border-navy/10 bg-white/90 py-4 shadow-sm backdrop-blur-md"
         aria-label="Jump to category"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
@@ -211,7 +211,7 @@ export default async function ProductsPage() {
                 <article
                   key={cat.slug}
                   id={cat.slug}
-                  className="flex flex-col overflow-hidden rounded-xl border border-navy/8 bg-white shadow-sm scroll-mt-32"
+                  className="group flex flex-col overflow-hidden rounded-xl border border-navy/8 bg-white shadow-sm scroll-mt-32 transition-all duration-200 hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5"
                 >
                   {/* Card header — navy */}
                   <div className="border-b border-navy/5 bg-navy p-6">
@@ -292,11 +292,11 @@ export default async function ProductsPage() {
           </div>
 
           {/* Not sure which category — RFQ prompt */}
-          <div className="mt-12 rounded-xl border border-gold/20 bg-white p-8 text-center shadow-sm">
-            <p className="font-display text-2xl font-bold text-navy lg:text-3xl">
+          <div className="mt-12 rounded-xl border border-gold/20 bg-navy p-8 text-center shadow-sm ring-1 ring-gold/10">
+            <p className="font-display text-2xl font-bold text-white lg:text-3xl">
               Not sure which category your project needs?
             </p>
-            <p className="mx-auto mt-3 max-w-xl font-body text-sm leading-relaxed text-dark">
+            <p className="mx-auto mt-3 max-w-xl font-body text-sm leading-relaxed text-white/70">
               Submit an RFQ with your project description and Bill of Quantities.
               Avelion will recommend the right categories and issue an indicative
               multi-category quotation within 5 business days.

@@ -69,7 +69,7 @@ function RatingStars({ rating }: { rating: number }) {
 
 function FactoryCard({ partner }: { partner: FactoryPartner }) {
   return (
-    <div className="bg-white border border-mid rounded-lg p-5 flex flex-col gap-3 hover:border-gold/40 hover:shadow-sm transition-all">
+    <div className="bg-white border border-mid rounded-lg p-5 flex flex-col gap-3 hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div>

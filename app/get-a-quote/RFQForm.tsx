@@ -754,7 +754,7 @@ export default function RFQForm() {
 
       {/* Form area */}
       <div className="lg:col-span-2">
-        <div className="rounded-xl border border-navy/10 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+        <div className="rounded-xl border border-navy/10 border-t-4 border-t-gold bg-white p-8 shadow-xl sm:p-10 lg:p-12">
           <ProgressBar currentStep={step} />
 
           {/* Step heading */}

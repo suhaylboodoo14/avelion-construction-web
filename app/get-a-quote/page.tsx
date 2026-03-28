@@ -13,7 +13,7 @@ export default function GetAQuotePage() {
     <div className="min-h-screen bg-stone-50">
       {/* Page header */}
       <div className="bg-navy">
-        <div className="mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-12 lg:py-24">
           <div className="h-[3px] w-12 rounded-full bg-gold mb-6" aria-hidden="true" />
           <h1 className="font-display text-4xl font-bold text-white lg:text-5xl">
             Request a Quotation
@@ -26,7 +26,7 @@ export default function GetAQuotePage() {
       </div>
 
       {/* Form */}
-      <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-14">
+      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-20">
         <RFQForm />
       </div>
     </div>
