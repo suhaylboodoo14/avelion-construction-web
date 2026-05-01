@@ -47,8 +47,8 @@ const EMPTY_FORM: AllFormData = {
 // ─── Shared input classes ─────────────────────────────────────────────────────
 
 const inputCls =
-  "w-full rounded border border-navy/20 bg-white px-4 py-3 font-body text-sm text-navy placeholder:text-dark/50 transition-colors focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20";
-const labelCls = "mb-1.5 block font-body text-xs font-semibold uppercase tracking-widest text-navy/60";
+  "w-full rounded border border-graphite/20 bg-white px-4 py-3 font-body text-sm text-graphite placeholder:text-steel/50 transition-colors focus:border-copper focus:outline-none focus:ring-2 focus:ring-copper/20";
+const labelCls = "mb-1.5 block font-body text-xs font-semibold uppercase tracking-widest text-graphite/60";
 const errorCls = "mt-1.5 font-body text-xs text-red-600";
 
 // ─── Step 1 ───────────────────────────────────────────────────────────────────
@@ -63,7 +63,7 @@ function Step1({ data, errors, onChange }: {
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className={labelCls}>
-            Full name <span className="text-gold">*</span>
+            Full name <span className="text-copper">*</span>
           </label>
           <input
             id="fullName"
@@ -82,7 +82,7 @@ function Step1({ data, errors, onChange }: {
 
         <div>
           <label htmlFor="company" className={labelCls}>
-            Company <span className="text-gold">*</span>
+            Company <span className="text-copper">*</span>
           </label>
           <input
             id="company"
@@ -102,7 +102,7 @@ function Step1({ data, errors, onChange }: {
 
       <div>
         <label htmlFor="email" className={labelCls}>
-          Email address <span className="text-gold">*</span>
+          Email address <span className="text-copper">*</span>
         </label>
         <input
           id="email"
@@ -122,7 +122,7 @@ function Step1({ data, errors, onChange }: {
       <div>
         <label htmlFor="whatsapp" className={labelCls}>
           WhatsApp number{" "}
-          <span className="font-normal normal-case tracking-normal text-dark/50">(optional)</span>
+          <span className="font-normal normal-case tracking-normal text-steel/50">(optional)</span>
         </label>
         <input
           id="whatsapp"
@@ -138,7 +138,7 @@ function Step1({ data, errors, onChange }: {
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="country" className={labelCls}>
-            Country <span className="text-gold">*</span>
+            Country <span className="text-copper">*</span>
           </label>
           <select
             id="country"
@@ -159,7 +159,7 @@ function Step1({ data, errors, onChange }: {
 
         <div>
           <label htmlFor="role" className={labelCls}>
-            Your role <span className="text-gold">*</span>
+            Your role <span className="text-copper">*</span>
           </label>
           <select
             id="role"
@@ -190,9 +190,9 @@ function Step2({ data, errors, onChange, onMultiToggle }: {
       {/* Categories */}
       <fieldset>
         <legend className={labelCls}>
-          Product categories <span className="text-gold">*</span>
+          Product categories <span className="text-copper">*</span>
         </legend>
-        <p className="mb-3 font-body text-xs text-dark/60">Select all that apply to your project.</p>
+        <p className="mb-3 font-body text-xs text-steel/60">Select all that apply to your project.</p>
         {errors.categories && (
           <p className={`mb-3 ${errorCls}`} role="alert">{errors.categories}</p>
         )}
@@ -204,19 +204,19 @@ function Step2({ data, errors, onChange, onMultiToggle }: {
                 key={cat.slug}
                 className={`flex cursor-pointer items-start gap-3 rounded border p-3 transition-colors ${
                   checked
-                    ? "border-gold bg-gold/5"
-                    : "border-navy/10 hover:border-gold/40"
+                    ? "border-copper bg-copper/5"
+                    : "border-graphite/10 hover:border-copper/40"
                 }`}
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={() => onMultiToggle("categories", cat.slug)}
-                  className="mt-0.5 h-4 w-4 flex-shrink-0 accent-gold"
+                  className="mt-0.5 h-4 w-4 flex-shrink-0 accent-copper"
                 />
                 <div>
-                  <span className="font-body text-sm font-medium text-navy">{cat.name}</span>
-                  <span className="block font-body text-xs text-dark/60">{cat.tagline}</span>
+                  <span className="font-body text-sm font-medium text-graphite">{cat.name}</span>
+                  <span className="block font-body text-xs text-steel/60">{cat.tagline}</span>
                 </div>
               </label>
             );
@@ -227,7 +227,7 @@ function Step2({ data, errors, onChange, onMultiToggle }: {
       {/* Quantity */}
       <div>
         <label htmlFor="quantity-amount" className={labelCls}>
-          Quantity <span className="text-gold">*</span>
+          Quantity <span className="text-copper">*</span>
         </label>
         <div className="flex gap-2">
           <input
@@ -258,7 +258,7 @@ function Step2({ data, errors, onChange, onMultiToggle }: {
       {/* Destination port */}
       <div>
         <label htmlFor="destinationPort" className={labelCls}>
-          Destination port <span className="text-gold">*</span>
+          Destination port <span className="text-copper">*</span>
         </label>
         <input
           id="destinationPort"
@@ -278,7 +278,7 @@ function Step2({ data, errors, onChange, onMultiToggle }: {
       <fieldset>
         <legend className={labelCls}>
           Required certifications{" "}
-          <span className="font-normal normal-case tracking-normal text-dark/50">(optional)</span>
+          <span className="font-normal normal-case tracking-normal text-steel/50">(optional)</span>
         </legend>
         <div className="flex flex-wrap gap-2 mt-2">
           {CERTIFICATION_OPTIONS.map((cert) => {
@@ -288,15 +288,15 @@ function Step2({ data, errors, onChange, onMultiToggle }: {
                 key={cert.code}
                 className={`flex cursor-pointer items-center gap-2 rounded border px-3 py-2 transition-colors ${
                   checked
-                    ? "border-gold bg-gold/5 text-navy"
-                    : "border-navy/10 text-dark hover:border-gold/40"
+                    ? "border-copper bg-copper/5 text-graphite"
+                    : "border-graphite/10 text-steel hover:border-copper/40"
                 }`}
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={() => onMultiToggle("certifications", cert.code)}
-                  className="h-3.5 w-3.5 accent-gold"
+                  className="h-3.5 w-3.5 accent-copper"
                 />
                 <span className="font-body text-sm">{cert.label}</span>
               </label>
@@ -309,7 +309,7 @@ function Step2({ data, errors, onChange, onMultiToggle }: {
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="incoterm" className={labelCls}>
-            Preferred Incoterm <span className="text-gold">*</span>
+            Preferred Incoterm <span className="text-copper">*</span>
           </label>
           <select
             id="incoterm"
@@ -321,12 +321,12 @@ function Step2({ data, errors, onChange, onMultiToggle }: {
               <option key={t} value={t}>{t}</option>
             ))}
           </select>
-          <p className="mt-1.5 font-body text-[11px] text-dark/50">ICC Incoterms 2020</p>
+          <p className="mt-1.5 font-body text-[11px] text-steel/50">ICC Incoterms 2020</p>
         </div>
 
         <div>
           <label htmlFor="paymentPreference" className={labelCls}>
-            Payment preference <span className="text-gold">*</span>
+            Payment preference <span className="text-copper">*</span>
           </label>
           <select
             id="paymentPreference"
@@ -370,7 +370,7 @@ function Step3({ data, errors, onChange, onFile }: {
       {/* Timeline */}
       <fieldset>
         <legend className={labelCls}>
-          Project timeline <span className="text-gold">*</span>
+          Project timeline <span className="text-copper">*</span>
         </legend>
         <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {TIMELINE_OPTIONS.map((option) => {
@@ -380,8 +380,8 @@ function Step3({ data, errors, onChange, onFile }: {
                 key={option.value}
                 className={`flex cursor-pointer items-center gap-3 rounded border p-3 transition-colors ${
                   selected
-                    ? "border-gold bg-gold/5"
-                    : "border-navy/10 hover:border-gold/40"
+                    ? "border-copper bg-copper/5"
+                    : "border-graphite/10 hover:border-copper/40"
                 }`}
               >
                 <input
@@ -390,9 +390,9 @@ function Step3({ data, errors, onChange, onFile }: {
                   value={option.value}
                   checked={selected}
                   onChange={() => onChange("projectTimeline", option.value)}
-                  className="h-4 w-4 accent-gold"
+                  className="h-4 w-4 accent-copper"
                 />
-                <span className="font-body text-sm text-navy">{option.label}</span>
+                <span className="font-body text-sm text-graphite">{option.label}</span>
               </label>
             );
           })}
@@ -406,7 +406,7 @@ function Step3({ data, errors, onChange, onFile }: {
       <div>
         <label htmlFor="notes" className={labelCls}>
           Additional notes{" "}
-          <span className="font-normal normal-case tracking-normal text-dark/50">(optional)</span>
+          <span className="font-normal normal-case tracking-normal text-steel/50">(optional)</span>
         </label>
         <textarea
           id="notes"
@@ -417,7 +417,7 @@ function Step3({ data, errors, onChange, onFile }: {
           className={`${inputCls} resize-none`}
           maxLength={2000}
         />
-        <p className="mt-1 font-body text-[11px] text-dark/40 text-right">
+        <p className="mt-1 font-body text-[11px] text-steel/40 text-right">
           {(data.notes ?? "").length}/2000
         </p>
       </div>
@@ -426,7 +426,7 @@ function Step3({ data, errors, onChange, onFile }: {
       <div>
         <label className={labelCls}>
           BOQ / Specification file{" "}
-          <span className="font-normal normal-case tracking-normal text-dark/50">(optional)</span>
+          <span className="font-normal normal-case tracking-normal text-steel/50">(optional)</span>
         </label>
         <div
           onClick={() => fileRef.current?.click()}
@@ -434,19 +434,19 @@ function Step3({ data, errors, onChange, onFile }: {
           tabIndex={0}
           role="button"
           aria-label="Upload BOQ or specification file"
-          className="mt-1 flex cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed border-navy/20 px-6 py-8 text-center transition-colors hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="mt-1 flex cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed border-graphite/20 px-6 py-8 text-center transition-colors hover:border-copper/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
         >
-          <svg className="mx-auto mb-3 h-8 w-8 text-navy/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+          <svg className="mx-auto mb-3 h-8 w-8 text-graphite/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
           </svg>
           {data.boqFileName ? (
-            <p className="font-body text-sm font-medium text-navy">{data.boqFileName}</p>
+            <p className="font-body text-sm font-medium text-graphite">{data.boqFileName}</p>
           ) : (
             <>
-              <p className="font-body text-sm text-dark/70">
+              <p className="font-body text-sm text-steel/70">
                 Click to upload BOQ or specification file
               </p>
-              <p className="mt-1 font-body text-xs text-dark/40">
+              <p className="mt-1 font-body text-xs text-steel/40">
                 PDF, XLSX, DOCX — max 10 MB
               </p>
             </>
@@ -484,10 +484,10 @@ function ProgressBar({ currentStep }: { currentStep: number }) {
             <div
               className={`flex h-8 w-8 items-center justify-center rounded-full border-2 font-body text-xs font-bold transition-colors ${
                 s.number < currentStep
-                  ? "border-gold bg-gold text-navy"
+                  ? "border-copper bg-copper text-graphite"
                   : s.number === currentStep
-                  ? "border-gold bg-white text-gold"
-                  : "border-navy/20 bg-white text-navy/30"
+                  ? "border-copper bg-white text-copper"
+                  : "border-graphite/20 bg-white text-graphite/30"
               }`}
               aria-current={s.number === currentStep ? "step" : undefined}
             >
@@ -500,17 +500,17 @@ function ProgressBar({ currentStep }: { currentStep: number }) {
               )}
             </div>
             <span className={`hidden font-body text-[10px] uppercase tracking-wider sm:block ${
-              s.number === currentStep ? "text-navy font-semibold" : "text-dark/40"
+              s.number === currentStep ? "text-graphite font-semibold" : "text-steel/40"
             }`}>
               {s.label}
             </span>
           </div>
         ))}
       </div>
-      {/* Gold progress bar */}
-      <div className="h-1 w-full overflow-hidden rounded-full bg-navy/10">
+      {/* Copper progress bar */}
+      <div className="h-1 w-full overflow-hidden rounded-full bg-graphite/10">
         <div
-          className="h-full rounded-full bg-gold transition-all duration-500"
+          className="h-full rounded-full bg-copper transition-all duration-500"
           style={{ width: `${pct === 0 ? 16 : pct === 50 ? 58 : 100}%` }}
           role="progressbar"
           aria-valuenow={currentStep}
@@ -534,11 +534,11 @@ function Sidebar({ currentStep, selectedCategories }: {
   ).map((c) => c.name);
 
   return (
-    <aside className="flex flex-col gap-8 rounded-xl bg-navy p-8 lg:sticky lg:top-24 lg:h-fit">
+    <aside className="flex flex-col gap-8 rounded-xl bg-graphite p-8 lg:sticky lg:top-24 lg:h-fit">
       {/* Logo / brand */}
       <div>
         <div className="mb-1 flex items-center gap-2">
-          <span className="h-4 w-[3px] rounded-full bg-gold" aria-hidden="true" />
+          <span className="h-4 w-[3px] rounded-full bg-copper" aria-hidden="true" />
           <span className="font-display text-lg font-semibold text-white">Avelion</span>
         </div>
         <p className="font-body text-xs text-white/60">
@@ -548,7 +548,7 @@ function Sidebar({ currentStep, selectedCategories }: {
 
       {/* Step list */}
       <div>
-        <p className="mb-3 font-body text-[10px] font-semibold uppercase tracking-widest text-gold/60">
+        <p className="mb-3 font-body text-[10px] font-semibold uppercase tracking-widest text-copper/60">
           Form progress
         </p>
         <ul className="flex flex-col gap-2" role="list">
@@ -557,7 +557,7 @@ function Sidebar({ currentStep, selectedCategories }: {
               key={s.number}
               className={`flex items-center gap-3 font-body text-sm ${
                 s.number < currentStep
-                  ? "text-white/50 line-through decoration-gold/40"
+                  ? "text-white/50 line-through decoration-copper/40"
                   : s.number === currentStep
                   ? "font-semibold text-white"
                   : "text-white/50"
@@ -565,9 +565,9 @@ function Sidebar({ currentStep, selectedCategories }: {
             >
               <span className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
                 s.number < currentStep
-                  ? "bg-gold text-navy"
+                  ? "bg-copper text-graphite"
                   : s.number === currentStep
-                  ? "border border-gold text-gold"
+                  ? "border border-copper text-copper"
                   : "border border-white/20 text-white/50"
               }`}>
                 {s.number < currentStep ? "✓" : s.number}
@@ -581,14 +581,14 @@ function Sidebar({ currentStep, selectedCategories }: {
       {/* Selected categories */}
       {selectedNames.length > 0 && (
         <div>
-          <p className="mb-3 font-body text-[10px] font-semibold uppercase tracking-widest text-gold/60">
+          <p className="mb-3 font-body text-[10px] font-semibold uppercase tracking-widest text-copper/60">
             Selected categories
           </p>
           <ul className="flex flex-wrap gap-1.5" role="list">
             {selectedNames.map((name) => (
               <li
                 key={name}
-                className="rounded border border-gold/20 px-2 py-0.5 font-body text-xs text-white/70"
+                className="rounded border border-copper/20 px-2 py-0.5 font-body text-xs text-white/70"
               >
                 {name}
               </li>
@@ -607,7 +607,7 @@ function Sidebar({ currentStep, selectedCategories }: {
             "SGS · Bureau Veritas inspected",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2">
-              <span className="mt-0.5 flex-shrink-0 text-gold text-xs" aria-hidden="true">✓</span>
+              <span className="mt-0.5 flex-shrink-0 text-copper text-xs" aria-hidden="true">✓</span>
               <span className="font-body text-xs text-white/50">{item}</span>
             </li>
           ))}
@@ -754,17 +754,17 @@ export default function RFQForm() {
 
       {/* Form area */}
       <div className="lg:col-span-2">
-        <div className="rounded-xl border border-navy/10 border-t-4 border-t-gold bg-white p-8 shadow-xl sm:p-10 lg:p-12">
+        <div className="rounded-xl border border-graphite/10 border-t-4 border-t-copper bg-white p-8 shadow-xl sm:p-10 lg:p-12">
           <ProgressBar currentStep={step} />
 
           {/* Step heading */}
           <div className="mb-8">
-            <h2 className="font-display text-2xl font-bold text-navy lg:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-graphite lg:text-3xl">
               {step === 1 && "Tell us about yourself"}
               {step === 2 && "What do you need?"}
               {step === 3 && "Project details"}
             </h2>
-            <p className="mt-2 font-body text-sm text-dark">
+            <p className="mt-2 font-body text-sm text-steel">
               {step === 1 && "We'll use this to prepare a tailored quotation."}
               {step === 2 && "Select categories and specify your requirements."}
               {step === 3 && "Timeline and any additional context for your order."}
@@ -808,13 +808,13 @@ export default function RFQForm() {
           )}
 
           {/* Navigation buttons */}
-          <div className="mt-10 flex items-center justify-between gap-4 border-t border-navy/10 pt-6">
+          <div className="mt-10 flex items-center justify-between gap-4 border-t border-graphite/10 pt-6">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={handleBack}
                 disabled={submitting}
-                className="inline-flex min-h-[44px] items-center gap-2 font-body text-sm font-semibold text-dark transition-colors hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex min-h-[44px] items-center gap-2 font-body text-sm font-semibold text-steel transition-colors hover:text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
@@ -829,7 +829,7 @@ export default function RFQForm() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded bg-gold px-8 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded bg-copper px-8 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors hover:bg-copper-400 active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
               >
                 Continue
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -841,7 +841,7 @@ export default function RFQForm() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded bg-gold px-8 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-60"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded bg-copper px-8 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors hover:bg-copper-400 active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 disabled:opacity-60"
               >
                 {submitting ? (
                   <>

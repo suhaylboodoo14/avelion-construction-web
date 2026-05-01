@@ -21,17 +21,17 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-navy" aria-labelledby="footer-heading">
+    <footer className="bg-graphite" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
 
       {/* ── CTA strip ─────────────────────────────────────────────────────── */}
-      <div className="border-b border-gold/20 bg-navy-800">
+      <div className="border-b border-copper/20 bg-graphite-900">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row lg:px-12">
           <div>
             <p className="font-display text-xl font-semibold text-white">
-              Ready to place an order?
+              Ready to submit an RFQ?
             </p>
             <p className="mt-1 font-body text-sm text-white/60">
               Submit your RFQ — indicative quotation within 5 business days.
@@ -39,7 +39,7 @@ export default function Footer() {
           </div>
           <Link
             href="/get-a-quote"
-            className="inline-flex min-h-[48px] flex-shrink-0 items-center justify-center rounded bg-gold px-8 font-body text-sm font-semibold text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800"
+            className="inline-flex min-h-[48px] flex-shrink-0 items-center justify-center rounded bg-copper px-8 font-body text-sm font-semibold text-graphite transition-colors hover:bg-copper-400 active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-900"
           >
             Submit RFQ
           </Link>
@@ -53,7 +53,7 @@ export default function Footer() {
           {/* Column 1 — Company */}
           <div>
             <div className="mb-6 flex items-center gap-2">
-              <span className="h-5 w-[3px] rounded-full bg-gold" aria-hidden="true" />
+              <span className="h-5 w-[3px] rounded-full bg-copper" aria-hidden="true" />
               <span className="font-display text-lg font-semibold text-white">Avelion</span>
             </div>
             <p className="font-body text-sm leading-relaxed text-white/50">
@@ -63,7 +63,7 @@ export default function Footer() {
             <div className="mt-6 flex flex-col gap-2">
               <a
                 href="mailto:contact@avelion.mu"
-                className="font-body text-sm text-gold/80 hover:text-gold focus-visible:outline-none focus-visible:underline"
+                className="font-body text-sm text-copper/80 hover:text-copper focus-visible:outline-none focus-visible:underline"
               >
                 contact@avelion.mu
               </a>
@@ -71,7 +71,7 @@ export default function Footer() {
                 href="https://wa.me/message/avelion"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-body text-sm text-gold/80 hover:text-gold focus-visible:outline-none focus-visible:underline"
+                className="inline-flex items-center gap-1.5 font-body text-sm text-copper/80 hover:text-copper focus-visible:outline-none focus-visible:underline"
                 aria-label="Contact Avelion on WhatsApp"
               >
                 {/* WhatsApp icon */}
@@ -85,7 +85,7 @@ export default function Footer() {
 
           {/* Column 2 — Categories (first 8) */}
           <div>
-            <h3 className="mb-4 font-body text-xs font-semibold uppercase tracking-widest text-gold">
+            <h3 className="mb-4 font-body text-xs font-semibold uppercase tracking-widest text-copper">
               Products
             </h3>
             <ul className="flex flex-col gap-2.5" role="list">
@@ -93,7 +93,7 @@ export default function Footer() {
                 <li key={cat.slug}>
                   <Link
                     href={`/products/${cat.slug}`}
-                    className="font-body text-sm text-white/60 transition-colors duration-200 hover:text-gold focus-visible:outline-none focus-visible:underline"
+                    className="font-body text-sm text-white/60 transition-colors duration-200 hover:text-copper focus-visible:outline-none focus-visible:underline"
                   >
                     {cat.name}
                   </Link>
@@ -102,7 +102,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/products"
-                  className="font-body text-sm font-medium text-gold/80 hover:text-gold focus-visible:outline-none focus-visible:underline"
+                  className="font-body text-sm font-medium text-copper/80 hover:text-copper focus-visible:outline-none focus-visible:underline"
                 >
                   All 15 categories →
                 </Link>
@@ -112,7 +112,7 @@ export default function Footer() {
 
           {/* Column 3 — Markets */}
           <div>
-            <h3 className="mb-4 font-body text-xs font-semibold uppercase tracking-widest text-gold">
+            <h3 className="mb-4 font-body text-xs font-semibold uppercase tracking-widest text-copper">
               Markets
             </h3>
             <ul className="flex flex-col gap-2.5" role="list">
@@ -120,7 +120,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-body text-sm text-white/60 transition-colors duration-200 hover:text-gold focus-visible:outline-none focus-visible:underline"
+                    className="font-body text-sm text-white/60 transition-colors duration-200 hover:text-copper focus-visible:outline-none focus-visible:underline"
                   >
                     {link.label}
                   </Link>
@@ -128,7 +128,7 @@ export default function Footer() {
               ))}
             </ul>
 
-            <h3 className="mb-4 mt-8 font-body text-xs font-semibold uppercase tracking-widest text-gold">
+            <h3 className="mb-4 mt-8 font-body text-xs font-semibold uppercase tracking-widest text-copper">
               Company
             </h3>
             <ul className="flex flex-col gap-2.5" role="list">
@@ -136,7 +136,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-body text-sm text-white/60 transition-colors duration-200 hover:text-gold focus-visible:outline-none focus-visible:underline"
+                    className="font-body text-sm text-white/60 transition-colors duration-200 hover:text-copper focus-visible:outline-none focus-visible:underline"
                   >
                     {link.label}
                   </Link>
@@ -147,7 +147,7 @@ export default function Footer() {
 
           {/* Column 4 — Contact & Trade info */}
           <div>
-            <h3 className="mb-4 font-body text-xs font-semibold uppercase tracking-widest text-gold">
+            <h3 className="mb-4 font-body text-xs font-semibold uppercase tracking-widest text-copper">
               Trade Information
             </h3>
             <ul className="flex flex-col gap-3" role="list">
@@ -172,8 +172,8 @@ export default function Footer() {
       </div>
 
       {/* ── Bottom bar — registration + legal ─────────────────────────────── */}
-      <div className="border-t border-white/10 bg-navy-800">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left lg:px-12">
+      <div className="border-t border-white/10 bg-graphite-900">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left lg:px-12">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
             <p className="font-body text-xs text-white/50">
               © {year} Avelion Construction Supply Ltd. All rights reserved.
@@ -183,9 +183,19 @@ export default function Footer() {
               Incorporated in the Republic of Mauritius · Principal Trading Company
             </p>
           </div>
-          <p className="font-body text-xs text-white/50">
-            All transactions governed by ICC Incoterms 2020. Prices in USD.
-          </p>
+          <div className="flex flex-col items-center gap-2 sm:flex-row sm:items-center sm:gap-6">
+            <p className="hidden font-body text-xs text-white/50 lg:block">
+              All transactions governed by ICC Incoterms 2020. Products priced in USD.
+            </p>
+            <div className="flex items-center justify-center gap-4 text-xs text-white/50">
+              <Link href="/privacy" className="hover:text-copper focus-visible:outline-none focus-visible:underline">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="hover:text-copper focus-visible:outline-none focus-visible:underline">
+                Terms of Service
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

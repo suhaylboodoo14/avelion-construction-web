@@ -15,11 +15,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-gold text-navy font-semibold hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 transition-colors",
+    "bg-copper text-graphite font-semibold hover:bg-copper-400 active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 transition-colors",
   secondary:
-    "border-2 border-gold text-gold hover:bg-gold hover:text-navy active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 transition-colors",
+    "border-2 border-copper text-copper hover:bg-copper hover:text-graphite active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 transition-colors",
   ghost:
-    "text-gold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 transition-all",
+    "text-copper underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 transition-all",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -57,7 +57,7 @@ interface BadgeProps {
 export function Badge({ children, className = "" }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full bg-navy/10 px-3 py-1 text-xs font-semibold text-navy ${className}`}
+      className={`inline-flex items-center rounded-full bg-graphite/10 px-3 py-1 text-xs font-semibold text-graphite ${className}`}
     >
       {children}
     </span>
@@ -98,7 +98,7 @@ interface TagProps {
 export function Tag({ children, className = "" }: TagProps) {
   return (
     <span
-      className={`inline-flex items-center rounded border border-gold/30 px-3 py-1 text-xs text-gold/80 ${className}`}
+      className={`inline-flex items-center rounded border border-copper/30 px-3 py-1 text-xs text-copper/80 ${className}`}
     >
       {children}
     </span>

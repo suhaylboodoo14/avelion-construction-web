@@ -98,7 +98,7 @@ export default function AboutPage() {
     <>
       {/* ── 1. Hero ────────────────────────────────────────────────────── */}
       <section
-        className="relative bg-navy overflow-hidden py-24 lg:py-32"
+        className="relative bg-graphite overflow-hidden py-24 lg:py-32"
         aria-labelledby="about-hero-heading"
       >
         <div
@@ -117,12 +117,12 @@ export default function AboutPage() {
             variant="light"
           />
 
-          <div className="w-12 h-0.5 bg-gold mb-8" aria-hidden="true" />
+          <div className="w-12 h-0.5 bg-copper mb-8" aria-hidden="true" />
 
           {/* Company identity block */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
             <div>
-              <p className="font-body text-xs font-semibold text-gold/80 uppercase tracking-widest mb-4">
+              <p className="font-body text-xs font-semibold text-copper/80 uppercase tracking-widest mb-4">
                 Avelion Construction Supply Ltd
               </p>
               <h1
@@ -130,7 +130,7 @@ export default function AboutPage() {
                 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight"
               >
                 International Construction Materials{" "}
-                <span className="text-gold">Trading Company</span>
+                <span className="text-copper">Trading Company</span>
               </h1>
               <p className="font-body text-base sm:text-lg text-white/70 mt-6 leading-relaxed">
                 Registered in the Republic of Mauritius. Operating across East Africa,
@@ -140,7 +140,7 @@ export default function AboutPage() {
             </div>
 
             {/* Identity panel */}
-            <div className="bg-navy-800 border border-gold/20 rounded-lg p-6">
+            <div className="bg-graphite-900 border border-copper/20 rounded-lg p-6">
               <dl className="flex flex-col gap-4">
                 {[
                   { label: "Legal name",   value: "Avelion Construction Supply Ltd" },
@@ -165,11 +165,11 @@ export default function AboutPage() {
 
       {/* ── 2. Commercial thesis pull-quote ──────────────────────────── */}
       <section
-        className="bg-navy-800 border-y border-gold/20 py-20 lg:py-28"
+        className="bg-graphite-900 border-y border-copper/20 py-20 lg:py-28"
         aria-labelledby="thesis-heading"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-10">
+          <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-10">
             The Commercial Thesis
           </p>
 
@@ -183,7 +183,7 @@ export default function AboutPage() {
               <br className="hidden sm:block" />
               Our markets have the demand.
               <br className="hidden sm:block" />
-              <span className="text-gold">
+              <span className="text-copper">
                 Avelion is the organised, professional,
                 <br className="hidden lg:block" />
                 accountable trading channel between them.&rdquo;
@@ -219,14 +219,14 @@ export default function AboutPage() {
 
       {/* ── 3. Principal trader definition ───────────────────────────── */}
       <section
-        className="bg-navy py-24 lg:py-32"
+        className="bg-graphite py-24 lg:py-32"
         aria-labelledby="principal-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
             {/* Left — definition header */}
             <div className="lg:col-span-2">
-              <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-4">
+              <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-4">
                 What &ldquo;Principal Trader&rdquo; Means
               </p>
               <h2
@@ -237,7 +237,7 @@ export default function AboutPage() {
                 <br />
                 Not a sourcing platform.
                 <br />
-                <span className="text-gold">The counterparty.</span>
+                <span className="text-copper">The counterparty.</span>
               </h2>
               <p className="font-body text-base text-white/70 mt-6 leading-relaxed">
                 The distinction matters commercially. When Avelion issues the commercial
@@ -248,7 +248,7 @@ export default function AboutPage() {
               <div className="mt-10">
                 <Link
                   href="/get-a-quote"
-                  className="inline-flex items-center gap-2 bg-gold text-navy font-body font-bold text-sm px-8 py-4 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy uppercase tracking-widest"
+                  className="inline-flex items-center gap-2 bg-copper text-graphite font-body font-bold text-sm px-8 py-4 rounded hover:bg-copper-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-graphite uppercase tracking-widest"
                 >
                   Submit an RFQ
                 </Link>
@@ -269,7 +269,7 @@ export default function AboutPage() {
                     ].join(" ")}
                   >
                     <span
-                      className="font-display text-3xl font-semibold text-gold leading-none flex-shrink-0 w-10"
+                      className="font-display text-3xl font-semibold text-copper leading-none flex-shrink-0 w-10"
                       aria-hidden="true"
                     >
                       {item.number}
@@ -291,22 +291,22 @@ export default function AboutPage() {
       </section>
 
       {/* ── 4. Director statement ─────────────────────────────────────── */}
-      <section className="bg-white py-24 lg:py-32 border-t border-mid">
+      <section className="bg-white py-24 lg:py-32 border-t border-steel-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
             <div className="lg:col-span-1">
-              <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest">
+              <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest">
                 Founder&apos;s Note
               </p>
             </div>
             <div className="lg:col-span-3">
-              <blockquote className="border-l-2 border-gold pl-6 sm:pl-8">
-                <p className="font-display text-xl sm:text-2xl text-navy leading-relaxed mb-8">
+              <blockquote className="border-l-2 border-copper pl-6 sm:pl-8">
+                <p className="font-display text-xl sm:text-2xl text-graphite leading-relaxed mb-8">
                   &ldquo;{DIRECTOR.bio}&rdquo;
                 </p>
                 <footer>
-                  <p className="font-body text-sm font-bold text-navy uppercase tracking-widest">{DIRECTOR.name}</p>
-                  <p className="font-body text-xs text-dark mt-1">{DIRECTOR.title}, Avelion Construction Supply Ltd</p>
+                  <p className="font-body text-sm font-bold text-graphite uppercase tracking-widest">{DIRECTOR.name}</p>
+                  <p className="font-body text-xs text-steel mt-1">{DIRECTOR.title}, Avelion Construction Supply Ltd</p>
                 </footer>
               </blockquote>
             </div>
@@ -316,21 +316,21 @@ export default function AboutPage() {
 
       {/* ── 5. Mauritius advantage ────────────────────────────────────── */}
       <section
-        className="bg-white py-20 border-t border-mid"
+        className="bg-white py-20 border-t border-steel-light"
         aria-labelledby="mauritius-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-3">
+            <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-3">
               The Mauritius Advantage
             </p>
             <h2
               id="mauritius-heading"
-              className="font-display text-3xl sm:text-4xl font-semibold text-navy"
+              className="font-display text-3xl sm:text-4xl font-semibold text-graphite"
             >
               Why Mauritius. Why it matters.
             </h2>
-            <p className="font-body text-base text-dark mt-4 max-w-2xl">
+            <p className="font-body text-base text-steel mt-4 max-w-2xl">
               Avelion is incorporated in the Republic of Mauritius — not as a tax
               convenience, but because Mauritius provides the only jurisdiction that
               simultaneously holds treaty access to the GCC, East Africa, South Asia,
@@ -342,13 +342,13 @@ export default function AboutPage() {
             {MAURITIUS_ADVANTAGES.map((adv) => (
               <div
                 key={adv.title}
-                className="bg-stone-50 border border-mid rounded-lg p-6 flex flex-col gap-3 hover:border-gold/40 transition-colors"
+                className="bg-ivory border border-steel-light rounded-lg p-6 flex flex-col gap-3 hover:border-copper/40 transition-colors"
               >
                 <div>
-                  <h3 className="font-body text-sm font-semibold text-navy">{adv.title}</h3>
-                  <p className="font-body text-xs font-medium text-gold mt-0.5">{adv.detail}</p>
+                  <h3 className="font-body text-sm font-semibold text-graphite">{adv.title}</h3>
+                  <p className="font-body text-xs font-medium text-copper mt-0.5">{adv.detail}</p>
                 </div>
-                <p className="font-body text-xs text-dark leading-relaxed">{adv.description}</p>
+                <p className="font-body text-xs text-steel leading-relaxed">{adv.description}</p>
               </div>
             ))}
           </div>
@@ -360,7 +360,7 @@ export default function AboutPage() {
 
       {/* ── 7. Closing CTA banner ─────────────────────────────────────── */}
       <CTABanner
-        variant="navy"
+        variant="graphite"
         headline={"One invoice.\nOne relationship. Regardless of category count."}
         subheadline="Submit an RFQ and Avelion will respond with an indicative quotation within 5 business days — covering every product category your project requires, on one commercial invoice issued as principal trader."
         primaryCTA={{ text: "Submit an RFQ", href: "/get-a-quote" }}

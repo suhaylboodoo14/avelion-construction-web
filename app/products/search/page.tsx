@@ -36,7 +36,7 @@ export default function SearchPage({ searchParams }: Props) {
     <>
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden bg-navy py-16 lg:py-20"
+        className="relative overflow-hidden bg-graphite py-16 lg:py-20"
         aria-labelledby="search-hero-heading"
       >
         <div
@@ -47,7 +47,7 @@ export default function SearchPage({ searchParams }: Props) {
               "repeating-linear-gradient(135deg, #D4A855 0px, #D4A855 1px, transparent 1px, transparent 72px)",
           }}
         />
-        <div className="absolute inset-x-0 top-0 h-[3px] bg-gold" aria-hidden="true" />
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-copper" aria-hidden="true" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb
@@ -63,7 +63,7 @@ export default function SearchPage({ searchParams }: Props) {
             className="font-display text-4xl sm:text-5xl font-semibold text-white leading-tight"
           >
             {initialQuery
-              ? <>Search: <span className="text-gold">&ldquo;{initialQuery}&rdquo;</span></>
+              ? <>Search: <span className="text-copper">&ldquo;{initialQuery}&rdquo;</span></>
               : "Browse & Filter Categories"}
           </h1>
           <p className="font-body text-base text-white/60 mt-3 max-w-xl">
@@ -73,10 +73,10 @@ export default function SearchPage({ searchParams }: Props) {
       </section>
 
       {/* ── Search + Filter + Results ─────────────────────────────────────── */}
-      <section className="bg-stone-50 min-h-screen">
+      <section className="bg-ivory min-h-screen">
         <Suspense fallback={
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-            <p className="font-body text-sm text-dark">Loading…</p>
+            <p className="font-body text-sm text-steel">Loading…</p>
           </div>
         }>
           <SearchClient

@@ -96,7 +96,7 @@ function RatingStars({ rating }: { rating: number }) {
       {[1, 2, 3, 4, 5].map((n) => (
         <svg
           key={n}
-          className={`h-3 w-3 ${n <= rating ? "text-gold" : "text-white/20"}`}
+          className={`h-3 w-3 ${n <= rating ? "text-copper" : "text-white/20"}`}
           fill="currentColor"
           viewBox="0 0 20 20"
           aria-hidden="true"
@@ -125,19 +125,19 @@ function FactoryHighlights({
   categoryName: string;
 }) {
   return (
-    <section className="bg-stone-50 py-24 lg:py-32" aria-labelledby="factory-heading">
+    <section className="bg-ivory py-24 lg:py-32" aria-labelledby="factory-heading">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mb-10">
-          <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+          <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper">
             Factory Network
           </p>
           <h2
             id="factory-heading"
-            className="font-display text-3xl font-bold text-navy lg:text-4xl"
+            className="font-display text-3xl font-bold text-graphite lg:text-4xl"
           >
             Pre-qualified manufacturing partners.
           </h2>
-          <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-dark">
+          <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-steel">
             Avelion maintains pre-qualified factory partnerships for {categoryName}. All partners
             are subject to SGS or Bureau Veritas pre-shipment inspection before loading.
           </p>
@@ -149,16 +149,16 @@ function FactoryHighlights({
             {factories.map((f) => (
               <div
                 key={f._id}
-                className="rounded-xl border border-navy/8 bg-white p-6 shadow-sm"
+                className="rounded-xl border border-graphite/8 bg-white p-6 shadow-sm"
               >
                 <div className="mb-3 flex items-start justify-between">
-                  <span className="font-body text-[10px] font-bold uppercase tracking-widest text-gold/60">
+                  <span className="font-body text-[10px] font-bold uppercase tracking-widest text-copper/60">
                     {f.code}
                   </span>
                   <RatingStars rating={f.rating} />
                 </div>
-                <h3 className="font-body text-sm font-bold leading-snug text-navy">{f.name}</h3>
-                <p className="mt-1 font-body text-xs text-dark">
+                <h3 className="font-body text-sm font-bold leading-snug text-graphite">{f.name}</h3>
+                <p className="mt-1 font-body text-xs text-steel">
                   {f.city}, {f.province}
                 </p>
                 {f.certifications && f.certifications.length > 0 && (
@@ -166,7 +166,7 @@ function FactoryHighlights({
                     {f.certifications.map((cert) => (
                       <span
                         key={cert}
-                        className="rounded border border-gold/20 px-2 py-0.5 font-body text-[9px] font-semibold text-gold/80"
+                        className="rounded border border-copper/20 px-2 py-0.5 font-body text-[9px] font-semibold text-copper/80"
                       >
                         {cert}
                       </span>
@@ -179,34 +179,34 @@ function FactoryHighlights({
         ) : (
           // Sanity not yet configured — show factual fallback without names
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            <div className="md:col-span-2 rounded-xl border border-gold/20 bg-white p-8 shadow-sm">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-lg bg-gold/10">
-                <svg className="h-7 w-7 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+            <div className="md:col-span-2 rounded-xl border border-copper/20 bg-white p-8 shadow-sm">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-lg bg-copper/10">
+                <svg className="h-7 w-7 text-copper" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
                 </svg>
               </div>
-              <p className="font-display text-2xl font-bold text-navy">
+              <p className="font-display text-2xl font-bold text-graphite">
                 {factoryCount} Certified Factory {factoryCount === 1 ? "Network" : "Partners"}
               </p>
-              <p className="mt-2 font-body text-sm leading-relaxed text-dark">
+              <p className="mt-2 font-body text-sm leading-relaxed text-steel">
                 Avelion&apos;s {categoryName} factory network spans {factoryRegions}. All
                 manufacturing partners are pre-qualified and subject to SGS or Bureau Veritas
                 pre-shipment inspection before every shipment.
               </p>
-              <p className="mt-4 font-body text-sm text-dark">
+              <p className="mt-4 font-body text-sm text-steel">
                 Factory details, sample documentation, and inspection reports are shared as
                 part of the quotation and order process.
               </p>
             </div>
-            <div className="flex flex-col gap-4 rounded-xl border border-navy/8 bg-navy p-6 text-center shadow-sm">
-              <p className="font-body text-xs font-semibold uppercase tracking-widest text-gold/70">
+            <div className="flex flex-col gap-4 rounded-xl border border-graphite/8 bg-graphite p-6 text-center shadow-sm">
+              <p className="font-body text-xs font-semibold uppercase tracking-widest text-copper/70">
                 Pre-shipment inspection
               </p>
               <div className="flex flex-col items-center gap-3">
-                <div className="rounded-full border border-gold/30 px-4 py-2 font-body text-sm font-bold text-gold">
+                <div className="rounded-full border border-copper/30 px-4 py-2 font-body text-sm font-bold text-copper">
                   SGS
                 </div>
-                <div className="rounded-full border border-gold/30 px-4 py-2 font-body text-sm font-bold text-gold">
+                <div className="rounded-full border border-copper/30 px-4 py-2 font-body text-sm font-bold text-copper">
                   Bureau Veritas
                 </div>
               </div>
@@ -286,7 +286,7 @@ export default async function CategoryPage({
       <TrackPageView event="category" categorySlug={params.category} />
       {/* ── 1. CategoryHero ────────────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden bg-navy pb-20 pt-12 lg:pt-16 lg:pb-24"
+        className="relative overflow-hidden bg-graphite pb-20 pt-12 lg:pt-16 lg:pb-24"
         aria-labelledby="category-hero-heading"
       >
         {/* Diagonal texture */}
@@ -299,8 +299,8 @@ export default async function CategoryPage({
           }}
         />
 
-        {/* Gold top bar */}
-        <div className="absolute inset-x-0 top-0 h-[3px] bg-gold" aria-hidden="true" />
+        {/* Copper top bar */}
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-copper" aria-hidden="true" />
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
           {/* Breadcrumb */}
@@ -317,11 +317,11 @@ export default async function CategoryPage({
             {/* Text */}
             <div className="flex-1">
               <div className="mb-4 flex items-center gap-3">
-                <span className="font-body text-[10px] font-bold uppercase tracking-[0.3em] text-gold/60">
+                <span className="font-body text-[10px] font-bold uppercase tracking-[0.3em] text-copper/60">
                   Cat. {cat.id}
                 </span>
-                <span className="h-px w-8 bg-gold/30" aria-hidden="true" />
-                <span className="font-body text-[10px] font-semibold uppercase tracking-widest text-gold/60">
+                <span className="h-px w-8 bg-copper/30" aria-hidden="true" />
+                <span className="font-body text-[10px] font-semibold uppercase tracking-widest text-copper/60">
                   {cat.tier === "anchor+premium" ? "Anchor · Premium" : cat.tier.charAt(0).toUpperCase() + cat.tier.slice(1)} · {cat.marginRange} margin
                 </span>
               </div>
@@ -331,7 +331,7 @@ export default async function CategoryPage({
                 className="font-display text-4xl font-bold leading-[1.05] text-white lg:text-6xl"
               >
                 {headlineLines.map((line, i) => (
-                  <span key={i} className={i === headlineLines.length - 1 ? "text-gold" : ""}>
+                  <span key={i} className={i === headlineLines.length - 1 ? "text-copper" : ""}>
                     {line}
                     {i < headlineLines.length - 1 && <br />}
                   </span>
@@ -345,13 +345,13 @@ export default async function CategoryPage({
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={`/get-a-quote?category=${cat.slug}`}
-                  className="inline-flex min-h-[52px] items-center justify-center rounded bg-gold px-8 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+                  className="inline-flex min-h-[52px] items-center justify-center rounded bg-copper px-8 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors hover:bg-copper-400 active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-graphite"
                 >
                   Get a {cat.name} Quote
                 </Link>
                 <Link
                   href="/products"
-                  className="inline-flex min-h-[52px] items-center justify-center rounded border-2 border-white/20 px-8 font-body text-sm font-semibold text-white/80 transition-colors hover:border-gold/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+                  className="inline-flex min-h-[52px] items-center justify-center rounded border-2 border-white/20 px-8 font-body text-sm font-semibold text-white/80 transition-colors hover:border-copper/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-graphite"
                 >
                   ← All Categories
                 </Link>
@@ -363,22 +363,22 @@ export default async function CategoryPage({
               className="flex h-36 w-36 flex-shrink-0 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10 lg:h-48 lg:w-48"
               aria-hidden="true"
             >
-              <CategoryIcon slug={cat.slug} className="h-20 w-20 text-gold lg:h-28 lg:w-28" />
+              <CategoryIcon slug={cat.slug} className="h-20 w-20 text-copper lg:h-28 lg:w-28" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 2. ProductTypes ────────────────────────────────────────────── */}
-      <section className="bg-stone-50 py-20 lg:py-24" aria-labelledby="products-heading">
+      <section className="bg-ivory py-20 lg:py-24" aria-labelledby="products-heading">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="mb-10">
-            <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+            <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper">
               Product Range
             </p>
             <h2
               id="products-heading"
-              className="font-display text-3xl font-bold text-navy lg:text-4xl"
+              className="font-display text-3xl font-bold text-graphite lg:text-4xl"
             >
               What Avelion delivers in {cat.name}.
             </h2>
@@ -388,17 +388,17 @@ export default async function CategoryPage({
             {data.productTypes.map((product) => (
               <div
                 key={product.name}
-                className="flex flex-col rounded-xl border border-navy/8 border-t-2 border-t-gold/40 bg-white p-6 shadow-sm"
+                className="flex flex-col rounded-xl border border-graphite/8 border-t-2 border-t-copper/40 bg-white p-6 shadow-sm"
               >
-                <h3 className="mb-2 font-body text-sm font-bold text-navy">{product.name}</h3>
-                <p className="flex-1 font-body text-xs leading-relaxed text-dark">
+                <h3 className="mb-2 font-body text-sm font-bold text-graphite">{product.name}</h3>
+                <p className="flex-1 font-body text-xs leading-relaxed text-steel">
                   {product.description}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-navy/5 pt-4">
+                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-graphite/5 pt-4">
                   {product.specs.map((spec) => (
                     <span
                       key={spec}
-                      className="rounded bg-stone-50 px-2 py-0.5 font-body text-[10px] font-semibold text-dark ring-1 ring-navy/10"
+                      className="rounded bg-ivory px-2 py-0.5 font-body text-[10px] font-semibold text-steel ring-1 ring-graphite/10"
                     >
                       {spec}
                     </span>
@@ -408,17 +408,17 @@ export default async function CategoryPage({
             ))}
           </div>
 
-          <div className="mt-8 rounded-xl border border-gold/20 bg-white p-6 shadow-sm">
+          <div className="mt-8 rounded-xl border border-copper/20 bg-white p-6 shadow-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-body text-sm leading-relaxed text-dark">
-                <strong className="text-navy">Not seeing your specification?</strong>{" "}
+              <p className="font-body text-sm leading-relaxed text-steel">
+                <strong className="text-graphite">Not seeing your specification?</strong>{" "}
                 Avelion can procure custom grades and non-standard specifications. Submit an RFQ
                 with your technical requirements and receive an indicative quotation within 5
                 business days.
               </p>
               <Link
                 href={`/get-a-quote?category=${cat.slug}`}
-                className="flex-shrink-0 inline-flex min-h-[44px] items-center justify-center rounded bg-gold px-6 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="flex-shrink-0 inline-flex min-h-[44px] items-center justify-center rounded bg-copper px-6 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors hover:bg-copper-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
               >
                 Submit RFQ
               </Link>
@@ -431,12 +431,12 @@ export default async function CategoryPage({
       <section className="bg-white py-20 lg:py-24" aria-labelledby="applications-heading">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="mb-10">
-            <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+            <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper">
               Project Applications
             </p>
             <h2
               id="applications-heading"
-              className="font-display text-3xl font-bold text-navy lg:text-4xl"
+              className="font-display text-3xl font-bold text-graphite lg:text-4xl"
             >
               Where {cat.name} is specified.
             </h2>
@@ -446,13 +446,13 @@ export default async function CategoryPage({
             {data.applications.map((app) => (
               <div
                 key={app.title}
-                className="flex flex-col gap-4 rounded-xl border border-navy/8 p-6"
+                className="flex flex-col gap-4 rounded-xl border border-graphite/8 p-6"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gold/10 text-gold">
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-copper/10 text-copper">
                   <ApplicationIcon icon={app.icon} cls="h-6 w-6" />
                 </div>
-                <h3 className="font-body text-sm font-bold text-navy">{app.title}</h3>
-                <p className="font-body text-xs leading-relaxed text-dark">{app.description}</p>
+                <h3 className="font-body text-sm font-bold text-graphite">{app.title}</h3>
+                <p className="font-body text-xs leading-relaxed text-steel">{app.description}</p>
               </div>
             ))}
           </div>
@@ -461,7 +461,7 @@ export default async function CategoryPage({
 
       {/* ── 4. CertificationsBlock ─────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden bg-navy py-20 lg:py-24"
+        className="relative overflow-hidden bg-graphite py-20 lg:py-24"
         aria-labelledby="certifications-heading"
       >
         <div
@@ -474,7 +474,7 @@ export default async function CategoryPage({
         />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
           <div className="mb-10">
-            <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold/70">
+            <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper/70">
               Certification Standards
             </p>
             <h2
@@ -493,10 +493,10 @@ export default async function CategoryPage({
             {data.certifications.map((cert) => (
               <div
                 key={cert.code}
-                className="rounded-xl border border-gold/20 bg-white/5 p-5"
+                className="rounded-xl border border-copper/20 bg-white/5 p-5"
               >
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-body text-lg font-bold text-gold">{cert.code}</span>
+                  <span className="font-body text-lg font-bold text-copper">{cert.code}</span>
                   <span className="rounded border border-white/10 px-2 py-0.5 font-body text-[9px] font-semibold text-white/40">
                     {cert.jurisdiction}
                   </span>
@@ -510,13 +510,13 @@ export default async function CategoryPage({
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link
               href={`/get-a-quote?category=${cat.slug}`}
-              className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center rounded bg-gold px-8 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center rounded bg-copper px-8 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors hover:bg-copper-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-graphite"
             >
               Include Certifications in RFQ
             </Link>
             <Link
               href="/certifications"
-              className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center rounded border-2 border-white/20 px-8 font-body text-sm font-semibold text-white transition-colors hover:border-gold/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center rounded border-2 border-white/20 px-8 font-body text-sm font-semibold text-white transition-colors hover:border-copper/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-graphite"
             >
               Full Standards Guide →
             </Link>
@@ -534,7 +534,7 @@ export default async function CategoryPage({
 
       {/* ── 6. WhyAvelionForCategory ───────────────────────────────────── */}
       <section
-        className="relative overflow-hidden bg-navy py-20 lg:py-24"
+        className="relative overflow-hidden bg-graphite py-20 lg:py-24"
         aria-labelledby="why-avelion-heading"
       >
         <div
@@ -545,17 +545,17 @@ export default async function CategoryPage({
               "repeating-linear-gradient(135deg, #D4A855 0px, #D4A855 1px, transparent 1px, transparent 72px)",
           }}
         />
-        {/* Gold left accent bar */}
-        <div className="absolute inset-y-0 left-0 w-[3px] bg-gold" aria-hidden="true" />
+        {/* Copper left accent bar */}
+        <div className="absolute inset-y-0 left-0 w-[3px] bg-copper" aria-hidden="true" />
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
           <div className="max-w-3xl">
-            <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold/60">
+            <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper/60">
               Why Avelion for {cat.name}
             </p>
             <h2
               id="why-avelion-heading"
-              className="font-display text-3xl font-bold text-gold lg:text-4xl"
+              className="font-display text-3xl font-bold text-copper lg:text-4xl"
             >
               {data.whyAvelion.headline}
             </h2>
@@ -574,19 +574,19 @@ export default async function CategoryPage({
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+              <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper">
                 Related Categories
               </p>
               <h2
                 id="related-heading"
-                className="font-display text-3xl font-bold text-navy lg:text-4xl"
+                className="font-display text-3xl font-bold text-graphite lg:text-4xl"
               >
                 Frequently ordered together.
               </h2>
             </div>
             <Link
               href="/products"
-              className="flex-shrink-0 font-body text-sm font-semibold text-gold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="flex-shrink-0 font-body text-sm font-semibold text-copper underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
               View all 15 categories →
             </Link>
@@ -597,23 +597,23 @@ export default async function CategoryPage({
               <Link
                 key={related.slug}
                 href={`/products/${related.slug}`}
-                className="group flex flex-col gap-4 rounded-xl border border-navy/8 bg-stone-50 p-6 transition-all duration-200 hover:border-gold/40 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="group flex flex-col gap-4 rounded-xl border border-graphite/8 bg-ivory p-6 transition-all duration-200 hover:border-copper/40 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
               >
                 <div className="flex items-start justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy/5 text-navy transition-colors group-hover:bg-gold/10 group-hover:text-gold">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-graphite/5 text-graphite transition-colors group-hover:bg-copper/10 group-hover:text-copper">
                     <CategoryIcon slug={related.slug} className="h-5 w-5" />
                   </div>
-                  <span className="font-body text-[10px] font-bold uppercase tracking-widest text-navy/30">
+                  <span className="font-body text-[10px] font-bold uppercase tracking-widest text-graphite/30">
                     Cat. {related.id}
                   </span>
                 </div>
                 <div>
-                  <h3 className="font-display text-lg font-bold leading-tight text-navy transition-colors group-hover:text-gold">
+                  <h3 className="font-display text-lg font-bold leading-tight text-graphite transition-colors group-hover:text-copper">
                     {related.name}
                   </h3>
-                  <p className="mt-1 font-body text-xs text-dark">{related.tagline}</p>
+                  <p className="mt-1 font-body text-xs text-steel">{related.tagline}</p>
                 </div>
-                <span className="mt-auto flex items-center gap-1 font-body text-xs font-semibold text-navy/40 transition-colors group-hover:text-gold">
+                <span className="mt-auto flex items-center gap-1 font-body text-xs font-semibold text-graphite/40 transition-colors group-hover:text-copper">
                   Explore
                   <svg className="h-3 w-3 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -627,10 +627,10 @@ export default async function CategoryPage({
 
       {/* ── 8. CategoryRFQBanner ───────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden bg-navy py-20 lg:py-28"
+        className="relative overflow-hidden bg-graphite py-20 lg:py-28"
         aria-labelledby="rfq-banner-heading"
       >
-        <div className="absolute inset-x-0 top-0 h-[3px] bg-gold" aria-hidden="true" />
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-copper" aria-hidden="true" />
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.03]"
           aria-hidden="true"
@@ -642,7 +642,7 @@ export default async function CategoryPage({
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold/60">
+            <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper/60">
               {cat.name} · Request for Quotation
             </p>
             <h2
@@ -664,7 +664,7 @@ export default async function CategoryPage({
                 "SGS · Bureau Veritas inspection",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2 font-body text-sm text-white/60">
-                  <span className="text-gold" aria-hidden="true">✓</span>
+                  <span className="text-copper" aria-hidden="true">✓</span>
                   {item}
                 </li>
               ))}
@@ -673,13 +673,13 @@ export default async function CategoryPage({
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Link
                 href={`/get-a-quote?category=${cat.slug}`}
-                className="inline-flex min-h-[56px] w-full items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:w-auto"
+                className="inline-flex min-h-[56px] w-full items-center justify-center rounded bg-copper px-10 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors hover:bg-copper-400 active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-graphite sm:w-auto"
               >
                 Get a {cat.name} Quote
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex min-h-[56px] w-full items-center justify-center rounded border-2 border-white/20 px-10 font-body text-sm font-semibold text-white transition-colors hover:border-gold/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:w-auto"
+                className="inline-flex min-h-[56px] w-full items-center justify-center rounded border-2 border-white/20 px-10 font-body text-sm font-semibold text-white transition-colors hover:border-copper/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-graphite sm:w-auto"
               >
                 Talk to a Trade Specialist
               </Link>

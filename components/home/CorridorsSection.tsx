@@ -108,7 +108,7 @@ const CORRIDORS = [
 
 function DesktopTabs({ active, onSelect }: { active: string; onSelect: (id: string) => void }) {
   return (
-    <div className="hidden border-b border-navy/10 lg:block" role="tablist" aria-label="Market corridors">
+    <div className="hidden border-b border-graphite/10 lg:block" role="tablist" aria-label="Market corridors">
       <div className="flex gap-0">
         {CORRIDORS.map((c) => (
           <button
@@ -118,10 +118,10 @@ function DesktopTabs({ active, onSelect }: { active: string; onSelect: (id: stri
             aria-controls={`panel-${c.id}`}
             id={`tab-${c.id}`}
             onClick={() => onSelect(c.id)}
-            className={`relative px-6 py-4 font-body text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
+            className={`relative px-6 py-4 font-body text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 ${
               active === c.id
-                ? "text-navy after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-gold"
-                : "text-dark hover:text-navy"
+                ? "text-graphite after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-copper"
+                : "text-steel hover:text-graphite"
             }`}
           >
             <span className="mr-2" aria-hidden="true">{c.flag}</span>
@@ -142,25 +142,25 @@ function CorridorPanel({ corridor }: { corridor: typeof CORRIDORS[number] }) {
       <div className="lg:col-span-2">
         <div className="mb-6 flex flex-wrap gap-2">
           {corridor.countries.map((c) => (
-            <span key={c} className="rounded border border-navy/10 px-2.5 py-1 font-body text-xs text-dark">
+            <span key={c} className="rounded border border-graphite/10 px-2.5 py-1 font-body text-xs text-steel">
               {c}
             </span>
           ))}
         </div>
 
-        <h3 className="mb-3 font-display text-2xl font-bold text-navy lg:text-3xl">
+        <h3 className="mb-3 font-display text-2xl font-bold text-graphite lg:text-3xl">
           {corridor.name}
         </h3>
 
-        <p className="mb-4 font-body text-base leading-relaxed text-dark">
+        <p className="mb-4 font-body text-base leading-relaxed text-steel">
           {corridor.opportunity}
         </p>
 
-        <div className="rounded-lg border border-gold/20 bg-gold/5 p-4">
-          <p className="mb-1 font-body text-[10px] font-bold uppercase tracking-widest text-gold">
+        <div className="rounded-lg border border-copper/20 bg-copper/5 p-4">
+          <p className="mb-1 font-body text-[10px] font-bold uppercase tracking-widest text-copper">
             Trade route
           </p>
-          <p className="font-body text-sm leading-relaxed text-navy">
+          <p className="font-body text-sm leading-relaxed text-graphite">
             {corridor.tradeNote}
           </p>
         </div>
@@ -169,13 +169,13 @@ function CorridorPanel({ corridor }: { corridor: typeof CORRIDORS[number] }) {
       {/* Right: priority categories + certifications */}
       <div className="flex flex-col gap-6">
         <div>
-          <p className="mb-3 font-body text-[10px] font-bold uppercase tracking-widest text-gold/70">
+          <p className="mb-3 font-body text-[10px] font-bold uppercase tracking-widest text-copper/70">
             Priority categories
           </p>
           <ul className="flex flex-col gap-1.5" role="list">
             {corridor.priorityCategories.map((cat) => (
-              <li key={cat} className="flex items-center gap-2 font-body text-sm text-navy">
-                <span className="h-1 w-1 flex-shrink-0 rounded-full bg-gold" aria-hidden="true" />
+              <li key={cat} className="flex items-center gap-2 font-body text-sm text-graphite">
+                <span className="h-1 w-1 flex-shrink-0 rounded-full bg-copper" aria-hidden="true" />
                 {cat}
               </li>
             ))}
@@ -183,14 +183,14 @@ function CorridorPanel({ corridor }: { corridor: typeof CORRIDORS[number] }) {
         </div>
 
         <div>
-          <p className="mb-3 font-body text-[10px] font-bold uppercase tracking-widest text-gold/70">
+          <p className="mb-3 font-body text-[10px] font-bold uppercase tracking-widest text-copper/70">
             Typical certifications
           </p>
           <div className="flex flex-wrap gap-2">
             {corridor.certifications.map((cert) => (
               <span
                 key={cert}
-                className="rounded border border-gold/30 px-2.5 py-1 font-body text-xs font-semibold text-gold"
+                className="rounded border border-copper/30 px-2.5 py-1 font-body text-xs font-semibold text-copper"
               >
                 {cert}
               </span>
@@ -200,7 +200,7 @@ function CorridorPanel({ corridor }: { corridor: typeof CORRIDORS[number] }) {
 
         <Link
           href="/get-a-quote"
-          className="mt-auto inline-flex min-h-[44px] items-center justify-center rounded bg-gold px-6 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors duration-200 hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+          className="mt-auto inline-flex min-h-[44px] items-center justify-center rounded bg-copper px-6 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors duration-200 hover:bg-copper-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
         >
           Enquire for {corridor.name}
         </Link>
@@ -221,18 +221,18 @@ function AccordionItem({
   onToggle: () => void;
 }) {
   return (
-    <div className="border-b border-navy/10">
+    <div className="border-b border-graphite/10">
       <button
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="flex w-full items-center justify-between py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        className="flex w-full items-center justify-between py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
       >
-        <span className="font-body text-base font-semibold text-navy">
+        <span className="font-body text-base font-semibold text-graphite">
           <span className="mr-2" aria-hidden="true">{corridor.flag}</span>
           {corridor.name}
         </span>
         <svg
-          className={`h-5 w-5 flex-shrink-0 text-gold transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`h-5 w-5 flex-shrink-0 text-copper transition-transform ${isOpen ? "rotate-180" : ""}`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -273,16 +273,16 @@ export default function CorridorsSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Header */}
         <div className="mb-12 max-w-2xl">
-          <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+          <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper">
             Trade Corridors
           </p>
           <h2
             id="corridors-heading"
-            className="font-display text-4xl font-bold leading-tight text-navy lg:text-5xl"
+            className="font-display text-4xl font-bold leading-tight text-graphite lg:text-5xl"
           >
             Five corridors. Mauritius-routed access to every one.
           </h2>
-          <p className="mt-4 font-body text-base text-dark">
+          <p className="mt-4 font-body text-base text-steel">
             Avelion operates under the Mauritius-UAE CEPA, COMESA, SADC, AfCFTA,
             and India-Mauritius CEPA — preferential access across 80+ markets
             from a single USD-banking jurisdiction.
@@ -315,10 +315,10 @@ export default function CorridorsSection() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-12 border-t border-navy/10 pt-8 text-center">
+        <div className="mt-12 border-t border-graphite/10 pt-8 text-center">
           <Link
             href="/markets"
-            className="font-body text-sm font-semibold text-gold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="font-body text-sm font-semibold text-copper underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
           >
             Explore all corridors in detail →
           </Link>

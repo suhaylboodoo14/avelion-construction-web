@@ -70,30 +70,30 @@ const SCENARIOS = [
 ];
 
 const CORRIDOR_COLOR: Record<string, string> = {
-  "East Africa": "border-gold/30 text-gold bg-gold/5",
-  "GCC (Gulf)": "border-gold/40 text-gold bg-gold/10",
-  "Indian Ocean": "border-gold/50 text-gold bg-gold/15",
+  "East Africa": "border-copper/30 text-copper bg-copper/5",
+  "GCC (Gulf)": "border-copper/40 text-copper bg-copper/10",
+  "Indian Ocean": "border-copper/50 text-copper bg-copper/15",
 };
 
 export default function ProcurementScenarios() {
   return (
     <section
-      className="bg-stone-50 py-28 lg:py-36"
+      className="bg-ivory py-28 lg:py-36"
       aria-labelledby="scenarios-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Header */}
         <div className="mb-16 max-w-2xl">
-          <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+          <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper">
             What an Avelion Transaction Looks Like
           </p>
           <h2
             id="scenarios-heading"
-            className="font-display text-4xl font-bold leading-tight text-navy lg:text-5xl"
+            className="font-display text-4xl font-bold leading-tight text-graphite lg:text-5xl"
           >
             Three projects. Three corridors. One trading company.
           </h2>
-          <p className="mt-4 font-body text-base leading-relaxed text-dark">
+          <p className="mt-4 font-body text-base leading-relaxed text-steel">
             These representative scenarios illustrate how Avelion functions as
             the principal trading counterparty across different project types,
             order values, and corridors.
@@ -105,12 +105,12 @@ export default function ProcurementScenarios() {
           {SCENARIOS.map((s) => (
             <article
               key={s.id}
-              className="flex flex-col overflow-hidden rounded-xl border border-navy/10 bg-white shadow-sm transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
+              className="flex flex-col overflow-hidden rounded-xl border border-graphite/10 bg-white shadow-sm transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
             >
               {/* Card header */}
-              <div className="border-b border-navy/5 bg-navy p-6">
+              <div className="border-b border-graphite/5 bg-graphite p-6">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <span className={`rounded border px-2.5 py-1 font-body text-xs font-semibold ${CORRIDOR_COLOR[s.corridor] ?? "border-gold/30 text-gold"}`}>
+                  <span className={`rounded border px-2.5 py-1 font-body text-xs font-semibold ${CORRIDOR_COLOR[s.corridor] ?? "border-copper/30 text-copper"}`}>
                     {s.corridor}
                   </span>
                   <span className="rounded border border-white/10 px-2.5 py-1 font-body text-xs text-white/50">
@@ -124,22 +124,22 @@ export default function ProcurementScenarios() {
 
               {/* Card body */}
               <div className="flex flex-1 flex-col gap-5 p-6 lg:p-8">
-                <p className="font-body text-sm leading-relaxed text-dark">
+                <p className="font-body text-sm leading-relaxed text-steel">
                   {s.description}
                 </p>
 
                 {/* Metrics row */}
-                <div className="grid grid-cols-3 gap-3 rounded-lg border border-navy/5 bg-stone-50 p-4">
+                <div className="grid grid-cols-3 gap-3 rounded-lg border border-graphite/5 bg-ivory p-4">
                   {[
                     ["FOB value", s.fobValue],
                     ["Incoterm", s.incoterm],
                     ["Timeline", s.timeline],
                   ].map(([label, value]) => (
                     <div key={label}>
-                      <p className="font-body text-[9px] font-bold uppercase tracking-widest text-gold/60">
+                      <p className="font-body text-[9px] font-bold uppercase tracking-widest text-copper/60">
                         {label}
                       </p>
-                      <p className="mt-0.5 font-body text-xs font-semibold text-navy">
+                      <p className="mt-0.5 font-body text-xs font-semibold text-graphite">
                         {value}
                       </p>
                     </div>
@@ -148,35 +148,35 @@ export default function ProcurementScenarios() {
 
                 {/* Categories */}
                 <div>
-                  <p className="mb-2 font-body text-[10px] font-bold uppercase tracking-widest text-gold/60">
+                  <p className="mb-2 font-body text-[10px] font-bold uppercase tracking-widest text-copper/60">
                     Categories included
                   </p>
                   <ul className="flex flex-col gap-1" role="list">
                     {s.categories.map((cat) => (
                       <li key={cat} className="flex items-center gap-2">
-                        <span className="h-[3px] w-3 flex-shrink-0 rounded-full bg-gold" aria-hidden="true" />
-                        <span className="font-body text-xs text-navy">{cat}</span>
+                        <span className="h-[3px] w-3 flex-shrink-0 rounded-full bg-copper" aria-hidden="true" />
+                        <span className="font-body text-xs text-graphite">{cat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 {/* Avelion delivery */}
-                <div className="rounded-lg border border-gold/15 bg-gold/5 p-4">
-                  <p className="mb-1 font-body text-[10px] font-bold uppercase tracking-widest text-gold">
+                <div className="rounded-lg border border-copper/15 bg-copper/5 p-4">
+                  <p className="mb-1 font-body text-[10px] font-bold uppercase tracking-widest text-copper">
                     Avelion&apos;s role
                   </p>
-                  <p className="font-body text-xs leading-relaxed text-navy/80">
+                  <p className="font-body text-xs leading-relaxed text-graphite/80">
                     {s.avelionDelivery}
                   </p>
                 </div>
               </div>
 
               {/* Card footer */}
-              <div className="border-t border-navy/5 px-6 py-4">
+              <div className="border-t border-graphite/5 px-6 py-4">
                 <Link
                   href="/get-a-quote"
-                  className="inline-flex w-full min-h-[44px] items-center justify-center rounded bg-gold font-body text-xs font-bold uppercase tracking-widest text-navy transition-colors duration-200 hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                  className="inline-flex w-full min-h-[44px] items-center justify-center rounded bg-copper font-body text-xs font-bold uppercase tracking-widest text-graphite transition-colors duration-200 hover:bg-copper-400 active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
                 >
                   Submit a Similar Enquiry
                 </Link>
@@ -186,7 +186,7 @@ export default function ProcurementScenarios() {
         </div>
 
         {/* Bottom note */}
-        <p className="mt-8 text-center font-body text-xs text-dark/50">
+        <p className="mt-8 text-center font-body text-xs text-steel/50">
           FOB values are illustrative. Actual values depend on specification,
           quantity, and factory selection.
         </p>

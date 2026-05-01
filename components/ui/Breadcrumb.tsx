@@ -7,7 +7,7 @@ interface BreadcrumbItem {
 
 interface BreadcrumbProps {
   items: BreadcrumbItem[];
-  /** "light" = white text on dark bg (default); "dark" = navy text on light bg */
+  /** "light" = white text on dark bg (default); "dark" = graphite text on light bg */
   variant?: "light" | "dark";
 }
 
@@ -16,10 +16,10 @@ interface BreadcrumbProps {
  * Renders structured JSON-LD-friendly markup with aria-label and aria-current.
  */
 export default function Breadcrumb({ items, variant = "light" }: BreadcrumbProps) {
-  const baseText  = variant === "dark" ? "text-dark"         : "text-white/60";
-  const linkText  = variant === "dark" ? "text-navy hover:text-gold" : "text-white/70 hover:text-white";
-  const sepText   = variant === "dark" ? "text-mid"          : "text-white/30";
-  const activeText = variant === "dark" ? "text-navy"        : "text-white/80";
+  const baseText  = variant === "dark" ? "text-steel"         : "text-white/60";
+  const linkText  = variant === "dark" ? "text-graphite hover:text-copper" : "text-white/70 hover:text-white";
+  const sepText   = variant === "dark" ? "text-steel-light"          : "text-white/30";
+  const activeText = variant === "dark" ? "text-graphite"        : "text-white/80";
 
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
@@ -34,7 +34,7 @@ export default function Breadcrumb({ items, variant = "light" }: BreadcrumbProps
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className={`font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded ${linkText}`}
+                  className={`font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded ${linkText}`}
                 >
                   {item.label}
                 </Link>

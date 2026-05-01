@@ -216,7 +216,7 @@ export default function CertificationsPage() {
     <>
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section
-        className="relative bg-navy overflow-hidden py-20 lg:py-28"
+        className="relative bg-graphite overflow-hidden py-20 lg:py-28"
         aria-labelledby="cert-hero-heading"
       >
         <div
@@ -233,13 +233,13 @@ export default function CertificationsPage() {
             items={[{ label: "Home", href: "/" }, { label: "Certifications" }]}
             variant="light"
           />
-          <div className="w-12 h-0.5 bg-gold mb-6" aria-hidden="true" />
+          <div className="w-12 h-0.5 bg-copper mb-6" aria-hidden="true" />
           <h1
             id="cert-hero-heading"
             className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight max-w-3xl"
           >
             Certification{" "}
-            <span className="text-gold">Coordinated.</span>
+            <span className="text-copper">Coordinated.</span>
             <br />
             Not Optional.
           </h1>
@@ -252,13 +252,13 @@ export default function CertificationsPage() {
           <div className="flex flex-col sm:flex-row gap-4 mt-10">
             <Link
               href="/get-a-quote"
-              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-6 py-3 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center justify-center gap-2 bg-copper text-graphite font-body font-semibold text-sm px-6 py-3 rounded hover:bg-copper-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Specify Certifications in Your RFQ
             </Link>
             <Link
               href="/markets"
-              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
               View Markets & Corridors
             </Link>
@@ -270,16 +270,16 @@ export default function CertificationsPage() {
       <section className="bg-white py-20" aria-labelledby="standards-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-3">
+            <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-3">
               10 Standards
             </p>
             <h2
               id="standards-heading"
-              className="font-display text-3xl sm:text-4xl font-semibold text-navy"
+              className="font-display text-3xl sm:text-4xl font-semibold text-graphite"
             >
               Certification Standards Covered
             </h2>
-            <p className="font-body text-base text-dark mt-4 max-w-2xl">
+            <p className="font-body text-base text-steel mt-4 max-w-2xl">
               Avelion coordinates compliance with all ten standards across the applicable
               categories and corridors. Certification requirements are confirmed during
               RFQ — not discovered at customs.
@@ -291,12 +291,12 @@ export default function CertificationsPage() {
               <div
                 key={std.code}
                 id={std.code.toLowerCase().replace("/", "-")}
-                className="border border-mid rounded-lg overflow-hidden hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 scroll-mt-20"
+                className="border border-steel-light rounded-lg overflow-hidden hover:border-copper/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 scroll-mt-20"
               >
                 {/* Card header */}
-                <div className="bg-navy px-6 pt-6 pb-5 flex items-start gap-4">
+                <div className="bg-graphite px-6 pt-6 pb-5 flex items-start gap-4">
                   <span
-                    className="font-display text-3xl font-bold text-gold leading-none flex-shrink-0"
+                    className="font-display text-3xl font-bold text-copper leading-none flex-shrink-0"
                     aria-label={`${std.code} — ${std.fullName}`}
                   >
                     {std.code}
@@ -311,13 +311,13 @@ export default function CertificationsPage() {
 
                 {/* Card body */}
                 <div className="bg-white px-6 py-5 flex flex-col gap-4">
-                  <p className="font-body text-sm text-dark leading-relaxed">
+                  <p className="font-body text-sm text-steel leading-relaxed">
                     {std.description}
                   </p>
 
                   {/* Applicable categories */}
                   <div>
-                    <p className="font-body text-[10px] font-semibold text-dark/50 uppercase tracking-wider mb-2">
+                    <p className="font-body text-[10px] font-semibold text-steel/50 uppercase tracking-wider mb-2">
                       Applicable categories
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -325,7 +325,7 @@ export default function CertificationsPage() {
                         <Link
                           key={cat.slug}
                           href={`/products/${cat.slug}`}
-                          className="font-body text-[11px] font-medium text-navy bg-stone-50 border border-mid rounded-full px-2.5 py-0.5 hover:bg-navy hover:text-white hover:border-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                          className="font-body text-[11px] font-medium text-graphite bg-ivory border border-steel-light rounded-full px-2.5 py-0.5 hover:bg-graphite hover:text-white hover:border-graphite transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                         >
                           {cat.name}
                         </Link>
@@ -334,15 +334,15 @@ export default function CertificationsPage() {
                   </div>
 
                   {/* Corridors */}
-                  <div className="flex items-center gap-2 pt-1 border-t border-mid">
-                    <p className="font-body text-[10px] font-semibold text-dark/50 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 pt-1 border-t border-steel-light">
+                    <p className="font-body text-[10px] font-semibold text-steel/50 uppercase tracking-wider">
                       Corridors:
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {std.corridors.map((corridor) => (
                         <span
                           key={corridor}
-                          className="font-body text-[10px] font-medium text-gold uppercase tracking-wide"
+                          className="font-body text-[10px] font-medium text-copper uppercase tracking-wide"
                         >
                           {corridor}
                         </span>
@@ -358,21 +358,21 @@ export default function CertificationsPage() {
 
       {/* ── Inspection process ─────────────────────────────────────────── */}
       <section
-        className="bg-stone-50 py-20 border-t border-mid"
+        className="bg-ivory py-20 border-t border-steel-light"
         aria-labelledby="inspection-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-3">
+            <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-3">
               Quality Assurance
             </p>
             <h2
               id="inspection-heading"
-              className="font-display text-3xl sm:text-4xl font-semibold text-navy"
+              className="font-display text-3xl sm:text-4xl font-semibold text-graphite"
             >
               Pre-Shipment Inspection Process
             </h2>
-            <p className="font-body text-base text-dark mt-4 max-w-2xl">
+            <p className="font-body text-base text-steel mt-4 max-w-2xl">
               Every Avelion container is inspected by SGS or Bureau Veritas before loading.
               No exceptions. The inspection report is part of the standard documentation
               package included in every shipment.
@@ -385,20 +385,20 @@ export default function CertificationsPage() {
                 {/* Connector line — desktop only */}
                 {index < INSPECTION_STEPS.length - 1 && (
                   <div
-                    className="hidden md:block absolute top-7 left-[calc(100%+0px)] w-full h-0.5 bg-gold/20 z-0"
+                    className="hidden md:block absolute top-7 left-[calc(100%+0px)] w-full h-0.5 bg-copper/20 z-0"
                     style={{ left: "calc(100% - 1.5rem)", width: "calc(100% - 1.5rem)" }}
                     aria-hidden="true"
                   />
                 )}
-                <div className="bg-white border border-mid rounded-lg p-6 flex flex-col gap-4 relative z-10">
+                <div className="bg-white border border-steel-light rounded-lg p-6 flex flex-col gap-4 relative z-10">
                   <span
-                    className="font-display text-5xl font-semibold text-gold/30 leading-none"
+                    className="font-display text-5xl font-semibold text-copper/30 leading-none"
                     aria-hidden="true"
                   >
                     {step.step}
                   </span>
-                  <h3 className="font-body text-sm font-semibold text-navy">{step.title}</h3>
-                  <p className="font-body text-xs text-dark leading-relaxed">{step.description}</p>
+                  <h3 className="font-body text-sm font-semibold text-graphite">{step.title}</h3>
+                  <p className="font-body text-xs text-steel leading-relaxed">{step.description}</p>
                 </div>
               </div>
             ))}
@@ -406,13 +406,13 @@ export default function CertificationsPage() {
 
           {/* Inspection partners */}
           <div className="mt-10 flex flex-wrap items-center gap-6 justify-center">
-            <p className="font-body text-xs text-dark/60 uppercase tracking-wider">
+            <p className="font-body text-xs text-steel/60 uppercase tracking-wider">
               Inspection by
             </p>
             {["SGS", "Bureau Veritas"].map((partner) => (
               <span
                 key={partner}
-                className="font-body text-sm font-semibold text-navy border border-mid rounded px-4 py-2"
+                className="font-body text-sm font-semibold text-graphite border border-steel-light rounded px-4 py-2"
               >
                 {partner}
               </span>
@@ -423,12 +423,12 @@ export default function CertificationsPage() {
 
       {/* ── How to specify compliance in your RFQ ─────────────────────── */}
       <section
-        className="bg-navy py-20"
+        className="bg-graphite py-20"
         aria-labelledby="rfq-spec-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
-            <div className="w-8 h-0.5 bg-gold mb-6" aria-hidden="true" />
+            <div className="w-8 h-0.5 bg-copper mb-6" aria-hidden="true" />
             <h2
               id="rfq-spec-heading"
               className="font-display text-3xl sm:text-4xl font-semibold text-white mb-6"
@@ -477,11 +477,11 @@ export default function CertificationsPage() {
               ].map(({ corridor, instruction }) => (
                 <li key={corridor} className="flex gap-4">
                   <span
-                    className="flex-shrink-0 w-1.5 h-1.5 mt-2 rounded-full bg-gold"
+                    className="flex-shrink-0 w-1.5 h-1.5 mt-2 rounded-full bg-copper"
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="font-body text-sm font-semibold text-gold">{corridor}</p>
+                    <p className="font-body text-sm font-semibold text-copper">{corridor}</p>
                     <p className="font-body text-sm text-white/70 mt-1 leading-relaxed">
                       {instruction}
                     </p>
@@ -493,7 +493,7 @@ export default function CertificationsPage() {
             <div className="mt-12 pt-8 border-t border-white/10">
               <Link
                 href="/get-a-quote"
-                className="inline-flex items-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-8 py-4 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex items-center gap-2 bg-copper text-graphite font-body font-semibold text-sm px-8 py-4 rounded hover:bg-copper-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Specify your certification requirements in your RFQ
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -507,7 +507,7 @@ export default function CertificationsPage() {
 
       {/* ── Terminal CTA ─────────────────────────────────────────────────── */}
       <CTABanner
-        variant="navy"
+        variant="graphite"
         headline="Certifications Confirmed in Your RFQ."
         subheadline="Select the standards your project requires — Avelion coordinates pre-shipment inspection and documentation through SGS or Bureau Veritas on every order."
         primaryCTA={{ text: "Submit an RFQ", href: "/get-a-quote" }}

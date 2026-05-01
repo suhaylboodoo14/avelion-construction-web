@@ -28,18 +28,18 @@ export default function WhyAvelion() {
   return (
     <section
       id="why-avelion"
-      className="bg-stone-50 py-24 lg:py-32"
+      className="bg-ivory py-24 lg:py-32"
       aria-labelledby="why-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Section header */}
         <div className="mb-16 max-w-2xl">
-          <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold" aria-hidden="true">
+          <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper" aria-hidden="true">
             Why Avelion
           </p>
           <h2
             id="why-heading"
-            className="font-display text-4xl font-bold leading-tight text-navy lg:text-5xl"
+            className="font-display text-4xl font-bold leading-tight text-graphite lg:text-5xl"
           >
             The organised trading channel between Chinese manufacturing and your
             project.
@@ -52,26 +52,26 @@ export default function WhyAvelion() {
             <article key={pillar.number} className="flex flex-col">
               {/* Large number */}
               <span
-                className="mb-6 block font-display text-[72px] font-bold leading-none text-gold/20 lg:text-[80px]"
+                className="mb-6 block font-display text-[72px] font-bold leading-none text-copper/20 lg:text-[80px]"
                 aria-hidden="true"
               >
                 {pillar.number}
               </span>
 
               {/* Title */}
-              <h3 className="mb-4 font-display text-2xl font-bold leading-tight text-navy lg:text-3xl">
+              <h3 className="mb-4 font-display text-2xl font-bold leading-tight text-graphite lg:text-3xl">
                 {pillar.title}
               </h3>
 
               {/* Body */}
-              <p className="font-body text-base leading-relaxed text-dark">
+              <p className="font-body text-base leading-relaxed text-steel">
                 {pillar.body}
               </p>
 
               {/* CTA */}
               <Link
                 href={pillar.href}
-                className="mt-6 inline-flex items-center font-body text-sm font-semibold text-gold underline-offset-4 transition-all duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="mt-6 inline-flex items-center font-body text-sm font-semibold text-copper underline-offset-4 transition-all duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
               >
                 {pillar.cta}
               </Link>
@@ -80,10 +80,10 @@ export default function WhyAvelion() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 border-t border-navy/10 pt-10 text-center">
+        <div className="mt-16 border-t border-graphite/10 pt-10 text-center">
           <Link
             href="/get-a-quote"
-            className="inline-flex min-h-[52px] items-center justify-center rounded bg-navy px-10 font-body text-sm font-bold uppercase tracking-widest text-white transition-colors duration-200 hover:bg-navy-800 active:bg-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+            className="inline-flex min-h-[52px] items-center justify-center rounded bg-graphite px-10 font-body text-sm font-bold uppercase tracking-widest text-white transition-colors duration-200 hover:bg-graphite-900 active:bg-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite focus-visible:ring-offset-2"
           >
             Start Your Enquiry
           </Link>

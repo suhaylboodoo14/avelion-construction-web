@@ -57,20 +57,20 @@ function CorridorPanel({ corridor }: { corridor: CorridorData }) {
       {/* ── Opportunity hero ────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2">
-          <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-3">
+          <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-3">
             {corridor.countries.join(" · ")}
           </p>
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-navy leading-tight mb-4">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-graphite leading-tight mb-4">
             {corridor.headline}
           </h2>
-          <p className="font-body text-base text-dark leading-relaxed">
+          <p className="font-body text-base text-steel leading-relaxed">
             {corridor.opportunity}
           </p>
         </div>
 
         {/* Trade route panel */}
-        <div className="bg-navy rounded-lg p-6 flex flex-col gap-4">
-          <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest">
+        <div className="bg-graphite rounded-lg p-6 flex flex-col gap-4">
+          <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest">
             Trade Route
           </p>
           <div className="flex flex-col gap-3 border-t border-white/10 pt-4">
@@ -92,22 +92,22 @@ function CorridorPanel({ corridor }: { corridor: CorridorData }) {
 
       {/* ── Buyer types ─────────────────────────────────────────────────── */}
       <div>
-        <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-6">
+        <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-6">
           Ideal Buyer Profiles
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {corridor.buyerTypes.map((buyer: BuyerType) => (
             <div
               key={buyer.type}
-              className="bg-stone-50 border border-mid rounded-lg p-5 flex flex-col gap-3 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
+              className="bg-ivory border border-steel-light rounded-lg p-5 flex flex-col gap-3 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
             >
               <div className="flex items-center gap-3">
-                <span className="flex-shrink-0 w-9 h-9 rounded-full bg-navy/5 flex items-center justify-center text-navy">
+                <span className="flex-shrink-0 w-9 h-9 rounded-full bg-graphite/5 flex items-center justify-center text-graphite">
                   <BuyerIcon type={buyer.icon} />
                 </span>
-                <h3 className="font-body text-sm font-semibold text-navy">{buyer.type}</h3>
+                <h3 className="font-body text-sm font-semibold text-graphite">{buyer.type}</h3>
               </div>
-              <p className="font-body text-xs text-dark leading-relaxed">{buyer.description}</p>
+              <p className="font-body text-xs text-steel leading-relaxed">{buyer.description}</p>
             </div>
           ))}
         </div>
@@ -115,7 +115,7 @@ function CorridorPanel({ corridor }: { corridor: CorridorData }) {
 
       {/* ── Priority categories ──────────────────────────────────────────── */}
       <div>
-        <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-4">
+        <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-4">
           Priority Categories for This Corridor
         </p>
         <div className="flex flex-wrap gap-2">
@@ -123,7 +123,7 @@ function CorridorPanel({ corridor }: { corridor: CorridorData }) {
             <Link
               key={cat.slug}
               href={`/products/${cat.slug}`}
-              className="inline-flex items-center gap-1.5 font-body text-sm font-medium text-navy bg-navy/5 border border-navy/15 rounded-full px-4 py-1.5 hover:bg-navy hover:text-white hover:border-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center gap-1.5 font-body text-sm font-medium text-graphite bg-graphite/5 border border-graphite/15 rounded-full px-4 py-1.5 hover:bg-graphite hover:text-white hover:border-graphite transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
               {cat.name}
               <svg className="w-3 h-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -136,7 +136,7 @@ function CorridorPanel({ corridor }: { corridor: CorridorData }) {
 
       {/* ── Compliance note ──────────────────────────────────────────────── */}
       <div>
-        <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-4">
+        <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-4">
           Certification Requirements
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
@@ -145,20 +145,20 @@ function CorridorPanel({ corridor }: { corridor: CorridorData }) {
               <Link
                 key={cert}
                 href="/certifications"
-                className="inline-flex items-center font-body text-sm font-bold text-gold border-2 border-gold rounded px-3 py-1 hover:bg-gold hover:text-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex items-center font-body text-sm font-bold text-copper border-2 border-copper rounded px-3 py-1 hover:bg-copper hover:text-graphite transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
               >
                 {cert}
               </Link>
             ))}
           </div>
-          <p className="font-body text-sm text-dark leading-relaxed">{corridor.complianceNote}</p>
+          <p className="font-body text-sm text-steel leading-relaxed">{corridor.complianceNote}</p>
         </div>
       </div>
 
       {/* ── Why Avelion ──────────────────────────────────────────────────── */}
-      <div className="bg-navy rounded-lg p-8">
-        <div className="w-8 h-0.5 bg-gold mb-5" aria-hidden="true" />
-        <h3 className="font-display text-xl sm:text-2xl font-semibold text-gold mb-4">
+      <div className="bg-graphite rounded-lg p-8">
+        <div className="w-8 h-0.5 bg-copper mb-5" aria-hidden="true" />
+        <h3 className="font-display text-xl sm:text-2xl font-semibold text-copper mb-4">
           {corridor.whyAvelion.headline}
         </h3>
         <p className="font-body text-sm text-white/80 leading-relaxed max-w-3xl">
@@ -167,16 +167,16 @@ function CorridorPanel({ corridor }: { corridor: CorridorData }) {
       </div>
 
       {/* ── Per-corridor CTA ─────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 border border-gold/30 rounded-lg bg-gold/5">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 border border-copper/30 rounded-lg bg-copper/5">
         <div>
-          <p className="font-display text-lg font-semibold text-navy">{corridor.rfqHeadline}</p>
-          <p className="font-body text-sm text-dark mt-1">
+          <p className="font-display text-lg font-semibold text-graphite">{corridor.rfqHeadline}</p>
+          <p className="font-body text-sm text-steel mt-1">
             Indicative quotation within 5 business days for standard enquiries.
           </p>
         </div>
         <Link
           href={`/get-a-quote?corridor=${corridor.id}`}
-          className="flex-shrink-0 inline-flex items-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-6 py-3 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+          className="flex-shrink-0 inline-flex items-center gap-2 bg-copper text-graphite font-body font-semibold text-sm px-6 py-3 rounded hover:bg-copper-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite"
         >
           Get a Quote
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -230,7 +230,7 @@ export default function MarketsClient() {
         <div
           role="tablist"
           aria-label="Market corridors"
-          className="flex overflow-x-auto gap-0 border-b border-mid mb-12 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="flex overflow-x-auto gap-0 border-b border-steel-light mb-12 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
           {CORRIDORS.map((corridor) => {
             const isActive = corridor.id === activeId;
@@ -243,10 +243,10 @@ export default function MarketsClient() {
                 aria-controls={`panel-${corridor.id}`}
                 onClick={() => selectTab(corridor.id)}
                 className={[
-                  "flex-shrink-0 px-5 py-4 font-body text-sm font-medium transition-colors duration-200 border-b-2 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold",
+                  "flex-shrink-0 px-5 py-4 font-body text-sm font-medium transition-colors duration-200 border-b-2 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-copper",
                   isActive
-                    ? "border-gold text-navy font-semibold"
-                    : "border-transparent text-dark hover:text-navy hover:border-mid",
+                    ? "border-copper text-graphite font-semibold"
+                    : "border-transparent text-steel hover:text-graphite hover:border-steel-light",
                 ].join(" ")}
               >
                 {corridor.shortName}

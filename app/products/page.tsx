@@ -71,12 +71,12 @@ const TIER_LABEL: Record<Category["tier"], string> = {
 };
 
 const TIER_COLOR: Record<Category["tier"], string> = {
-  anchor:           "border-mid text-dark",
-  premium:          "border-gold/40 text-gold",
-  "anchor+premium": "border-gold/30 text-gold/80",
-  growth:           "border-gold/50 text-gold",
-  universal:        "border-mid text-dark",
-  "fit-out":        "border-mid text-dark",
+  anchor:           "border-steel-light text-steel",
+  premium:          "border-copper/40 text-copper",
+  "anchor+premium": "border-copper/30 text-copper/80",
+  growth:           "border-copper/50 text-copper",
+  universal:        "border-steel-light text-steel",
+  "fit-out":        "border-steel-light text-steel",
 };
 
 const CERTIFICATIONS_QUICK = [
@@ -103,7 +103,7 @@ export default async function ProductsPage() {
 
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden bg-navy py-24 lg:py-32"
+        className="relative overflow-hidden bg-graphite py-24 lg:py-32"
         aria-labelledby="products-hero-heading"
       >
         {/* Diagonal texture */}
@@ -121,7 +121,7 @@ export default async function ProductsPage() {
             items={[{ label: "Home", href: "/" }, { label: "Products" }]}
             variant="light"
           />
-          <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold/70">
+          <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper/70">
             Product Categories
           </p>
           <h1
@@ -130,7 +130,7 @@ export default async function ProductsPage() {
           >
             All 15 Categories.
             <br />
-            <span className="text-gold">One Principal Trader.</span>
+            <span className="text-copper">One Principal Trader.</span>
           </h1>
           <p className="mt-6 max-w-2xl font-body text-base leading-relaxed text-white/60 lg:text-lg">
             From structural steel to architectural lighting — Avelion contracts as
@@ -147,7 +147,7 @@ export default async function ProductsPage() {
               ["8–14 wk", "Standard FOB lead time"],
             ].map(([value, label]) => (
               <div key={label}>
-                <p className="font-display text-3xl font-bold text-gold lg:text-4xl">{value}</p>
+                <p className="font-display text-3xl font-bold text-copper lg:text-4xl">{value}</p>
                 <p className="mt-0.5 font-body text-xs text-white/50">{label}</p>
               </div>
             ))}
@@ -157,13 +157,13 @@ export default async function ProductsPage() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/get-a-quote"
-              className="inline-flex min-h-[52px] items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              className="inline-flex min-h-[52px] items-center justify-center rounded bg-copper px-10 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors hover:bg-copper-400 active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-graphite"
             >
               Get a Multi-Category Quote
             </Link>
             <Link
               href="/contact"
-              className="inline-flex min-h-[52px] items-center justify-center rounded border-2 border-white/20 px-10 font-body text-sm font-semibold text-white transition-colors hover:border-gold/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              className="inline-flex min-h-[52px] items-center justify-center rounded border-2 border-white/20 px-10 font-body text-sm font-semibold text-white transition-colors hover:border-copper/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-graphite"
             >
               Talk to a Trade Specialist
             </Link>
@@ -173,19 +173,19 @@ export default async function ProductsPage() {
 
       {/* ── Quick-jump navigation ──────────────────────────────────────────── */}
       <nav
-        className="sticky top-16 z-20 border-b border-navy/10 bg-white/90 py-4 shadow-sm backdrop-blur-md"
+        className="sticky top-16 z-20 border-b border-graphite/10 bg-white/90 py-4 shadow-sm backdrop-blur-md"
         aria-label="Jump to category"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="flex items-center gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <span className="mr-1 flex-shrink-0 font-body text-[10px] font-bold uppercase tracking-widest text-gold/50">
+            <span className="mr-1 flex-shrink-0 font-body text-[10px] font-bold uppercase tracking-widest text-copper/50">
               Jump to:
             </span>
             {categories.map((cat) => (
               <a
                 key={cat.slug}
                 href={`#${cat.slug}`}
-                className="flex-shrink-0 rounded-full border border-gold/30 px-3 py-1 font-body text-xs font-semibold text-navy transition-colors hover:border-gold hover:bg-gold hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="flex-shrink-0 rounded-full border border-copper/30 px-3 py-1 font-body text-xs font-semibold text-graphite transition-colors hover:border-copper hover:bg-copper hover:text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
               >
                 {cat.name}
               </a>
@@ -196,7 +196,7 @@ export default async function ProductsPage() {
 
       {/* ── Full category grid ─────────────────────────────────────────────── */}
       <section
-        className="bg-stone-50 py-20 lg:py-28"
+        className="bg-ivory py-20 lg:py-28"
         aria-label="All 15 product categories"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
@@ -211,12 +211,12 @@ export default async function ProductsPage() {
                 <article
                   key={cat.slug}
                   id={cat.slug}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-navy/8 bg-white shadow-sm scroll-mt-32 transition-all duration-200 hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5"
+                  className="group flex flex-col overflow-hidden rounded-xl border border-graphite/8 bg-white shadow-sm scroll-mt-32 transition-all duration-200 hover:border-copper/40 hover:shadow-lg hover:-translate-y-0.5"
                 >
-                  {/* Card header — navy */}
-                  <div className="border-b border-navy/5 bg-navy p-6">
+                  {/* Card header — graphite */}
+                  <div className="border-b border-graphite/5 bg-graphite p-6">
                     <div className="mb-4 flex items-start justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 text-gold">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 text-copper">
                         <CategoryIcon slug={cat.slug} className="h-6 w-6" />
                       </div>
                       <span className="font-body text-[10px] font-bold uppercase tracking-widest text-white/50">
@@ -233,17 +233,17 @@ export default async function ProductsPage() {
                   <div className="flex flex-1 flex-col gap-5 p-6">
                     {/* Key products list */}
                     <div>
-                      <p className="mb-2 font-body text-[10px] font-bold uppercase tracking-widest text-gold/60">
+                      <p className="mb-2 font-body text-[10px] font-bold uppercase tracking-widest text-copper/60">
                         Key products
                       </p>
                       <ul className="flex flex-col gap-1.5" role="list">
                         {keyProducts.map((product) => (
                           <li key={product} className="flex items-start gap-2">
                             <span
-                              className="mt-1.5 h-[5px] w-[5px] flex-shrink-0 rounded-full bg-gold"
+                              className="mt-1.5 h-[5px] w-[5px] flex-shrink-0 rounded-full bg-copper"
                               aria-hidden="true"
                             />
-                            <span className="font-body text-xs leading-relaxed text-dark">
+                            <span className="font-body text-xs leading-relaxed text-steel">
                               {product}
                             </span>
                           </li>
@@ -252,26 +252,26 @@ export default async function ProductsPage() {
                     </div>
 
                     {/* Badges row */}
-                    <div className="flex flex-wrap items-center gap-2 border-t border-navy/5 pt-4">
+                    <div className="flex flex-wrap items-center gap-2 border-t border-graphite/5 pt-4">
                       <span
                         className={`rounded border px-2 py-0.5 font-body text-[9px] font-semibold uppercase tracking-wider ${TIER_COLOR[cat.tier]}`}
                       >
                         {TIER_LABEL[cat.tier]}
                       </span>
-                      <span className="rounded border border-gold/20 bg-gold/5 px-2 py-0.5 font-body text-[9px] font-semibold text-gold/80">
+                      <span className="rounded border border-copper/20 bg-copper/5 px-2 py-0.5 font-body text-[9px] font-semibold text-copper/80">
                         {cat.marginRange} margin
                       </span>
-                      <span className="rounded border border-navy/10 px-2 py-0.5 font-body text-[9px] font-semibold text-dark">
+                      <span className="rounded border border-graphite/10 px-2 py-0.5 font-body text-[9px] font-semibold text-steel">
                         {factoryLabel}
                       </span>
                     </div>
                   </div>
 
                   {/* Card footer — CTA */}
-                  <div className="border-t border-navy/5 px-6 py-4">
+                  <div className="border-t border-graphite/5 px-6 py-4">
                     <Link
                       href={`/products/${cat.slug}`}
-                      className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded bg-navy font-body text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-navy-800 active:bg-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+                      className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded bg-graphite font-body text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-graphite-900 active:bg-carbon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite focus-visible:ring-offset-2"
                     >
                       Explore {cat.name}
                       <svg
@@ -292,7 +292,7 @@ export default async function ProductsPage() {
           </div>
 
           {/* Not sure which category — RFQ prompt */}
-          <div className="mt-12 rounded-xl border border-gold/20 bg-navy p-8 text-center shadow-sm ring-1 ring-gold/10">
+          <div className="mt-12 rounded-xl border border-copper/20 bg-graphite p-8 text-center shadow-sm ring-1 ring-copper/10">
             <p className="font-display text-2xl font-bold text-white lg:text-3xl">
               Not sure which category your project needs?
             </p>
@@ -303,7 +303,7 @@ export default async function ProductsPage() {
             </p>
             <Link
               href="/get-a-quote"
-              className="mt-6 inline-flex min-h-[52px] items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+              className="mt-6 inline-flex min-h-[52px] items-center justify-center rounded bg-copper px-10 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors hover:bg-copper-400 active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
             >
               Submit an RFQ
             </Link>
@@ -319,19 +319,19 @@ export default async function ProductsPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mb-2 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+              <p className="mb-2 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper">
                 Certification Standards
               </p>
               <h2
                 id="certs-quick-heading"
-                className="font-display text-3xl font-bold text-navy lg:text-4xl"
+                className="font-display text-3xl font-bold text-graphite lg:text-4xl"
               >
                 Compliance coordinated as standard.
               </h2>
             </div>
             <Link
               href="/certifications"
-              className="flex-shrink-0 font-body text-sm font-semibold text-gold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="flex-shrink-0 font-body text-sm font-semibold text-copper underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
               Full standards guide →
             </Link>
@@ -342,15 +342,15 @@ export default async function ProductsPage() {
             {CERTIFICATIONS_QUICK.map((cert) => (
               <div
                 key={cert.code}
-                className="flex flex-col rounded-lg border border-gold/20 bg-stone-50 px-5 py-3"
+                className="flex flex-col rounded-lg border border-copper/20 bg-ivory px-5 py-3"
               >
-                <span className="font-body text-base font-bold text-navy">{cert.code}</span>
-                <span className="mt-0.5 font-body text-[10px] text-dark">{cert.region}</span>
+                <span className="font-body text-base font-bold text-graphite">{cert.code}</span>
+                <span className="mt-0.5 font-body text-[10px] text-steel">{cert.region}</span>
               </div>
             ))}
           </div>
 
-          <p className="mt-6 max-w-2xl font-body text-sm leading-relaxed text-dark">
+          <p className="mt-6 max-w-2xl font-body text-sm leading-relaxed text-steel">
             Certification coordination — SASO for Saudi Arabia, ESMA for UAE, KEBS
             for East Africa, CE for Europe — is managed by Avelion as part of the
             standard order process. Test reports and certificates are included in
@@ -360,13 +360,13 @@ export default async function ProductsPage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/get-a-quote"
-              className="inline-flex min-h-[52px] items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+              className="inline-flex min-h-[52px] items-center justify-center rounded bg-copper px-10 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors hover:bg-copper-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
             >
               Include Certifications in RFQ
             </Link>
             <Link
               href="/certifications"
-              className="inline-flex min-h-[52px] items-center justify-center rounded border-2 border-navy/20 px-10 font-body text-sm font-semibold text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+              className="inline-flex min-h-[52px] items-center justify-center rounded border-2 border-graphite/20 px-10 font-body text-sm font-semibold text-graphite transition-colors hover:border-graphite hover:bg-graphite hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite focus-visible:ring-offset-2"
             >
               View All Standards
             </Link>

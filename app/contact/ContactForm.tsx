@@ -85,23 +85,23 @@ export default function ContactForm() {
   if (state === "success") {
     return (
       <div className="flex flex-col items-start gap-4 py-8">
-        <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center">
-          <svg className="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        <div className="w-10 h-10 rounded-full bg-copper/10 flex items-center justify-center">
+          <svg className="w-5 h-5 text-copper" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="font-display text-xl font-semibold text-navy">Message received.</h3>
-        <p className="font-body text-sm text-dark leading-relaxed">
+        <h3 className="font-display text-xl font-semibold text-graphite">Message received.</h3>
+        <p className="font-body text-sm text-steel leading-relaxed">
           We&apos;ll respond to <strong>{data.email || "your email"}</strong> within 24 hours.
           For procurement enquiries requiring a quotation, please use the{" "}
-          <a href="/get-a-quote" className="text-gold underline hover:no-underline">
+          <a href="/get-a-quote" className="text-copper underline hover:no-underline">
             RFQ form
           </a>{" "}
           for a structured response.
         </p>
         <button
           onClick={() => setState("idle")}
-          className="font-body text-sm font-medium text-navy underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="font-body text-sm font-medium text-graphite underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
         >
           Send another message
         </button>
@@ -112,8 +112,8 @@ export default function ContactForm() {
   const isSubmitting = state === "submitting";
 
   const inputClass =
-    "w-full rounded border border-mid bg-white px-4 py-3 font-body text-sm text-navy placeholder-dark/40 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20 disabled:opacity-50";
-  const labelClass = "block font-body text-xs font-semibold text-navy uppercase tracking-wider mb-1.5";
+    "w-full rounded border border-steel-light bg-white px-4 py-3 font-body text-sm text-graphite placeholder-steel/40 focus:border-graphite focus:outline-none focus:ring-2 focus:ring-graphite/20 disabled:opacity-50";
+  const labelClass = "block font-body text-xs font-semibold text-graphite uppercase tracking-wider mb-1.5";
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-label="Contact form" className="flex flex-col gap-5">
@@ -130,7 +130,7 @@ export default function ContactForm() {
       )}
 
       <div>
-        <label htmlFor="contact-name" className={labelClass}>Full name <span className="text-gold" aria-hidden="true">*</span></label>
+        <label htmlFor="contact-name" className={labelClass}>Full name <span className="text-copper" aria-hidden="true">*</span></label>
         <input
           id="contact-name"
           type="text"
@@ -148,7 +148,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-company" className={labelClass}>Company <span className="text-gold" aria-hidden="true">*</span></label>
+        <label htmlFor="contact-company" className={labelClass}>Company <span className="text-copper" aria-hidden="true">*</span></label>
         <input
           id="contact-company"
           type="text"
@@ -166,7 +166,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-email" className={labelClass}>Email address <span className="text-gold" aria-hidden="true">*</span></label>
+        <label htmlFor="contact-email" className={labelClass}>Email address <span className="text-copper" aria-hidden="true">*</span></label>
         <input
           id="contact-email"
           type="email"
@@ -184,7 +184,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className={labelClass}>Message <span className="text-gold" aria-hidden="true">*</span></label>
+        <label htmlFor="contact-message" className={labelClass}>Message <span className="text-copper" aria-hidden="true">*</span></label>
         <textarea
           id="contact-message"
           rows={5}
@@ -203,7 +203,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex items-center justify-center gap-2 bg-navy text-white font-body font-semibold text-sm px-8 py-3.5 rounded hover:bg-navy-800 disabled:opacity-60 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        className="inline-flex items-center justify-center gap-2 bg-graphite text-white font-body font-semibold text-sm px-8 py-3.5 rounded hover:bg-graphite-900 disabled:opacity-60 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
       >
         {isSubmitting ? (
           <>

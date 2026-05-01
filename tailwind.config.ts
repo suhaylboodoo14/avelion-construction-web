@@ -9,22 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: {
-          DEFAULT: "#0A1628",
-          800: "#0D1E35",
-          700: "#112540",
-          600: "#152C4D",
+        graphite: {
+          DEFAULT: "#111418",
+          900: "#08090C",
         },
-        gold: {
-          DEFAULT: "#D4A855",
-          400: "#DDB96A",
-          600: "#B88C3A",
+        carbon: "#1B2027",
+        sand: "#E7DFD2",
+        ivory: "#F5F1EA",
+        copper: {
+          DEFAULT: "#B87333",
+          400: "#C8884A",
+          600: "#9D5F22",
         },
-        stone: {
-          50: "#F7F6F3",
+        steel: {
+          DEFAULT: "#6F7A86",
+          700: "#4D5662",
+          light: "#C9CDD2",
         },
-        dark: "#6B7A8D",
-        mid: "#D0D8E4",
       },
       fontFamily: {
         display: ["var(--font-display)"],

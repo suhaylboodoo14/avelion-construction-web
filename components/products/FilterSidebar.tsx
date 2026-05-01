@@ -30,8 +30,8 @@ const PRODUCT_TYPE_OPTIONS = [
 
 function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="border-b border-mid pb-5">
-      <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-gold mb-3">
+    <div className="border-b border-steel-light pb-5">
+      <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-copper mb-3">
         {title}
       </p>
       <div className="flex flex-col gap-2">{children}</div>
@@ -62,22 +62,22 @@ function CheckItem({
         <div className={[
           "h-4 w-4 rounded border transition-colors",
           checked
-            ? "bg-gold border-gold"
-            : "border-mid bg-white group-hover:border-gold/50",
+            ? "bg-copper border-copper"
+            : "border-steel-light bg-white group-hover:border-copper/50",
         ].join(" ")}>
           {checked && (
-            <svg className="h-4 w-4 text-navy p-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} aria-hidden="true">
+            <svg className="h-4 w-4 text-graphite p-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           )}
         </div>
       </div>
       <div>
-        <span className={`font-body text-sm leading-tight ${checked ? "text-navy font-medium" : "text-dark group-hover:text-navy"}`}>
+        <span className={`font-body text-sm leading-tight ${checked ? "text-graphite font-medium" : "text-steel group-hover:text-graphite"}`}>
           {label}
         </span>
         {sub && (
-          <p className="font-body text-xs text-dark/60 mt-0.5 leading-snug">{sub}</p>
+          <p className="font-body text-xs text-steel/60 mt-0.5 leading-snug">{sub}</p>
         )}
       </div>
     </label>
@@ -108,10 +108,10 @@ export default function FilterSidebar({ filters, onChange, resultCount }: Filter
     <aside aria-label="Product filters" className="flex flex-col gap-5">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <p className="font-body text-sm font-semibold text-navy">
+        <p className="font-body text-sm font-semibold text-graphite">
           Filters
           {hasActiveFilters && (
-            <span className="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-navy">
+            <span className="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-copper text-[10px] font-bold text-graphite">
               {[filters.categories, filters.corridors, filters.certifications, filters.productTypes]
                 .reduce((sum, arr) => sum + arr.length, 0)}
             </span>
@@ -120,14 +120,14 @@ export default function FilterSidebar({ filters, onChange, resultCount }: Filter
         {hasActiveFilters && (
           <button
             onClick={() => onChange({ categories: [], corridors: [], certifications: [], productTypes: [] })}
-            className="font-body text-xs font-medium text-gold underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+            className="font-body text-xs font-medium text-copper underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded"
           >
             Clear all
           </button>
         )}
       </div>
 
-      <p className="font-body text-xs text-dark -mt-3">
+      <p className="font-body text-xs text-steel -mt-3">
         {resultCount} {resultCount === 1 ? "category" : "categories"} found
       </p>
 

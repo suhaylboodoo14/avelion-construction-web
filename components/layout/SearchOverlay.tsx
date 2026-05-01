@@ -29,23 +29,23 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[80] flex flex-col bg-navy"
+      className="fixed inset-0 z-[80] flex flex-col bg-graphite"
       role="dialog"
       aria-modal="true"
       aria-label="Product search"
     >
       {/* ── Header bar ──────────────────────────────────────────────────── */}
-      <div className="flex h-20 flex-shrink-0 items-center justify-between border-b border-gold/20 px-6 lg:px-12">
+      <div className="flex h-20 flex-shrink-0 items-center justify-between border-b border-copper/20 px-6 lg:px-12">
         <Link
           href="/"
           onClick={onClose}
-          className="font-display text-2xl font-bold uppercase tracking-widest text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="font-display text-2xl font-bold uppercase tracking-widest text-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
         >
           Avelion
         </Link>
         <button
           onClick={onClose}
-          className="flex items-center gap-2 font-body text-sm text-white/50 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+          className="flex items-center gap-2 font-body text-sm text-white/50 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded"
           aria-label="Close search"
         >
           <span className="hidden sm:inline">Close</span>
@@ -70,7 +70,7 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
 
           {/* Suggested categories */}
           <div>
-            <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-gold/60 mb-4">
+            <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-copper/60 mb-4">
               Suggested Categories
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -79,9 +79,9 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
                   key={cat.slug}
                   href={`/products/${cat.slug}`}
                   onClick={onClose}
-                  className="flex flex-col gap-2 rounded-lg border border-white/10 p-3 hover:border-gold/30 hover:bg-white/5 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="flex flex-col gap-2 rounded-lg border border-white/10 p-3 hover:border-copper/30 hover:bg-white/5 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                 >
-                  <span className="w-7 h-7 rounded-full bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold/20 transition-colors">
+                  <span className="w-7 h-7 rounded-full bg-copper/10 flex items-center justify-center text-copper group-hover:bg-copper/20 transition-colors">
                     <CategoryIcon slug={cat.slug} className="w-3.5 h-3.5" />
                   </span>
                   <span className="font-body text-xs font-medium text-white/80 group-hover:text-white leading-snug">
@@ -97,7 +97,7 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
 
           {/* Quick links */}
           <div>
-            <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-gold/60 mb-4">
+            <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-copper/60 mb-4">
               Quick Links
             </p>
             <div className="flex flex-wrap gap-2">
@@ -113,7 +113,7 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
                   key={label}
                   href={href}
                   onClick={onClose}
-                  className="font-body text-xs font-medium text-white/50 border border-white/15 rounded-full px-3 py-1.5 hover:text-white hover:border-white/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="font-body text-xs font-medium text-white/50 border border-white/15 rounded-full px-3 py-1.5 hover:text-white hover:border-white/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                 >
                   {label}
                 </Link>

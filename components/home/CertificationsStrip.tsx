@@ -23,19 +23,19 @@ export default function CertificationsStrip() {
         {/* Header row */}
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+            <p className="mb-3 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper">
               Certification Standards
             </p>
             <h2
               id="certs-heading"
-              className="font-display text-3xl font-bold text-navy lg:text-4xl"
+              className="font-display text-3xl font-bold text-graphite lg:text-4xl"
             >
               Your destination. Our documentation.
             </h2>
           </div>
           <Link
             href="/certifications"
-            className="flex-shrink-0 font-body text-sm font-semibold text-gold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="flex-shrink-0 font-body text-sm font-semibold text-copper underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
           >
             Full standards guide →
           </Link>
@@ -46,12 +46,12 @@ export default function CertificationsStrip() {
           {CERTIFICATIONS.map((cert) => (
             <div
               key={cert.code}
-              className="flex flex-col rounded-lg border border-gold/20 bg-stone-50 px-5 py-3"
+              className="flex flex-col rounded-lg border border-copper/20 bg-ivory px-5 py-3"
             >
-              <span className="font-body text-base font-bold text-navy">
+              <span className="font-body text-base font-bold text-graphite">
                 {cert.code}
               </span>
-              <span className="mt-0.5 font-body text-[10px] text-dark">
+              <span className="mt-0.5 font-body text-[10px] text-steel">
                 {cert.region}
               </span>
             </div>
@@ -59,15 +59,15 @@ export default function CertificationsStrip() {
         </div>
 
         {/* Description + CTA */}
-        <div className="mt-10 flex flex-col gap-6 rounded-lg border border-gold/15 bg-stone-50 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl font-body text-sm leading-relaxed text-dark">
+        <div className="mt-10 flex flex-col gap-6 rounded-lg border border-copper/15 bg-ivory p-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl font-body text-sm leading-relaxed text-steel">
             Avelion coordinates compliance documentation — SASO for Saudi Arabia,
             ESMA for UAE, KEBS for East Africa — as part of the standard order
             process. Specification compliance is confirmed before production begins.
           </p>
           <Link
             href="/get-a-quote"
-            className="flex-shrink-0 inline-flex min-h-[44px] items-center justify-center rounded bg-gold px-6 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors duration-200 hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            className="flex-shrink-0 inline-flex min-h-[44px] items-center justify-center rounded bg-copper px-6 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors duration-200 hover:bg-copper-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
           >
             Include in RFQ
           </Link>

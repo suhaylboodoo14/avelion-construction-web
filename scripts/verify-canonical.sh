@@ -179,10 +179,12 @@ echo "[4/5] Banned-language content audit"
 if [[ ${#EXISTING_CODE[@]} -eq 0 ]]; then
   echo "  SKIP  No code surfaces present (./app ./components ./content) — run after Phase 3+"
 else
-  LANG_VIOLATIONS=$(grep -rnEi "$CANONICAL_REGEX" "${EXISTING_CODE[@]}" \
+  # `grep | wc -l` returns 1 under pipefail when grep matches nothing;
+  # wrap to keep an empty result from aborting the script.
+  LANG_VIOLATIONS=$( { grep -rnEi "$CANONICAL_REGEX" "${EXISTING_CODE[@]}" \
     --include="*.tsx" --include="*.ts" --include="*.md" --include="*.mdx" \
     --exclude-dir=node_modules --exclude-dir=scripts --exclude-dir=tests \
-    2>/dev/null | wc -l | tr -d ' ')
+    2>/dev/null || true; } | wc -l | tr -d ' ')
 
   if [[ $LANG_VIOLATIONS -eq 0 ]]; then
     echo "  PASS  Zero banned-language matches in code surfaces"
@@ -204,14 +206,18 @@ echo ""
 echo "[5/5] Banned colour token audit"
 
 BANNED_COLORS=$(jq -r '.brand.bannedColorTokens[]' "$CONFIG" | tr '\n' '|' | sed 's/|$//; s/\*/[a-zA-Z0-9-]*/g')
+# Word-boundary-anchor each alternative so e.g. 'slate-*' does not match
+# inside '-translate-y-X' Tailwind utilities.
+BANNED_COLORS="\\b(${BANNED_COLORS})\\b"
 
 if [[ ${#EXISTING_CODE[@]} -eq 0 ]]; then
   echo "  SKIP  No code surfaces present — run after Phase 3+"
 else
-  COLOR_VIOLATIONS=$(grep -rnEi "$BANNED_COLORS" "${EXISTING_CODE[@]}" \
+  # Same pipefail guard as Check 4.
+  COLOR_VIOLATIONS=$( { grep -rnEi "$BANNED_COLORS" "${EXISTING_CODE[@]}" \
     --include="*.tsx" --include="*.ts" \
     --exclude-dir=node_modules --exclude-dir=scripts --exclude-dir=tests \
-    2>/dev/null | wc -l | tr -d ' ')
+    2>/dev/null || true; } | wc -l | tr -d ' ')
 
   if [[ $COLOR_VIOLATIONS -eq 0 ]]; then
     echo "  PASS  Zero banned colour tokens in code surfaces"

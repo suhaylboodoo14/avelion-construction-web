@@ -53,7 +53,7 @@ function RatingStars({ rating }: { rating: number }) {
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}
-          className={`w-3 h-3 ${i < rating ? "text-gold" : "text-navy-600"}`}
+          className={`w-3 h-3 ${i < rating ? "text-copper" : "text-carbon"}`}
           fill="currentColor"
           viewBox="0 0 20 20"
           aria-hidden="true"
@@ -69,17 +69,17 @@ function RatingStars({ rating }: { rating: number }) {
 
 function FactoryCard({ partner }: { partner: FactoryPartner }) {
   return (
-    <div className="bg-white border border-mid rounded-lg p-5 flex flex-col gap-3 hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+    <div className="bg-white border border-steel-light rounded-lg p-5 flex flex-col gap-3 hover:border-copper/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-body text-[10px] font-medium text-dark uppercase tracking-wider mb-0.5">
+          <p className="font-body text-[10px] font-medium text-steel uppercase tracking-wider mb-0.5">
             {partner.code}
           </p>
-          <h3 className="font-body text-sm font-semibold text-navy leading-snug">
+          <h3 className="font-body text-sm font-semibold text-graphite leading-snug">
             {partner.name}
           </h3>
-          <p className="font-body text-xs text-dark mt-0.5">
+          <p className="font-body text-xs text-steel mt-0.5">
             {partner.city}{partner.province && partner.city !== partner.province ? `, ${partner.province}` : ""}
           </p>
         </div>
@@ -92,7 +92,7 @@ function FactoryCard({ partner }: { partner: FactoryPartner }) {
           {partner.keyProducts.slice(0, 4).map((product) => (
             <span
               key={product}
-              className="font-body text-[10px] font-medium text-dark bg-stone-50 border border-mid rounded px-2 py-0.5"
+              className="font-body text-[10px] font-medium text-steel bg-ivory border border-steel-light rounded px-2 py-0.5"
             >
               {product}
             </span>
@@ -102,11 +102,11 @@ function FactoryCard({ partner }: { partner: FactoryPartner }) {
 
       {/* Export corridors */}
       {partner.exportMarkets && partner.exportMarkets.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 pt-0.5 border-t border-mid">
+        <div className="flex flex-wrap gap-1.5 pt-0.5 border-t border-steel-light">
           {partner.exportMarkets.map((market) => (
             <span
               key={market}
-              className="font-body text-[10px] font-medium text-gold/80 uppercase tracking-wide"
+              className="font-body text-[10px] font-medium text-copper/80 uppercase tracking-wide"
             >
               {market}
             </span>
@@ -120,7 +120,7 @@ function FactoryCard({ partner }: { partner: FactoryPartner }) {
           {partner.certifications.map((cert) => (
             <span
               key={cert}
-              className="font-body text-[9px] font-semibold text-navy border border-navy/20 rounded px-1.5 py-0.5 uppercase tracking-wide"
+              className="font-body text-[9px] font-semibold text-graphite border border-graphite/20 rounded px-1.5 py-0.5 uppercase tracking-wide"
             >
               {cert}
             </span>
@@ -148,26 +148,26 @@ function CategorySection({
     <div id={`cat-${category.id}`} className="scroll-mt-20">
       {/* Category heading strip */}
       <div className="flex items-center gap-4 mb-4">
-        <div className="w-1 h-10 bg-gold rounded-full flex-shrink-0" aria-hidden="true" />
+        <div className="w-1 h-10 bg-copper rounded-full flex-shrink-0" aria-hidden="true" />
         <div>
           <div className="flex items-center gap-3">
-            <span className="font-body text-xs font-semibold text-dark uppercase tracking-widest">
+            <span className="font-body text-xs font-semibold text-steel uppercase tracking-widest">
               Cat. {category.id}
             </span>
-            <span className="font-body text-[10px] font-medium text-gold border border-gold/30 rounded px-2 py-0.5 uppercase tracking-wider">
+            <span className="font-body text-[10px] font-medium text-copper border border-copper/30 rounded px-2 py-0.5 uppercase tracking-wider">
               {category.tier}
             </span>
           </div>
-          <h2 className="font-display text-xl font-semibold text-navy leading-tight mt-0.5">
+          <h2 className="font-display text-xl font-semibold text-graphite leading-tight mt-0.5">
             {category.name}
           </h2>
         </div>
         <div className="ml-auto text-right hidden sm:block">
-          <p className="font-body text-xs text-dark">
+          <p className="font-body text-xs text-steel">
             {pageData?.factoryCount ?? partners.length} partners
           </p>
           {pageData?.factoryRegions && (
-            <p className="font-body text-xs text-dark/60">{pageData.factoryRegions}</p>
+            <p className="font-body text-xs text-steel/60">{pageData.factoryRegions}</p>
           )}
         </div>
       </div>
@@ -180,19 +180,19 @@ function CategorySection({
           ))}
         </div>
       ) : (
-        <div className="bg-stone-50 border border-mid rounded-lg px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="bg-ivory border border-steel-light rounded-lg px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex-1">
-            <p className="font-body text-sm font-medium text-navy">
+            <p className="font-body text-sm font-medium text-graphite">
               {pageData?.factoryCount ?? "—"} certified factory{(pageData?.factoryCount ?? 0) !== 1 ? " partners" : " partner"}
               {pageData?.factoryRegions ? ` · ${pageData.factoryRegions}` : ""}
             </p>
-            <p className="font-body text-xs text-dark mt-1">
+            <p className="font-body text-xs text-steel mt-1">
               Partner identities, audit reports, and certification documentation available upon RFQ and NDA.
             </p>
           </div>
           <Link
             href={`/get-a-quote?category=${category.slug}`}
-            className="flex-shrink-0 inline-flex items-center gap-2 bg-navy text-white font-body text-xs font-semibold px-4 py-2 rounded hover:bg-navy-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="flex-shrink-0 inline-flex items-center gap-2 bg-graphite text-white font-body text-xs font-semibold px-4 py-2 rounded hover:bg-graphite-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
           >
             Request Details
           </Link>
@@ -221,7 +221,7 @@ export default async function FactoryNetworkPage() {
     <>
       {/* ── 1. Hero ────────────────────────────────────────────────────────── */}
       <section
-        className="relative bg-navy overflow-hidden py-20 lg:py-28"
+        className="relative bg-graphite overflow-hidden py-20 lg:py-28"
         aria-labelledby="factory-hero-heading"
       >
         {/* Diagonal texture */}
@@ -244,14 +244,14 @@ export default async function FactoryNetworkPage() {
             variant="light"
           />
 
-          <div className="w-12 h-0.5 bg-gold mb-6" aria-hidden="true" />
+          <div className="w-12 h-0.5 bg-copper mb-6" aria-hidden="true" />
 
           <h1
             id="factory-hero-heading"
             className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight max-w-3xl"
           >
             A Verified Network Built for{" "}
-            <span className="text-gold">Export Performance</span>
+            <span className="text-copper">Export Performance</span>
           </h1>
 
           <p className="font-body text-base sm:text-lg text-white/70 mt-6 max-w-2xl leading-relaxed">
@@ -263,13 +263,13 @@ export default async function FactoryNetworkPage() {
           <div className="flex flex-col sm:flex-row gap-4 mt-10">
             <Link
               href="/get-a-quote"
-              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-6 py-3 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center justify-center gap-2 bg-copper text-graphite font-body font-semibold text-sm px-6 py-3 rounded hover:bg-copper-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Request Factory References
             </Link>
             <Link
               href="/products"
-              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
               Browse Categories
             </Link>
@@ -278,9 +278,9 @@ export default async function FactoryNetworkPage() {
       </section>
 
       {/* ── 2. Stats bar ──────────────────────────────────────────────────── */}
-      <section className="bg-navy-800 border-y border-gold/20" aria-label="Factory network statistics">
+      <section className="bg-graphite-900 border-y border-copper/20" aria-label="Factory network statistics">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-gold/20">
+          <dl className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-copper/20">
             {[
               { value: "46", label: "Factory Partners" },
               { value: "15", label: "Product Categories" },
@@ -288,7 +288,7 @@ export default async function FactoryNetworkPage() {
               { value: "180+", label: "Export Countries" },
             ].map(({ value, label }) => (
               <div key={label} className="px-6 py-6 text-center">
-                <dt className="font-display text-3xl font-semibold text-gold">{value}</dt>
+                <dt className="font-display text-3xl font-semibold text-copper">{value}</dt>
                 <dd className="font-body text-xs text-white/60 mt-1 uppercase tracking-wider">{label}</dd>
               </div>
             ))}
@@ -298,21 +298,21 @@ export default async function FactoryNetworkPage() {
 
       {/* ── 3. How we select partners ──────────────────────────────────────── */}
       <section
-        className="bg-stone-50 py-20"
+        className="bg-ivory py-20"
         aria-labelledby="selection-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-3">
+            <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-3">
               Network Standards
             </p>
             <h2
               id="selection-heading"
-              className="font-display text-3xl sm:text-4xl font-semibold text-navy"
+              className="font-display text-3xl sm:text-4xl font-semibold text-graphite"
             >
               How Avelion Selects Factory Partners
             </h2>
-            <p className="font-body text-base text-dark mt-4 max-w-2xl">
+            <p className="font-body text-base text-steel mt-4 max-w-2xl">
               Every partner in the Avelion network passes four criteria before engagement.
               These are minimum requirements, not preferences.
             </p>
@@ -322,18 +322,18 @@ export default async function FactoryNetworkPage() {
             {SELECTION_CRITERIA.map((criterion) => (
               <div
                 key={criterion.number}
-                className="bg-white border border-mid rounded-lg p-6 flex flex-col gap-4"
+                className="bg-white border border-steel-light rounded-lg p-6 flex flex-col gap-4"
               >
                 <span
-                  className="font-display text-5xl font-semibold text-gold/30 leading-none"
+                  className="font-display text-5xl font-semibold text-copper/30 leading-none"
                   aria-hidden="true"
                 >
                   {criterion.number}
                 </span>
-                <h3 className="font-body text-sm font-semibold text-navy leading-snug">
+                <h3 className="font-body text-sm font-semibold text-graphite leading-snug">
                   {criterion.title}
                 </h3>
-                <p className="font-body text-xs text-dark leading-relaxed">
+                <p className="font-body text-xs text-steel leading-relaxed">
                   {criterion.description}
                 </p>
               </div>
@@ -349,16 +349,16 @@ export default async function FactoryNetworkPage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-3">
+            <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-3">
               The Network
             </p>
             <h2
               id="network-list-heading"
-              className="font-display text-3xl sm:text-4xl font-semibold text-navy"
+              className="font-display text-3xl sm:text-4xl font-semibold text-graphite"
             >
               46 Partners · 15 Categories
             </h2>
-            <p className="font-body text-base text-dark mt-4 max-w-2xl">
+            <p className="font-body text-base text-steel mt-4 max-w-2xl">
               Partners are listed by category. For each category, Avelion works with the
               top-rated export-capable manufacturers in China. All ratings reflect export
               performance track record, not general capacity.
@@ -366,12 +366,12 @@ export default async function FactoryNetworkPage() {
           </div>
 
           {/* Category jump nav */}
-          <div className="flex flex-wrap gap-2 mb-12 pb-8 border-b border-mid">
+          <div className="flex flex-wrap gap-2 mb-12 pb-8 border-b border-steel-light">
             {CATEGORIES.map((cat) => (
               <a
                 key={cat.id}
                 href={`#cat-${cat.id}`}
-                className="font-body text-xs font-medium text-dark border border-mid rounded-full px-3 py-1 hover:border-gold hover:text-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="font-body text-xs font-medium text-steel border border-steel-light rounded-full px-3 py-1 hover:border-copper hover:text-graphite transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
               >
                 {cat.id}. {cat.name}
               </a>
@@ -393,14 +393,14 @@ export default async function FactoryNetworkPage() {
       </section>
 
       {/* ── 5. Network trust note ─────────────────────────────────────────── */}
-      <section className="bg-stone-50 border-t border-mid py-16">
+      <section className="bg-ivory border-t border-steel-light py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="w-8 h-0.5 bg-gold mx-auto mb-6" aria-hidden="true" />
-            <h2 className="font-display text-2xl font-semibold text-navy mb-4">
+            <div className="w-8 h-0.5 bg-copper mx-auto mb-6" aria-hidden="true" />
+            <h2 className="font-display text-2xl font-semibold text-graphite mb-4">
               Partner Confidentiality
             </h2>
-            <p className="font-body text-sm text-dark leading-relaxed">
+            <p className="font-body text-sm text-steel leading-relaxed">
               Avelion does not publish all factory partner details publicly. Project-specific
               factory references, audit reports, and inspection histories are available upon
               request and NDA. This protects both our partners and our buyers — ensuring that
@@ -410,13 +410,13 @@ export default async function FactoryNetworkPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
               <Link
                 href="/get-a-quote"
-                className="inline-flex items-center justify-center gap-2 bg-navy text-white font-body font-semibold text-sm px-6 py-3 rounded hover:bg-navy-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex items-center justify-center gap-2 bg-graphite text-white font-body font-semibold text-sm px-6 py-3 rounded hover:bg-graphite-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
               >
                 Request Partner References
               </Link>
               <Link
                 href="/certifications"
-                className="inline-flex items-center justify-center gap-2 border border-navy/30 text-navy font-body font-medium text-sm px-6 py-3 rounded hover:border-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex items-center justify-center gap-2 border border-graphite/30 text-graphite font-body font-medium text-sm px-6 py-3 rounded hover:border-graphite transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
               >
                 View Certifications
               </Link>
@@ -427,7 +427,7 @@ export default async function FactoryNetworkPage() {
 
       {/* ── 6. RFQ CTA banner ─────────────────────────────────────────────── */}
       <CTABanner
-        variant="navy"
+        variant="graphite"
         headline="One RFQ. One Invoice. The Full Network Behind It."
         subheadline="Submit an RFQ and Avelion will match your project to the right factory partners across any combination of the 15 categories — one commercial invoice, one principal trader."
         primaryCTA={{ text: "Submit an RFQ", href: "/get-a-quote" }}

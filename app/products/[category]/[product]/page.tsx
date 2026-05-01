@@ -54,11 +54,11 @@ export async function generateStaticParams() {
 
 function SpecRow({ label, value }: { label: string; value: string }) {
   return (
-    <tr className="border-b border-mid last:border-0">
-      <td className="py-3 pr-6 font-body text-xs font-semibold text-dark uppercase tracking-wider w-48 align-top">
+    <tr className="border-b border-steel-light last:border-0">
+      <td className="py-3 pr-6 font-body text-xs font-semibold text-steel uppercase tracking-wider w-48 align-top">
         {label}
       </td>
-      <td className="py-3 font-body text-sm text-navy">
+      <td className="py-3 font-body text-sm text-graphite">
         {value}
       </td>
     </tr>
@@ -67,7 +67,7 @@ function SpecRow({ label, value }: { label: string; value: string }) {
 
 function CertBadge({ code }: { code: string }) {
   return (
-    <span className="inline-flex items-center px-3 py-1.5 rounded border border-gold/40 font-body text-xs font-semibold text-gold bg-gold/5">
+    <span className="inline-flex items-center px-3 py-1.5 rounded border border-copper/40 font-body text-xs font-semibold text-copper bg-copper/5">
       {code}
     </span>
   );
@@ -75,7 +75,7 @@ function CertBadge({ code }: { code: string }) {
 
 function IncotermsTag({ term }: { term: string }) {
   return (
-    <span className="inline-flex items-center px-2.5 py-1 rounded border border-navy/20 font-body text-xs font-medium text-navy">
+    <span className="inline-flex items-center px-2.5 py-1 rounded border border-graphite/20 font-body text-xs font-medium text-graphite">
       {term}
     </span>
   );
@@ -131,7 +131,7 @@ export default async function ProductPage({ params }: Props) {
 
       {/* ── 1. Product Hero ─────────────────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden bg-navy"
+        className="relative overflow-hidden bg-graphite"
         aria-labelledby="product-hero-heading"
       >
         {/* Diagonal texture */}
@@ -143,7 +143,7 @@ export default async function ProductPage({ params }: Props) {
               "repeating-linear-gradient(135deg, #D4A855 0px, #D4A855 1px, transparent 1px, transparent 72px)",
           }}
         />
-        <div className="absolute inset-x-0 top-0 h-[3px] bg-gold" aria-hidden="true" />
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-copper" aria-hidden="true" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <Breadcrumb
@@ -160,11 +160,11 @@ export default async function ProductPage({ params }: Props) {
             {/* Left — product identity */}
             <div className="lg:col-span-2">
               <div className="flex items-start gap-4 mb-6">
-                <span className="flex-shrink-0 w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center">
-                  <CategoryIcon slug={params.category} className="w-7 h-7 text-gold" />
+                <span className="flex-shrink-0 w-14 h-14 rounded-full bg-copper/10 flex items-center justify-center">
+                  <CategoryIcon slug={params.category} className="w-7 h-7 text-copper" />
                 </span>
                 <div>
-                  <p className="font-body text-xs font-semibold uppercase tracking-widest text-gold/60 mb-1">
+                  <p className="font-body text-xs font-semibold uppercase tracking-widest text-copper/60 mb-1">
                     {category.name}
                   </p>
                   <h1
@@ -201,8 +201,8 @@ export default async function ProductPage({ params }: Props) {
 
             {/* Right — sticky RFQ card (desktop) */}
             <div className="lg:col-span-1">
-              <div className="sticky top-24 rounded-lg border border-gold/20 bg-navy-800 p-6">
-                <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-gold/60 mb-3">
+              <div className="sticky top-24 rounded-lg border border-copper/20 bg-graphite-900 p-6">
+                <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-copper/60 mb-3">
                   Request a Quote
                 </p>
                 <p className="font-display text-lg font-semibold text-white leading-snug mb-5">
@@ -210,7 +210,7 @@ export default async function ProductPage({ params }: Props) {
                 </p>
                 <Link
                   href={rfqHref}
-                  className="flex w-full items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm py-3.5 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white mb-5"
+                  className="flex w-full items-center justify-center gap-2 bg-copper text-graphite font-body font-semibold text-sm py-3.5 rounded hover:bg-copper-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white mb-5"
                 >
                   Submit an RFQ →
                 </Link>
@@ -240,16 +240,16 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       {/* ── 2 + 3. Spec Table + Certifications ──────────────────────────────── */}
-      <section className="bg-stone-50 py-16">
+      <section className="bg-ivory py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
             {/* Spec table */}
             <div className="lg:col-span-2">
-              <h2 className="font-display text-2xl font-semibold text-navy mb-6">
+              <h2 className="font-display text-2xl font-semibold text-graphite mb-6">
                 Technical Specifications
               </h2>
-              <div className="rounded-lg border border-mid bg-white overflow-hidden">
+              <div className="rounded-lg border border-steel-light bg-white overflow-hidden">
                 <table className="w-full">
                   <tbody>
                     {Object.entries(product.specifications).map(([label, value]) => (
@@ -263,7 +263,7 @@ export default async function ProductPage({ params }: Props) {
             {/* Certifications */}
             <div className="lg:col-span-1 flex flex-col gap-8">
               <div>
-                <h2 className="font-display text-2xl font-semibold text-navy mb-4">
+                <h2 className="font-display text-2xl font-semibold text-graphite mb-4">
                   Certifications
                 </h2>
                 <div className="flex flex-wrap gap-2">
@@ -271,14 +271,14 @@ export default async function ProductPage({ params }: Props) {
                     <CertBadge key={code} code={code} />
                   ))}
                 </div>
-                <p className="font-body text-xs text-dark mt-4 leading-relaxed">
+                <p className="font-body text-xs text-steel mt-4 leading-relaxed">
                   Certification documentation is coordinated by Avelion as part of every transaction. Specify required standards in your RFQ.
                 </p>
               </div>
 
               {/* Incoterms available */}
               <div>
-                <h3 className="font-body text-xs font-semibold uppercase tracking-widest text-gold mb-3">
+                <h3 className="font-body text-xs font-semibold uppercase tracking-widest text-copper mb-3">
                   Incoterms Available
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -289,13 +289,13 @@ export default async function ProductPage({ params }: Props) {
               </div>
 
               {/* Mobile RFQ CTA */}
-              <div className="lg:hidden rounded-lg border border-gold/30 bg-gold/5 p-5">
-                <p className="font-body text-sm font-semibold text-navy mb-3">
+              <div className="lg:hidden rounded-lg border border-copper/30 bg-copper/5 p-5">
+                <p className="font-body text-sm font-semibold text-graphite mb-3">
                   Ready to request a price?
                 </p>
                 <Link
                   href={rfqHref}
-                  className="inline-flex items-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-5 py-2.5 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+                  className="inline-flex items-center gap-2 bg-copper text-graphite font-body font-semibold text-sm px-5 py-2.5 rounded hover:bg-copper-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite"
                 >
                   Submit an RFQ →
                 </Link>
@@ -309,20 +309,20 @@ export default async function ProductPage({ params }: Props) {
       {catData && catData.applications.length > 0 && (
         <section className="bg-white py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-semibold text-navy mb-8">
+            <h2 className="font-display text-2xl font-semibold text-graphite mb-8">
               Typical Applications
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {catData.applications.map((app) => (
                 <div
                   key={app.title}
-                  className="rounded-lg border border-mid p-6 hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+                  className="rounded-lg border border-steel-light p-6 hover:border-copper/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <div className="w-10 h-10 rounded-full bg-navy/5 flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-full bg-graphite/5 flex items-center justify-center mb-4">
                     <ApplicationIcon type={app.icon} />
                   </div>
-                  <h3 className="font-body text-sm font-semibold text-navy mb-2">{app.title}</h3>
-                  <p className="font-body text-xs text-dark leading-relaxed">{app.description}</p>
+                  <h3 className="font-body text-sm font-semibold text-graphite mb-2">{app.title}</h3>
+                  <p className="font-body text-xs text-steel leading-relaxed">{app.description}</p>
                 </div>
               ))}
             </div>
@@ -331,21 +331,21 @@ export default async function ProductPage({ params }: Props) {
       )}
 
       {/* ── 5. Available Variants (incoterms + packaging options) ───────────── */}
-      <section className="bg-stone-50 py-16">
+      <section className="bg-ivory py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-navy mb-4">
+              <h2 className="font-display text-2xl font-semibold text-graphite mb-4">
                 Order Options
               </h2>
-              <p className="font-body text-sm text-dark leading-relaxed mb-6">
+              <p className="font-body text-sm text-steel leading-relaxed mb-6">
                 Avelion can supply this product on any of the following Incoterms. Select your preferred trade term in the RFQ form — we will confirm availability and pricing for your destination port.
               </p>
               <div className="flex flex-col gap-3">
                 {product.incotermsAvailable.map((term) => (
-                  <div key={term} className="flex items-start gap-3 p-4 rounded-lg border border-mid bg-white">
-                    <span className="flex-shrink-0 w-16 font-body text-sm font-bold text-gold">{term}</span>
-                    <span className="font-body text-sm text-dark">
+                  <div key={term} className="flex items-start gap-3 p-4 rounded-lg border border-steel-light bg-white">
+                    <span className="flex-shrink-0 w-16 font-body text-sm font-bold text-copper">{term}</span>
+                    <span className="font-body text-sm text-steel">
                       {term === "FOB" && "Avelion delivers to port of loading. Buyer arranges freight and insurance from origin port."}
                       {term === "CFR" && "Avelion pays freight to destination port. Buyer arranges insurance and import clearance."}
                       {term === "CIF" && "Avelion pays freight and insurance to destination port. Buyer handles import clearance."}
@@ -357,19 +357,19 @@ export default async function ProductPage({ params }: Props) {
             </div>
 
             <div>
-              <h2 className="font-display text-2xl font-semibold text-navy mb-4">
+              <h2 className="font-display text-2xl font-semibold text-graphite mb-4">
                 Minimum Order Quantity
               </h2>
-              <div className="rounded-lg border border-gold/30 bg-gold/5 p-6 mb-6">
-                <p className="font-body text-2xl font-bold text-navy mb-1">{product.minimumOrderQuantity}</p>
-                <p className="font-body text-xs text-dark">Minimum order quantity — larger volumes available on request</p>
+              <div className="rounded-lg border border-copper/30 bg-copper/5 p-6 mb-6">
+                <p className="font-body text-2xl font-bold text-graphite mb-1">{product.minimumOrderQuantity}</p>
+                <p className="font-body text-xs text-steel">Minimum order quantity — larger volumes available on request</p>
               </div>
-              <p className="font-body text-sm text-dark leading-relaxed">
+              <p className="font-body text-sm text-steel leading-relaxed">
                 Multi-category orders are consolidated on a single commercial invoice. If this product is part of a larger project requiring multiple categories, Avelion can combine all items into one shipment — one inspection, one invoice, one Bill of Lading.
               </p>
               <Link
                 href={rfqHref}
-                className="inline-flex items-center gap-2 mt-5 bg-navy text-white font-body font-semibold text-sm px-6 py-3 rounded hover:bg-navy-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex items-center gap-2 mt-5 bg-graphite text-white font-body font-semibold text-sm px-6 py-3 rounded hover:bg-graphite-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
               >
                 Request this product →
               </Link>
@@ -379,11 +379,11 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       {/* ── 6. Lead Time Panel ──────────────────────────────────────────────── */}
-      <section className="bg-navy py-14">
+      <section className="bg-graphite py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-8">
             <div className="sm:col-span-1">
-              <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-gold/60 mb-2">
+              <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-copper/60 mb-2">
                 Standard Lead Time
               </p>
               <p className="font-display text-3xl font-semibold text-white">
@@ -398,7 +398,7 @@ export default async function ProductPage({ params }: Props) {
                 { step: "03", label: "FOB Loading", desc: "Goods loaded at origin port. Bill of Lading, packing list, and full documentation package issued." },
               ].map(({ step, label, desc }) => (
                 <div key={step} className="flex flex-col gap-2">
-                  <span className="font-display text-gold/30 text-4xl font-bold leading-none">{step}</span>
+                  <span className="font-display text-copper/30 text-4xl font-bold leading-none">{step}</span>
                   <p className="font-body text-sm font-semibold text-white">{label}</p>
                   <p className="font-body text-xs text-white/50 leading-relaxed">{desc}</p>
                 </div>
@@ -409,17 +409,17 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       {/* ── 7. Factory Confidence ────────────────────────────────────────────── */}
-      <section className="bg-stone-50 py-16">
+      <section className="bg-ivory py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-navy mb-4">
+              <h2 className="font-display text-2xl font-semibold text-graphite mb-4">
                 Pre-Shipment Inspection — Standard on Every Order
               </h2>
-              <p className="font-body text-sm text-dark leading-relaxed mb-4">
+              <p className="font-body text-sm text-steel leading-relaxed mb-4">
                 Avelion mandates independent pre-shipment inspection (PSI) by SGS or Bureau Veritas on all orders. Inspection covers dimensional conformity, quantity verification, packaging integrity, and compliance with the applicable certification standards specified in the RFQ.
               </p>
-              <p className="font-body text-sm text-dark leading-relaxed mb-6">
+              <p className="font-body text-sm text-steel leading-relaxed mb-6">
                 The PSI report, Mill Test Certificates (MTC), Certificate of Origin (COO), and all required certification documentation are issued by Avelion as part of the standard documentation package — before the Bill of Lading is released.
               </p>
               <div className="flex flex-wrap gap-4">
@@ -427,16 +427,16 @@ export default async function ProductPage({ params }: Props) {
                   { label: "SGS", desc: "Société Générale de Surveillance" },
                   { label: "Bureau Veritas", desc: "International inspection body" },
                 ].map(({ label, desc }) => (
-                  <div key={label} className="flex items-center gap-3 px-4 py-3 rounded-lg border border-mid bg-white">
-                    <span className="font-body text-sm font-bold text-navy">{label}</span>
-                    <span className="font-body text-xs text-dark">{desc}</span>
+                  <div key={label} className="flex items-center gap-3 px-4 py-3 rounded-lg border border-steel-light bg-white">
+                    <span className="font-body text-sm font-bold text-graphite">{label}</span>
+                    <span className="font-body text-xs text-steel">{desc}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-lg border border-navy/10 bg-white p-8">
-              <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-gold mb-5">
+            <div className="rounded-lg border border-graphite/10 bg-white p-8">
+              <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-copper mb-5">
                 Documentation Package — Standard
               </p>
               <ul className="flex flex-col gap-3">
@@ -449,8 +449,8 @@ export default async function ProductPage({ params }: Props) {
                   "Pre-Shipment Inspection Report (SGS / BV)",
                   "Certification compliance documentation (SASO / KEBS / CE / IEC as specified)",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 font-body text-sm text-dark">
-                    <svg className="flex-shrink-0 w-4 h-4 text-gold mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                  <li key={item} className="flex items-start gap-3 font-body text-sm text-steel">
+                    <svg className="flex-shrink-0 w-4 h-4 text-copper mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                     {item}
@@ -467,12 +467,12 @@ export default async function ProductPage({ params }: Props) {
         <section className="bg-white py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex items-end justify-between mb-8">
-              <h2 className="font-display text-2xl font-semibold text-navy">
+              <h2 className="font-display text-2xl font-semibold text-graphite">
                 More from {category.name}
               </h2>
               <Link
                 href={`/products/${params.category}`}
-                className="font-body text-sm font-medium text-gold hover:text-gold-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+                className="font-body text-sm font-medium text-copper hover:text-copper-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded"
               >
                 View all →
               </Link>
@@ -482,20 +482,20 @@ export default async function ProductPage({ params }: Props) {
                 <Link
                   key={rel.slug}
                   href={`/products/${params.category}/${rel.slug}`}
-                  className="group flex flex-col gap-3 rounded-lg border border-mid p-5 hover:border-gold/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="group flex flex-col gap-3 rounded-lg border border-steel-light p-5 hover:border-copper/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                 >
-                  <span className="w-9 h-9 rounded-full bg-navy/5 flex items-center justify-center group-hover:bg-gold/10 transition-colors">
-                    <CategoryIcon slug={params.category} className="w-4 h-4 text-navy group-hover:text-gold transition-colors" />
+                  <span className="w-9 h-9 rounded-full bg-graphite/5 flex items-center justify-center group-hover:bg-copper/10 transition-colors">
+                    <CategoryIcon slug={params.category} className="w-4 h-4 text-graphite group-hover:text-copper transition-colors" />
                   </span>
                   <div>
-                    <h3 className="font-body text-sm font-semibold text-navy group-hover:text-gold transition-colors leading-snug mb-1">
+                    <h3 className="font-body text-sm font-semibold text-graphite group-hover:text-copper transition-colors leading-snug mb-1">
                       {rel.name}
                     </h3>
-                    <p className="font-body text-xs text-dark leading-snug">{rel.tagline}</p>
+                    <p className="font-body text-xs text-steel leading-snug">{rel.tagline}</p>
                   </div>
                   <div className="flex flex-wrap gap-1 mt-auto">
                     {rel.certifications.slice(0, 3).map((c) => (
-                      <span key={c} className="font-body text-[10px] font-semibold text-gold/70 border border-gold/30 rounded px-1.5 py-0.5">
+                      <span key={c} className="font-body text-[10px] font-semibold text-copper/70 border border-copper/30 rounded px-1.5 py-0.5">
                         {c}
                       </span>
                     ))}
@@ -508,19 +508,19 @@ export default async function ProductPage({ params }: Props) {
       )}
 
       {/* ── 9. Product RFQ Banner ────────────────────────────────────────────── */}
-      <section className="bg-navy py-20 relative">
-        <div className="absolute inset-x-0 top-0 h-[3px] bg-gold" aria-hidden="true" />
+      <section className="bg-graphite py-20 relative">
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-copper" aria-hidden="true" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white mb-4">
             Request a Quotation for {product.name}
           </h2>
-          <p className="font-body text-base text-gold max-w-xl mx-auto mb-10 leading-relaxed">
+          <p className="font-body text-base text-copper max-w-xl mx-auto mb-10 leading-relaxed">
             Submit your RFQ with quantity, destination port, and required certifications. Avelion will respond with an indicative FOB price within 5 business days.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href={rfqHref}
-              className="inline-flex items-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-8 py-4 rounded hover:bg-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center gap-2 bg-copper text-graphite font-body font-semibold text-sm px-8 py-4 rounded hover:bg-copper-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Submit an RFQ
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -529,7 +529,7 @@ export default async function ProductPage({ params }: Props) {
             </Link>
             <Link
               href={`/products/${params.category}`}
-              className="inline-flex items-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-8 py-4 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-8 py-4 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
               Browse {category.name}
             </Link>
@@ -557,7 +557,7 @@ export default async function ProductPage({ params }: Props) {
 // ─── Application icon helper ──────────────────────────────────────────────────
 
 function ApplicationIcon({ type }: { type: string }) {
-  const cls = "w-5 h-5 text-navy";
+  const cls = "w-5 h-5 text-graphite";
   switch (type) {
     case "infrastructure":
       return (

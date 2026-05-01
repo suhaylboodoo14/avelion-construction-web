@@ -6,7 +6,7 @@ import { CATEGORIES } from "@/types/index";
 
 // Inline SVG icons — one per category.
 function CategoryIcon({ slug }: { slug: string }) {
-  const cls = "h-5 w-5 text-gold flex-shrink-0";
+  const cls = "h-5 w-5 text-copper flex-shrink-0";
   switch (slug) {
     case "steel-structural":
       return (
@@ -174,7 +174,7 @@ export default function ProductsMegaMenu({ isOpen, onClose }: ProductsMegaMenuPr
   return (
     <>
       <div
-        className="fixed inset-0 z-40 bg-navy/20 backdrop-blur-sm"
+        className="fixed inset-0 z-40 bg-graphite/20 backdrop-blur-sm"
         aria-hidden="true"
         onClick={onClose}
       />
@@ -183,14 +183,14 @@ export default function ProductsMegaMenu({ isOpen, onClose }: ProductsMegaMenuPr
         ref={menuRef}
         role="dialog"
         aria-label="Product categories"
-        className="absolute left-0 right-0 top-full z-50 overflow-hidden border-t border-navy/10 bg-white/95 shadow-2xl backdrop-blur-3xl"
+        className="absolute left-0 right-0 top-full z-50 overflow-hidden border-t border-graphite/10 bg-white/95 shadow-2xl backdrop-blur-3xl"
       >
         <div className="mx-auto max-w-[1440px] p-12">
           
           {/* Header */}
-          <div className="mb-8 flex items-baseline justify-between border-b border-navy/10 pb-4">
-            <h2 className="font-display text-3xl font-bold text-navy">Product Categories</h2>
-            <span className="font-body text-xs font-bold uppercase tracking-widest text-gold text-right block">
+          <div className="mb-8 flex items-baseline justify-between border-b border-graphite/10 pb-4">
+            <h2 className="font-display text-3xl font-bold text-graphite">Product Categories</h2>
+            <span className="font-body text-xs font-bold uppercase tracking-widest text-copper text-right block">
               15 Global Divisions
             </span>
           </div>
@@ -204,11 +204,11 @@ export default function ProductsMegaMenu({ isOpen, onClose }: ProductsMegaMenuPr
                 ref={(el) => { itemRefs.current[index] = el; }}
                 onClick={onClose}
                 onKeyDown={(e) => handleItemKeyDown(e, index)}
-                className="group flex cursor-pointer flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="group flex cursor-pointer flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
               >
                 <div className="mb-2 flex items-center gap-3">
                   <CategoryIcon slug={cat.slug} />
-                  <h3 className="font-body text-sm font-bold uppercase tracking-tight text-navy transition-colors group-hover:text-gold">
+                  <h3 className="font-body text-sm font-bold uppercase tracking-tight text-graphite transition-colors group-hover:text-copper">
                     {cat.name}
                   </h3>
                 </div>
@@ -220,21 +220,21 @@ export default function ProductsMegaMenu({ isOpen, onClose }: ProductsMegaMenuPr
           </div>
 
           {/* Mega Menu Footer */}
-          <div className="mt-12 flex items-center justify-between border-t border-navy/10 pt-8">
+          <div className="mt-12 flex items-center justify-between border-t border-graphite/10 pt-8">
             <div className="flex gap-12">
               <div className="flex flex-col">
-                <span className="mb-1 font-body text-[10px] font-bold uppercase tracking-widest text-gold">
+                <span className="mb-1 font-body text-[10px] font-bold uppercase tracking-widest text-copper">
                   Stock Availability
                 </span>
-                <span className="font-body text-xs font-semibold text-navy">
+                <span className="font-body text-xs font-semibold text-graphite">
                   94.2% Real-time Inventory
                 </span>
               </div>
               <div className="flex flex-col">
-                <span className="mb-1 font-body text-[10px] font-bold uppercase tracking-widest text-gold">
+                <span className="mb-1 font-body text-[10px] font-bold uppercase tracking-widest text-copper">
                   Global Logistics
                 </span>
-                <span className="font-body text-xs font-semibold text-navy">
+                <span className="font-body text-xs font-semibold text-graphite">
                   Ports in 12 Nations
                 </span>
               </div>
@@ -242,7 +242,7 @@ export default function ProductsMegaMenu({ isOpen, onClose }: ProductsMegaMenuPr
             <Link
               href="/products"
               onClick={onClose}
-              className="group flex items-center gap-2 font-body text-xs font-bold uppercase tracking-widest text-navy transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+              className="group flex items-center gap-2 font-body text-xs font-bold uppercase tracking-widest text-graphite transition-colors hover:text-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
             >
               View Complete Catalog
               <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

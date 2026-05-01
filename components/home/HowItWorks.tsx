@@ -37,16 +37,16 @@ export default function HowItWorks() {
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Section header */}
         <div className="mb-16 max-w-2xl">
-          <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-gold" aria-hidden="true">
+          <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.3em] text-copper" aria-hidden="true">
             How It Works
           </p>
           <h2
             id="how-heading"
-            className="font-display text-4xl font-bold leading-tight text-navy lg:text-5xl"
+            className="font-display text-4xl font-bold leading-tight text-graphite lg:text-5xl"
           >
             Four steps from requirement to delivery.
           </h2>
-          <p className="mt-4 font-body text-base leading-relaxed text-dark">
+          <p className="mt-4 font-body text-base leading-relaxed text-steel">
             All transactions follow ICC Incoterms 2020. All prices in USD.
           </p>
         </div>
@@ -55,7 +55,7 @@ export default function HowItWorks() {
         <div className="relative">
           {/* Connecting line — desktop only */}
           <div
-            className="absolute left-0 right-0 top-8 hidden h-[1px] bg-gold/20 lg:block"
+            className="absolute left-0 right-0 top-8 hidden h-[1px] bg-copper/20 lg:block"
             aria-hidden="true"
             style={{ left: "4rem", right: "4rem" }}
           />
@@ -68,13 +68,13 @@ export default function HowItWorks() {
               <li key={step.number} className="relative flex flex-col">
                 {/* Step circle */}
                 <div className="mb-6 flex items-center gap-4 lg:flex-col lg:items-start">
-                  <div className="relative flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white">
-                    <span className="font-display text-lg font-bold text-gold">
+                  <div className="relative flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full border-2 border-copper bg-white">
+                    <span className="font-display text-lg font-bold text-copper">
                       {step.number}
                     </span>
                     {/* Arrow — desktop only */}
                     <div
-                      className="absolute -right-[1.65rem] top-1/2 hidden h-4 w-4 -translate-y-1/2 text-gold/40 lg:block"
+                      className="absolute -right-[1.65rem] top-1/2 hidden h-4 w-4 -translate-y-1/2 text-copper/40 lg:block"
                       aria-hidden="true"
                     >
                       <svg viewBox="0 0 16 16" fill="currentColor">
@@ -82,21 +82,21 @@ export default function HowItWorks() {
                       </svg>
                     </div>
                   </div>
-                  <h3 className="font-display text-xl font-bold leading-tight text-navy lg:hidden">
+                  <h3 className="font-display text-xl font-bold leading-tight text-graphite lg:hidden">
                     {step.title}
                   </h3>
                 </div>
 
                 {/* Desktop title */}
-                <h3 className="mb-3 hidden font-display text-xl font-bold leading-tight text-navy lg:block">
+                <h3 className="mb-3 hidden font-display text-xl font-bold leading-tight text-graphite lg:block">
                   {step.title}
                 </h3>
 
-                <p className="font-body text-sm leading-relaxed text-dark">
+                <p className="font-body text-sm leading-relaxed text-steel">
                   {step.body}
                 </p>
 
-                <p className="mt-4 font-body text-xs font-semibold text-gold/80">
+                <p className="mt-4 font-body text-xs font-semibold text-copper/80">
                   {step.detail}
                 </p>
               </li>
@@ -108,13 +108,13 @@ export default function HowItWorks() {
         <div className="mt-16 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <Link
             href="/get-a-quote"
-            className="inline-flex min-h-[52px] w-full items-center justify-center rounded bg-gold px-10 font-body text-sm font-bold uppercase tracking-widest text-navy transition-colors duration-200 hover:bg-gold-400 active:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex min-h-[52px] w-full items-center justify-center rounded bg-copper px-10 font-body text-sm font-bold uppercase tracking-widest text-graphite transition-colors duration-200 hover:bg-copper-400 active:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 sm:w-auto"
           >
             Submit Your RFQ
           </Link>
           <Link
             href="/certifications"
-            className="inline-flex min-h-[52px] w-full items-center justify-center rounded border-2 border-navy/20 px-10 font-body text-sm font-semibold text-navy transition-colors duration-200 hover:border-navy hover:bg-navy/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex min-h-[52px] w-full items-center justify-center rounded border-2 border-graphite/20 px-10 font-body text-sm font-semibold text-graphite transition-colors duration-200 hover:border-graphite hover:bg-graphite/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite focus-visible:ring-offset-2 sm:w-auto"
           >
             View certification standards
           </Link>

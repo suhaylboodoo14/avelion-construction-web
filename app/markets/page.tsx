@@ -30,7 +30,7 @@ export default function MarketsPage() {
       />
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section
-        className="relative bg-navy overflow-hidden py-20 lg:py-32"
+        className="relative bg-graphite overflow-hidden py-20 lg:py-32"
         aria-labelledby="markets-hero-heading"
       >
         {/* Diagonal texture */}
@@ -50,14 +50,14 @@ export default function MarketsPage() {
             variant="light"
           />
 
-          <div className="w-12 h-0.5 bg-gold mb-6" aria-hidden="true" />
+          <div className="w-12 h-0.5 bg-copper mb-6" aria-hidden="true" />
 
           <h1
             id="markets-hero-heading"
             className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight max-w-3xl"
           >
             Five Corridors.{" "}
-            <span className="text-gold">Mauritius-Routed Access</span>{" "}
+            <span className="text-copper">Mauritius-Routed Access</span>{" "}
             to Every One.
           </h1>
 
@@ -70,13 +70,13 @@ export default function MarketsPage() {
           <div className="flex flex-col sm:flex-row gap-4 mt-10">
             <Link
               href="/get-a-quote"
-              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-6 py-3 rounded hover:bg-gold-400 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center justify-center gap-2 bg-copper text-graphite font-body font-semibold text-sm px-6 py-3 rounded hover:bg-copper-400 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Get a Quote for Your Corridor
             </Link>
             <Link
               href="/certifications"
-              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-6 py-3 rounded hover:border-white/60 hover:bg-white/5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
               View Certifications
             </Link>
@@ -86,7 +86,7 @@ export default function MarketsPage() {
 
       {/* ── Treaty advantage bar ────────────────────────────────────────── */}
       <section
-        className="bg-navy-800 border-y border-gold/20"
+        className="bg-graphite-900 border-y border-copper/20"
         aria-label="Mauritius trade treaty advantages"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -99,7 +99,7 @@ export default function MarketsPage() {
               { code: "India CEPA", note: "Active 2025 · INR/MUR transactions" },
             ].map(({ code, note }) => (
               <div key={code} className="flex items-center gap-2">
-                <span className="font-body text-xs font-bold text-gold border border-gold/40 rounded px-2 py-0.5">
+                <span className="font-body text-xs font-bold text-copper border border-copper/40 rounded px-2 py-0.5">
                   {code}
                 </span>
                 <span className="font-body text-xs text-white/50">{note}</span>
@@ -114,11 +114,11 @@ export default function MarketsPage() {
 
       {/* ── Page-level CTA banner ────────────────────────────────────────── */}
       <section
-        className="bg-navy py-20 lg:py-32 border-t-2 border-gold"
+        className="bg-graphite py-20 lg:py-32 border-t-2 border-copper"
         aria-labelledby="markets-cta-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="font-body text-xs font-semibold text-gold uppercase tracking-widest mb-4">
+          <p className="font-body text-xs font-semibold text-copper uppercase tracking-widest mb-4">
             Trade as Principal
           </p>
           <h2
@@ -127,7 +127,7 @@ export default function MarketsPage() {
           >
             One counterparty for every corridor.
             <br />
-            <span className="text-gold">One commercial invoice per transaction.</span>
+            <span className="text-copper">One commercial invoice per transaction.</span>
           </h2>
           <p className="font-body text-base text-white/70 max-w-xl mx-auto mb-10">
             Avelion contracts directly with buyers across all five corridors — issuing the
@@ -138,13 +138,13 @@ export default function MarketsPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/get-a-quote"
-              className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body font-semibold text-sm px-8 py-4 rounded hover:bg-gold-400 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center justify-center gap-2 bg-copper text-graphite font-body font-semibold text-sm px-8 py-4 rounded hover:bg-copper-400 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Submit an RFQ
             </Link>
             <Link
               href="/factory-network"
-              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-8 py-4 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-body font-medium text-sm px-8 py-4 rounded hover:border-white/60 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
               View Factory Network
             </Link>
@@ -162,14 +162,14 @@ export default function MarketsPage() {
               <a
                 key={id}
                 href={`#${id}`}
-                className="font-body text-xs font-medium text-white/50 border border-white/20 rounded-full px-4 py-1.5 hover:text-white hover:border-white/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="font-body text-xs font-medium text-white/50 border border-white/20 rounded-full px-4 py-1.5 hover:text-white hover:border-white/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
               >
                 {label}
               </a>
             ))}
             <Link
               href="/get-a-quote"
-              className="font-body text-xs font-semibold text-gold border border-gold/40 rounded-full px-4 py-1.5 hover:bg-gold/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="font-body text-xs font-semibold text-copper border border-copper/40 rounded-full px-4 py-1.5 hover:bg-copper/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
               Submit RFQ →
             </Link>
