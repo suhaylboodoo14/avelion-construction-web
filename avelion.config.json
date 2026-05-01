@@ -1,0 +1,222 @@
+{
+  "$schema": "./avelion.config.schema.json",
+  "version": "2.2.1",
+  "updated": "2026-04-27",
+  "description": "Single source of truth for Avelion Construction Supply v2 build. Consumed by CLAUDE.md, AVELION_BUILD.md, the compliance playground, the Trade Catalogue prototype, the phase tracker, the Phase 2.5 pre-commit hook, the Phase 9 mechanical audit, and the Phase 6.5 verification grep. Any divergence between this file and any consuming surface is a bug — fix the surface, not this file. v2.2.1 (pre-Phase-1 hygiene): added $.brand.statusColors for scoped UI feedback (success/error) consumed by audit/tracker artifacts; documented the universal-neutrals greylist (#000000, #FFFFFF) that verify-canonical.sh accepts in addition to the brand palette.",
+
+  "company": {
+    "legalName": "Avelion Construction Supply Ltd",
+    "jurisdiction": "Republic of Mauritius",
+    "identity": "International Construction Materials Principal Trading Company",
+    "v2Domain": "avelionconstruction.com",
+    "v1Domain": "avelion.mu",
+    "v1DomainStatus": "redirect-only as of v2.1.0 cutover",
+    "email": "contact@avelionconstruction.com",
+    "founderDirector": "Dr. Mohammad Suhayl Qadr Boodoo"
+  },
+
+  "brand": {
+    "colors": {
+      "graphite":     { "hex": "#111418", "role": "Primary backgrounds, headings on light, nav" },
+      "graphite900":  { "hex": "#08090C", "role": "Deepest backgrounds, vertical gradient endings" },
+      "carbon":       { "hex": "#1B2027", "role": "Deep panels, sidebars, basket frames" },
+      "sand":         { "hex": "#E7DFD2", "role": "Body text on graphite, secondary CTAs" },
+      "ivory":        { "hex": "#F5F1EA", "role": "Page bg on light sections, card bg" },
+      "copper":       { "hex": "#B87333", "role": "Accent — CTAs, italic emphasis, focus rings" },
+      "copper400":    { "hex": "#C8884A", "role": "Hover state for copper elements" },
+      "copper600":    { "hex": "#9D5F22", "role": "Pressed/active state" },
+      "steel":        { "hex": "#6F7A86", "role": "Muted text, captions, borders" },
+      "steel700":     { "hex": "#4D5662", "role": "Darker borders on graphite, divider rules" },
+      "steelLight":   { "hex": "#C9CDD2", "role": "Light borders on ivory cards" }
+    },
+    "bannedColorTokens": ["navy", "gold", "stone-50", "slate-*", "neutral-*"],
+    "statusColors": {
+      "success": { "hex": "#5A8E66", "role": "Scoped UI feedback only — audit-passed banners, phase-complete checkmarks, basket-cleared confirmations. NEVER use as a brand surface, accent, headline, or CTA. Internal/admin tooling only — do not introduce on buyer-facing pages." },
+      "error":   { "hex": "#C44536", "role": "Scoped UI feedback only — audit-failed banners, validation errors, drift highlights. NEVER use as a brand surface, accent, headline, or CTA. Internal/admin tooling only — do not introduce on buyer-facing pages." }
+    },
+    "universalNeutrals": {
+      "white": { "hex": "#FFFFFF", "role": "Universal text colour on copper, error, and graphite-900 backgrounds. Greylisted by verify-canonical.sh — not a brand surface." },
+      "black": { "hex": "#000000", "role": "Reserved fallback only. Greylisted by verify-canonical.sh." }
+    },
+    "fonts": {
+      "display": { "family": "Cormorant Garamond", "weights": [400, 500, 600, 700], "displayStrategy": "optional" },
+      "body":    { "family": "DM Sans", "weights": [400, 500, 600], "displayStrategy": "swap" },
+      "mono":    { "family": "Consolas", "fallback": "ui-monospace, SF Mono, Liberation Mono" }
+    },
+    "contrastNotes": [
+      "Copper #B87333 on white = WCAG AA 4.6:1 — passes for 18px+ text only",
+      "Copper on graphite = WCAG AAA 7.6:1 — passes for all text sizes",
+      "Sand on graphite = AA for body text",
+      "Steel #6F7A86 is for muted captions only — not for primary content"
+    ]
+  },
+
+  "categories": [
+    { "slug": "steel-structural",         "name": "Steel & Structural",        "code": "01", "tier": "anchor",         "marginRange": "8-20%" },
+    { "slug": "aluminium-facades",        "name": "Aluminium & Facades",       "code": "02", "tier": "premium",        "marginRange": "15-30%" },
+    { "slug": "cement-clinker",           "name": "Cement & Clinker",          "code": "03", "tier": "anchor",         "marginRange": "12-22%" },
+    { "slug": "architectural-glass",      "name": "Architectural Glass",       "code": "04", "tier": "premium",        "marginRange": "20-35%" },
+    { "slug": "tiles-surfaces",           "name": "Tiles & Surfaces",          "code": "05", "tier": "anchor+premium", "marginRange": "25-50%" },
+    { "slug": "stone-marble-exterior",    "name": "Stone, Marble & Exterior",  "code": "06", "tier": "premium",        "marginRange": "30-55%" },
+    { "slug": "bathroom-sanitary",        "name": "Bathroom & Sanitary",       "code": "07", "tier": "premium",        "marginRange": "30-50%" },
+    { "slug": "plumbing-systems",         "name": "Plumbing Systems",          "code": "08", "tier": "anchor",         "marginRange": "18-30%" },
+    { "slug": "electrical-systems",       "name": "Electrical Systems",        "code": "09", "tier": "anchor",         "marginRange": "20-30%" },
+    { "slug": "lighting-systems",         "name": "Lighting Systems",          "code": "10", "tier": "premium",        "marginRange": "30-45%" },
+    { "slug": "waterproofing-insulation", "name": "Waterproofing & Insulation","code": "11", "tier": "anchor",         "marginRange": "20-35%" },
+    { "slug": "construction-chemicals",   "name": "Construction Chemicals",    "code": "12", "tier": "premium/repeat", "marginRange": "22-40%" },
+    { "slug": "solar-green-tech",         "name": "Solar & Green Tech",        "code": "13", "tier": "growth",         "marginRange": "25-45%" },
+    { "slug": "doors-hardware-joinery",   "name": "Doors, Hardware & Joinery", "code": "14", "tier": "universal",      "marginRange": "25-45%" },
+    { "slug": "wood-timber-panels",       "name": "Wood, Timber & Panels",     "code": "15", "tier": "fit-out",        "marginRange": "20-40%" }
+  ],
+
+  "corridors": [
+    { "id": "east-africa",  "name": "East Africa",  "countries": ["Kenya", "Tanzania", "Ethiopia", "Mozambique", "Angola", "Rwanda", "Uganda", "Zambia"] },
+    { "id": "gcc",          "name": "GCC",          "countries": ["Saudi Arabia", "UAE", "Qatar", "Oman", "Kuwait"] },
+    { "id": "indian-ocean", "name": "Indian Ocean", "countries": ["Mauritius", "Seychelles", "Maldives", "Sri Lanka"] },
+    { "id": "south-asia",   "name": "South Asia",   "countries": ["Pakistan", "India", "Bangladesh"] },
+    { "id": "europe",       "name": "Europe",       "countries": ["Selected markets"] }
+  ],
+
+  "certifications": [
+    { "code": "SASO",   "jurisdiction": "Saudi Arabia Standards Organisation",        "scope": ["Steel", "Aluminium", "Cement", "Glass", "Tiles", "Sanitary", "Electrical", "Lighting", "Plumbing"] },
+    { "code": "ESMA",   "jurisdiction": "Emirates Authority for Standardisation",      "scope": ["UAE equivalent of SASO"] },
+    { "code": "KEBS",   "jurisdiction": "Kenya Bureau of Standards",                   "scope": ["East Africa"] },
+    { "code": "CE",     "jurisdiction": "European Conformity",                          "scope": ["EU + GCC often accepts"] },
+    { "code": "IEC",    "jurisdiction": "International Electrotechnical Commission",   "scope": ["Electrical", "Solar"] },
+    { "code": "GSO",    "jurisdiction": "Gulf Standards Organisation",                  "scope": ["GCC collective standard"] },
+    { "code": "ASTM",   "jurisdiction": "American Society for Testing & Materials",    "scope": ["Stone", "Glass", "Waterproofing"] },
+    { "code": "EN",     "jurisdiction": "European Norm",                                "scope": ["Structural", "Glass", "Tiles"] },
+    { "code": "UL/FM",  "jurisdiction": "Underwriters Lab / Factory Mutual",            "scope": ["Fire-rated doors", "CPVC sprinkler pipe"] },
+    { "code": "BS 476", "jurisdiction": "British Standard fire resistance",             "scope": ["Fire doors", "East Africa specs"] }
+  ],
+
+  "rfq": {
+    "lockedFieldsContract": "These 7 fields are locked per CLAUDE.md §9. No phase may add, remove, rename, or reorder them.",
+    "requiredFields": [
+      { "id": "categories",        "type": "multi-select", "source": "$.categories" },
+      { "id": "quantity",          "type": "number",       "validation": "min: 0" },
+      { "id": "unit",              "type": "select",       "source": "$.units" },
+      { "id": "destinationPort",   "type": "text",         "placeholder": "e.g. Mombasa, Jebel Ali, Port Louis" },
+      { "id": "certifications",    "type": "multi-select", "source": "$.certifications[*].code", "extras": ["Other"] },
+      { "id": "timeline",          "type": "select",       "options": ["Urgent <4wk", "4-8wk", "8-16wk", "6+ months"] },
+      { "id": "incoterm",          "type": "select",       "options": ["FOB", "CFR", "CIF", "DDP"] },
+      { "id": "paymentPreference", "type": "select",       "options": ["LC at sight", "TT advance", "Open account", "Other"] }
+    ],
+    "honeypotField": { "id": "website_url", "positioning": "off-screen", "note": "NEVER display:none — bots check that" },
+    "rateLimit": { "perHour": 5, "perDay": 30, "perIp": true, "skipInDev": true }
+  },
+
+  "units": ["Tonnes", "m\u00b2", "m\u00b3", "Units", "Pieces", "Linear m", "Cartons", "Containers", "Other"],
+
+  "incoterms": [
+    { "code": "FOB", "name": "Free On Board",          "description": "Factory pays to port of loading; buyer arranges freight" },
+    { "code": "CFR", "name": "Cost and Freight",       "description": "Avelion pays freight to destination port" },
+    { "code": "CIF", "name": "Cost Insurance Freight", "description": "Avelion pays freight + insurance" },
+    { "code": "DDP", "name": "Delivered Duty Paid",    "description": "Avelion delivers to buyer's door, all duties paid" }
+  ],
+
+  "approvedLanguage": [
+    "principal trader", "principal trading company", "exporter of record", "trading company",
+    "Avelion contracts directly with buyers", "Avelion issues the commercial invoice",
+    "Avelion manages the full supply transaction", "one counterparty",
+    "one invoice, one inspection, one relationship",
+    "structured enquiry", "RFQ Basket", "Add to RFQ", "Submit RFQ", "Review RFQ Basket",
+    "Continue Browsing", "Clear Basket", "Trade Catalogue", "Materials Catalogue",
+    "Browse materials", "indicative quotation"
+  ],
+
+  "bannedLanguage": [
+    { "regex": "\\bsuppliers?\\b",                    "term": "supplier",           "section": "§2",  "why": "Implies stockholding or manufacturing — Avelion does neither.",                                              "alt": "principal trader" },
+    { "regex": "\\bbrokers?\\b",                      "term": "broker",             "section": "§2",  "why": "Implies Avelion is not the contracting party — it is.",                                                       "alt": "principal trader" },
+    { "regex": "\\bagent\\b",                         "term": "agent",              "section": "§2",  "why": "Implies agency relationship — Avelion is principal. Word-bound to allow User-Agent and agentic.",            "alt": "principal trader" },
+    { "regex": "\\bsourcing intermediar(y|ies)\\b",   "term": "sourcing intermediary","section":"§2", "why": "Implies a middleman role.",                                                                                  "alt": "principal trader" },
+    { "regex": "\\bmiddlem(a|e)n\\b",                 "term": "middleman",          "section": "§2",  "why": "Avelion is the counterparty.",                                                                                "alt": "principal trader" },
+    { "regex": "we\\s+source\\s+for\\s+you",          "term": "we source for you",  "section": "§2",  "why": "Implies agency.",                                                                                             "alt": "we trade as principal" },
+    { "regex": "\\bnavy\\b",                          "term": "navy",               "section": "§3",  "why": "v1.0 token retired in v2.0 brand transition.",                                                                "alt": "graphite #111418" },
+    { "regex": "\\bgold\\b",                          "term": "gold",               "section": "§3",  "why": "v1.0 token retired in v2.0 brand transition.",                                                                "alt": "copper #B87333" },
+    { "regex": "stone-50",                            "term": "stone-50",           "section": "§3",  "why": "v1.0 token retired in v2.0 brand transition.",                                                                "alt": "ivory #F5F1EA" },
+    { "regex": "\\bmarketplace\\b",                   "term": "marketplace",        "section": "§28", "why": "Implies platform model. Avelion contracts as principal, not as a platform.",                                  "alt": "(refactor — describe what Avelion does)" },
+    { "regex": "\\bsellers?\\b",                      "term": "seller",             "section": "§28", "why": "Implies a counterparty other than Avelion.",                                                                  "alt": "Avelion" },
+    { "regex": "\\bvendors?\\b",                      "term": "vendor",             "section": "§28", "why": "Same as seller.",                                                                                             "alt": "Avelion" },
+    { "regex": "\\bbuy\\s+now\\b",                    "term": "buy now",            "section": "§28", "why": "Implies single-click commerce. Avelion is RFQ-led.",                                                          "alt": "Submit RFQ" },
+    { "regex": "\\bcheckouts?\\b",                    "term": "checkout",           "section": "§28", "why": "Avelion has no checkout flow.",                                                                               "alt": "Submit RFQ" },
+    { "regex": "\\bcart\\b",                          "term": "cart",               "section": "§28", "why": "Avelion has no cart. Word-bound to allow Cartesian, descartes.",                                              "alt": "RFQ Basket" },
+    { "regex": "\\bshop\\b",                          "term": "shop",               "section": "§28", "why": "Implies retail. Avelion does not retail.",                                                                    "alt": "Trade Catalogue / browse materials" },
+    { "regex": "\\bstorefronts?\\b",                  "term": "storefront",         "section": "§28", "why": "Same as shop.",                                                                                               "alt": "(refactor)" },
+    { "regex": "\\bshopping\\b",                      "term": "shopping",           "section": "§28", "why": "Same as shop.",                                                                                               "alt": "(refactor)" },
+    { "regex": "\\bplace\\s+an?\\s+orders?\\b",       "term": "place an order",     "section": "§28", "why": "Avelion does not take orders through the site. Buyers submit a structured RFQ.",                              "alt": "submit a structured enquiry" },
+    { "regex": "\\bpurchase\\b",                      "term": "purchase",           "section": "§28", "why": "Implies commerce. Word-bound to allow purchasing as a procurement term.",                                     "alt": "structured enquiry" },
+    { "regex": "\\badd\\s+to\\s+cart\\b",             "term": "add to cart",        "section": "§28", "why": "Use approved phrasing.",                                                                                      "alt": "Add to RFQ" },
+    { "regex": "\\bproceed\\s+to\\s+checkout\\b",     "term": "proceed to checkout","section": "§28", "why": "Use approved phrasing.",                                                                                      "alt": "Submit RFQ" },
+    { "regex": "\\bmy\\s+orders?\\b",                 "term": "my orders",          "section": "§28", "why": "Avelion does not run accounts.",                                                                              "alt": "(refactor)" },
+    { "regex": "\\border\\s+history\\b",              "term": "order history",      "section": "§28", "why": "Avelion does not run accounts.",                                                                              "alt": "(refactor)" },
+    { "regex": "\\bsign\\s+up\\s+to\\s+buy\\b",       "term": "sign up to buy",     "section": "§28", "why": "Avelion does not run accounts.",                                                                              "alt": "Submit RFQ" }
+  ],
+
+  "canonicalBannedRegex": "marketplace|seller|vendor|buy now|checkout|\\bcart\\b|\\bshop\\b|storefront|shopping|place an order|\\bpurchase\\b|add to cart|proceed to checkout|my orders|order history|sign up to buy|supplier|broker|\\bagent\\b|sourcing intermediary|middleman|we source for you",
+
+  "ctaMinimums": {
+    "homepage": 4,
+    "categoryPage": 4,
+    "productsIndex": 2,
+    "tradeCatalogue": 2,
+    "markets": 6,
+    "default": 1,
+    "siteWideGetAQuoteCount": 25
+  },
+
+  "phases": [
+    { "id": "1",   "name": "Provisioning",                                  "time": "6-8h",      "isNew": false, "subtasks": null },
+    { "id": "1.1", "name": "Create avelion.config.json",                    "time": "30m",       "isNew": "v2.2", "subtasks": null },
+    { "id": "2",   "name": "Content & Data Prep",                            "time": "4h",        "isNew": false, "subtasks": null },
+    { "id": "2.5", "name": "Pre-commit hooks (consume config)",              "time": "30m",       "isNew": "v2.1", "subtasks": null },
+    { "id": "3",   "name": "Scaffold + Brand Law",                           "time": "60m",       "isNew": false, "subtasks": null },
+    { "id": "4",   "name": "Layout & Shell",                                 "time": "60m",       "isNew": false, "subtasks": null },
+    { "id": "5",   "name": "Hero & Homepage (+ /trade-catalogue stub)",      "time": "90-120m",   "isNew": false, "subtasks": null },
+    { "id": "6",   "name": "Routes",                                         "time": "6-10h",     "isNew": false, "subtasks": [
+      { "id": "6a", "name": "RFQ form (highest priority)",                    "time": "60m" },
+      { "id": "6b", "name": "Products index + 15 category pages",              "time": "60m" },
+      { "id": "6c", "name": "Product pages",                                   "time": "30m" },
+      { "id": "6d", "name": "Markets (+ Veo loops or Nano Banana fallback)", "time": "45-60m" },
+      { "id": "6e", "name": "Certifications",                                  "time": "20m" },
+      { "id": "6f", "name": "Factory Network",                                 "time": "30m" },
+      { "id": "6g", "name": "About + Contact",                                 "time": "30m" },
+      { "id": "6h", "name": "Thank-you, Privacy, Terms",                       "time": "15m" }
+    ]},
+    { "id": "6.5", "name": "Trade Catalogue + RFQ Basket",                   "time": "3h",        "isNew": "v2.1", "subtasks": [
+      { "id": "6.5a", "name": "Types + Sanity queries + localStorage helpers",       "time": "30m" },
+      { "id": "6.5b", "name": "Catalogue UI (tree, search, filters, grid, card)",     "time": "60m" },
+      { "id": "6.5c", "name": "RFQ Basket (sidebar, drawer, item, ClearDialog)",      "time": "45m" },
+      { "id": "6.5d", "name": "Page + RFQForm prefill + nav updates",                  "time": "45m" }
+    ]},
+    { "id": "6.9", "name": "Security + Consent + Rate limit",                "time": "90m + 7d Report-Only window", "isNew": "v2.1", "subtasks": null },
+    { "id": "7",   "name": "SEO + JSON-LD + Sitemap + Analytics",            "time": "90m",       "isNew": false, "subtasks": null },
+    { "id": "8",   "name": "Testing Infrastructure",                         "time": "90m",       "isNew": false, "subtasks": null },
+    { "id": "9",   "name": "Audit + Gemini QA + Claude Design Review",       "time": "90m",       "isNew": false, "subtasks": null },
+    { "id": "10",  "name": "Deploy + DNS + Search Console",                  "time": "90m",       "isNew": false, "subtasks": null },
+    { "id": "11",  "name": "Session Log + Tag + Handoff",                    "time": "30m",       "isNew": false, "subtasks": null }
+  ],
+
+  "milestoneTags": [
+    { "tag": "v1.0.0-launch-ready",     "description": "v1.0 launch (avelion.mu, navy/gold) — March 2026" },
+    { "tag": "v2.0.5-trade-catalogue",  "description": "Trade Catalogue + RFQ Basket complete (Phase 6.5)" },
+    { "tag": "v2.1.0-launch-ready",     "description": "v2 launch (avelionconstruction.com, graphite/copper)" },
+    { "tag": "v2.1.1-csp-enforcing",    "description": "CSP flipped from Report-Only to enforcing (launch + 7d)" },
+    { "tag": "v2.2.0-config-canonical", "description": "avelion.config.json introduced as single source of truth" },
+    { "tag": "v2.2.1-status-colors-canonical", "description": "Status feedback colours (success/error) and universal neutrals canonicalised; pre-Phase-1 drift cleanup" }
+  ],
+
+  "consumers": [
+    { "surface": "/CLAUDE.md",                        "section": "§3, §5, §7, §8, §9, §22, §28, §29", "method": "human-readable cross-reference" },
+    { "surface": "/docs/AVELION_BUILD.md",            "section": "Cover, Phase 1.1, Phase 2.5, Phase 6.5, Phase 9, Appendix B", "method": "human-readable cross-reference" },
+    { "surface": "/scripts/audit-language.sh",        "section": "canonicalBannedRegex",            "method": "jq + bash" },
+    { "surface": "/scripts/verify-canonical.sh",      "section": "all data sections",                 "method": "jq + bash audit" },
+    { "surface": ".husky/pre-commit",                 "section": "canonicalBannedRegex, brand.bannedColorTokens", "method": "calls audit-language.sh" },
+    { "surface": "Compliance playground (artifact)",  "section": "bannedLanguage, brand.bannedColorTokens", "method": "embedded snapshot, regenerate on config change" },
+    { "surface": "Trade Catalogue prototype (artifact)", "section": "categories, certifications, units", "method": "embedded snapshot, regenerate on config change" },
+    { "surface": "Phase tracker (artifact)",          "section": "phases",                             "method": "embedded snapshot, regenerate on config change" }
+  ],
+
+  "verificationCommand": "bash /scripts/verify-canonical.sh",
+  "verificationFrequency": "Phase 9 mechanical audit + any time avelion.config.json is edited"
+}

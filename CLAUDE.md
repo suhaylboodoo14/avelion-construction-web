@@ -1,13 +1,21 @@
 # CLAUDE.md — Avelion Construction Supply Ltd
-# Project Memory · Website Production Build · Version 1.0 · March 2026
+# Project Memory · Website Production Build · Version 2.2.1 · April 2026
 #
 # ─────────────────────────────────────────────────────────────────────
 # INSTRUCTIONS FOR EVERY SESSION
 # ─────────────────────────────────────────────────────────────────────
 # 1. READ THIS FILE IN FULL before writing a single line of code.
-# 2. UPDATE this file at the end of every session with decisions made.
-# 3. If a rule in this file conflicts with a user instruction, flag it.
-# 4. Never commit buyer-facing copy without running the language audit.
+# 2. ALSO READ /docs/SESSIONS.md (session history, moved out of §23 in v2.2.0).
+# 3. ALSO READ /avelion.config.json (machine-readable source of truth — see §29).
+# 4. READ /docs/AVELION_BUILD.md at the start of every phase.
+# 5. UPDATE /docs/SESSIONS.md at the end of every session with decisions made.
+# 6. If a rule in this file conflicts with a user instruction, flag it.
+# 7. If avelion.config.json conflicts with this file, the config wins —
+#    fix this file, not the config.
+# 8. Never commit buyer-facing copy without running the language audit.
+# 9. The pre-commit hook (Phase 2.5) enforces brand law on every commit.
+#    Bypass with --no-verify only for documented hotfixes — and log the
+#    bypass in SESSIONS.md with reason.
 # ─────────────────────────────────────────────────────────────────────
 
 ---
@@ -18,12 +26,14 @@
 |--------------------|--------------------------------------------------------------------|
 | Legal name         | Avelion Construction Supply Ltd                                    |
 | Jurisdiction       | Republic of Mauritius                                              |
-| Identity           | International Construction Materials **Trading Company**           |
-| Email              | contact@avelion.mu                                                 |
+| Identity           | International Construction Materials **Principal Trading Company** |
+| Email              | contact@avelionconstruction.com                                    |
 | WhatsApp           | +[number] — to be added when confirmed                             |
-| Website            | www.avelion.mu                                                     |
-| Document date      | March 2026                                                         |
+| Website (v2)       | www.avelionconstruction.com                                        |
+| Website (v1)       | www.avelion.mu (redirect-only as of v2.1.0 cutover — see §26)      |
+| Document date      | April 2026                                                         |
 | Founder/Director   | Dr. Mohammad Suhayl Qadr Boodoo                                    |
+| Build version      | 2.1 (graphite/copper, Trade Catalogue, security/consent layer)     |
 
 ---
 
@@ -44,6 +54,9 @@ description, every alt tag, every Open Graph title.
 - "Avelion manages the full supply transaction"
 - "one counterparty"
 - "one invoice, one inspection, one relationship"
+- "structured enquiry" (for RFQ-led handoffs from Trade Catalogue)
+- "RFQ Basket" / "Add to RFQ" / "Submit RFQ" / "Review RFQ Basket"
+- "Trade Catalogue" / "Materials Catalogue" / "Browse materials"
 
 ### ❌ BANNED LANGUAGE — NEVER USE IN BUYER-FACING COPY
 
@@ -56,39 +69,122 @@ description, every alt tag, every Open Graph title.
 | we source for you      | Implies agency — use "we trade as principal"                        |
 | we provide             | Vague — use "we supply as principal trader" or "we deliver"         |
 | middleman              | Never. Avelion is the counterparty.                                 |
+| marketplace            | Avelion is not a platform. See §28.                                 |
+| seller / vendor        | Avelion does not "sell" — Avelion contracts and supplies. See §28.  |
+| cart / checkout / shop | Avelion runs no e-commerce flow. See §28.                           |
+| buy now / place an order | Same — RFQ-led only. See §28.                                     |
 
-### Language audit command — run before every commit:
+The full extended list of banned phrasings (introduced with the Trade Catalogue
+in v2.1) lives in §28.
+
+### Language audit command — CANONICAL via /scripts/audit-language.sh:
+
+The audit script reads `$.canonicalBannedRegex` from `/avelion.config.json`
+and runs the same regex everywhere — pre-commit hook, Phase 9 mechanical
+audit, Phase 6.5 verification, §28 site-wide audit, the compliance playground
+artifact. There is one source of truth: the config.
+
 ```bash
-grep -rn "supplier\|broker\|agent\|sourcing intermediary\|middleman" ./app/ ./components/ ./content/ \
-  --include="*.tsx" --include="*.ts" --include="*.md" --include="*.mdx"
+# Run the canonical audit:
+bash /scripts/audit-language.sh ./app/ ./components/ ./content/
+
+# Internally, the script does:
+#   AVELION_BANNED_LANG=$(jq -r '.canonicalBannedRegex' avelion.config.json)
+#   grep -rnEi "$AVELION_BANNED_LANG" "$@" \
+#     --include="*.tsx" --include="*.ts" --include="*.md" --include="*.mdx" \
+#     --exclude-dir=node_modules --exclude-dir=scripts --exclude-dir=tests
 ```
-Any match in buyer-facing copy = **fix before committing**.
+
+The pre-commit hook (Phase 2.5) calls `audit-language.sh` on staged files only.
+If you are tempted to copy the regex inline anywhere, stop — extend the config
+instead. See §29 for the full surface→config mapping.
+
+The `\b…\b` word boundaries in `$.bannedLanguage[].regex` prevent false
+positives on `User-Agent`, `agentic`, `Cartesian`, `descartes`, `Carthage`,
+`purchasing` (legit procurement word), etc. Skip `/scripts/` and `/tests/`
+directories — the script does this automatically.
 
 ---
 
-## 3. BRAND STANDARDS
+## 3. BRAND STANDARDS — v2.0 GRAPHITE/COPPER SYSTEM
 
-### Colours — these two only. No others.
+> **Authoritative source:** `/avelion.config.json#brand` (see §29).
+> The colour hex values, font families, and banned tokens below are
+> reproduced for human reading. If they diverge from the config, the
+> config wins — update this section, not the config.
+
+> **v2.0 brand transition (April 2026):** the navy/gold/stone-50 palette
+> from v1.0 was retired. The institutional Graphite/Copper system below is
+> the only allowed palette. Pre-commit hook (Phase 2.5) enforces this on
+> every commit by reading `$.brand.bannedColorTokens` from the config.
+
+### Colours — these six only. No others.
 
 ```css
---color-navy:      #0A1628;   /* Primary — backgrounds, headings on light, nav */
---color-gold:      #D4A855;   /* Accent — CTAs, headings on navy, icons, dividers */
+--color-graphite:    #111418;   /* Primary — backgrounds, headings on light, nav */
+--color-carbon:      #1B2027;   /* Deep panels, sidebars, basket frames */
+--color-sand:        #E7DFD2;   /* Body text on graphite, secondary CTAs */
+--color-ivory:       #F5F1EA;   /* Page bg on light sections, card bg */
+--color-copper:      #B87333;   /* Accent — CTAs, italic emphasis, focus rings, headlines on graphite */
+--color-steel:       #6F7A86;   /* Muted text, captions, borders */
 
-/* Extended palette — derived, not brand additions */
---color-navy-800:  #0D1E35;
---color-navy-700:  #112540;
---color-navy-600:  #152C4D;
---color-gold-400:  #DDB96A;   /* hover state for gold elements */
---color-gold-600:  #B88C3A;   /* pressed/active state */
---color-stone-50:  #F7F6F3;   /* section backgrounds, card backgrounds */
---color-dark:      #6B7A8D;   /* muted text, captions */
---color-mid:       #D0D8E4;   /* borders, dividers */
+/* Extended palette — derived states, not brand additions */
+--color-graphite-900: #08090C;  /* deepest backgrounds, vertical gradient endings */
+--color-copper-400:   #C8884A;  /* hover state for copper elements */
+--color-copper-600:   #9D5F22;  /* pressed/active state */
+--color-steel-700:    #4D5662;  /* darker borders on graphite, divider rules */
+--color-steel-light:  #C9CDD2;  /* light borders on ivory cards */
 ```
 
-### CRITICAL colour rule:
-- Gold `#D4A855` on white background = **WCAG contrast FAIL** (2.7:1) for body text.
-- Gold is used for: headings on navy, CTA buttons, accent bars, icons, badge borders.
-- Gold is **never** used for: body text on white, form labels, footer body copy.
+### Banned colour tokens — pre-commit hook blocks these on staged files:
+
+```
+navy, gold, stone-50, slate-*, neutral-*
+```
+
+### Status colours (scoped, NOT brand) — `$.brand.statusColors`:
+
+> **Introduced v2.2.1.** These are functional UI-feedback tokens, not
+> brand colours. They exist for one reason: the audit playground needs
+> a visible "fail" state and the phase tracker needs a visible "done"
+> state. Forcing copper for "fail" would conflate the brand accent with
+> error semantics and break the audit's visual contract.
+
+```css
+--color-success: #5A8E66;   /* audit-passed banners, phase-complete checkmarks */
+--color-error:   #C44536;   /* audit-failed banners, validation errors, drift highlights */
+```
+
+**Hard rule — internal/admin tooling only.** Status colours are permitted
+in `/artifacts/*` (compliance playground, phase tracker) and may appear
+in eventual admin/audit views. They are **never** to be used on a
+buyer-facing route, in a CTA, in a headline, on a card surface, or as
+a hover/active state. The brand palette above is still "these six only"
+for everything customers see.
+
+If a buyer-facing component ever needs to communicate failure (e.g. an
+RFQ form validation error), use **copper underline + copper text**, not
+`--color-error`. Error red is reserved for internal tooling because the
+buyer-facing brand has a single accent (copper) and we don't dilute it.
+
+### Universal neutrals — `$.brand.universalNeutrals`:
+
+```css
+--color-white: #FFFFFF;   /* text on copper, error, graphite-900 backgrounds */
+--color-black: #000000;   /* reserved fallback only */
+```
+
+These are not brand surfaces. `verify-canonical.sh` accepts them
+alongside `$.brand.colors` and `$.brand.statusColors` when auditing
+hex codes; 3-char shorthand (`#fff`, `#000`) is generated from these
+automatically.
+
+### CRITICAL colour rules:
+- Copper `#B87333` on white = WCAG AA contrast 4.6:1 — passes for 18px+ text only.
+  Use copper for **headings**, **CTAs**, **accents**. Not for body text on white.
+- Copper on graphite `#111418` = WCAG AAA contrast 7.6:1 — passes for all text sizes.
+- Sand on graphite = AA for body text. Use sand for body copy on dark sections.
+- Steel `#6F7A86` is for **muted captions only** — not for primary content.
 
 ### Typography — these two only. No others.
 
@@ -102,28 +198,39 @@ Load via `next/font/google`. Never via `@import` or external `<link>` tags.
 - DM Sans: `display: "swap"` — body font, safe for swap
 
 ### Tailwind config tokens (tailwind.config.ts):
-```js
+```ts
 colors: {
-  navy: {
-    DEFAULT: '#0A1628',
-    800: '#0D1E35',
-    700: '#112540',
-    600: '#152C4D',
+  graphite: {
+    DEFAULT: '#111418',
+    900:     '#08090C',
   },
-  gold: {
-    DEFAULT: '#D4A855',
-    400: '#DDB96A',
-    600: '#B88C3A',
+  carbon: '#1B2027',
+  sand:   '#E7DFD2',
+  ivory:  '#F5F1EA',
+  copper: {
+    DEFAULT: '#B87333',
+    400:     '#C8884A',
+    600:     '#9D5F22',
   },
-  stone: {
-    50: '#F7F6F3',
-  }
+  steel: {
+    DEFAULT: '#6F7A86',
+    700:     '#4D5662',
+    light:   '#C9CDD2',
+  },
 },
 fontFamily: {
   display: ['var(--font-display)'],
   body:    ['var(--font-body)'],
 },
 ```
+
+### Required CSS utilities (app/globals.css):
+- `.grain` — data-URI noise overlay, 0.05 opacity, mix-blend-mode overlay.
+- `.route-pulse` — 4s ease-in-out infinite (Mauritius hub dot in hero).
+- `.route-arc` / `.route-arc-2` / `.route-arc-3` / `.route-arc-4` — `arc-draw` 5s ease-out forwards (homepage hero trade arcs).
+- `.route-dot` / `.route-dot-2` / `.route-dot-3` — pulsing copper dots at corridor anchors.
+- Copper `:focus-visible` ring — 2px outline, 2px offset.
+- `prefers-reduced-motion` media query disabling all animations.
 
 ---
 
@@ -149,6 +256,10 @@ fontFamily: {
 ---
 
 ## 5. THE 15 PRODUCT CATEGORIES
+
+> **Authoritative source:** `/avelion.config.json#categories` (see §29).
+> Use slug, name, code, tier, and marginRange as defined there. Below is
+> the human-readable summary.
 
 ```
 Cat. 01  Steel & Structural         — anchor, 8–20% margin
@@ -254,6 +365,9 @@ F46  Wood & Panel Network           — Guangdong/Jiangsu/Shandong— Cat. 15 �
 
 ## 7. TARGET CORRIDORS
 
+> **Authoritative source:** `/avelion.config.json#corridors` (see §29).
+> Below is the human-readable summary.
+
 ```
 East Africa   — Kenya, Tanzania, Ethiopia, Mozambique, Angola, Rwanda, Uganda, Zambia
 GCC           — Saudi Arabia, UAE, Qatar, Oman, Kuwait
@@ -284,6 +398,13 @@ Distribution Partner      — Repeat volume, all corridors
 
 ## 8. CERTIFICATION STANDARDS
 
+> **Authoritative source:** `/avelion.config.json#certifications` (see §29).
+> The 10 codes below are the complete allowed set for the Trade Catalogue
+> filter chips, RFQ form cert multi-select, and product-level cert badges.
+> Adding a new cert means: (1) updating the config, (2) regenerating the
+> consuming artifacts, (3) bumping config version. Do not add cert codes
+> inline in any surface.
+
 Always fetched from Sanity `certification` schema. Reference only:
 
 ```
@@ -303,13 +424,28 @@ BS 476     — British Standard fire resistance        — Fire doors, East Afri
 
 ---
 
-## 9. RFQ FORM — THE COMMERCIAL CORE
+## 9. RFQ FORM — THE COMMERCIAL CORE — LOCKED CONTRACT
+
+> **Authoritative source:** `/avelion.config.json#rfq` (see §29).
+> The 7 required fields, honeypot field spec, rate limit policy, and
+> unit set are defined there.
+
+> **The 7 required fields below are LOCKED.** No phase may add, remove, rename,
+> or reorder them. Phase 6.5 (Trade Catalogue) hands off via a prefill panel
+> rendered ABOVE step 1; it does not modify the field set. Phase 6.9 adds a
+> hidden honeypot field positioned off-screen — that is the only permitted
+> additional field.
 
 ### The 7 required fields — NEVER remove any:
 
 ```
 1. categories        — multi-select, all 15 categories
-2. quantity + unit   — text + unit select (tonnes/sqm/cartons/containers/units/other)
+2. quantity + unit   — text + unit select
+                       (tonnes / m² / m³ / units / pieces / linear-m /
+                        cartons / containers / other)
+                       NEW v2.1.2: superset of the v1.0 set + Phase 6.5
+                       Trade Catalogue units. Lossless basket → form
+                       prefill on the unit field.
 3. destinationPort   — text, placeholder "e.g. Mombasa, Jebel Ali, Port Louis"
 4. certifications    — multi-select (SASO, ESMA, KEBS, CE, IEC, Other)
 5. timeline          — select (Urgent <4wk, 4–8wk, 8–16wk, 6+ months)
@@ -329,12 +465,40 @@ notes        — textarea, optional
 fileUpload   — BOQ/spec file, .pdf .xlsx .docx, max 10MB
 ```
 
+### Honeypot field (added in Phase 6.9, off-screen positioned):
+```
+website_url  — hidden, aria-hidden, tabIndex=-1, off-screen
+              (NOT display:none — bots check that)
+```
+
+### Trade Catalogue prefill (added in Phase 6.5):
+- On mount, RFQForm reads URL `?prefill=<base64>` first, then localStorage
+  key `avelion_rfq_prefill_v1`.
+- If prefill items present, hydrates `selectedCategories` from unique
+  `categorySlugs` and renders a read-only "Pre-filled from Trade Catalogue"
+  panel ABOVE step 1.
+- Prefill panel includes "Edit basket" link → /trade-catalogue.
+- On successful submit: clearBasket() AND clear prefill key.
+- If prefill malformed/expired: show recoverable message with link to
+  /trade-catalogue. Do not block manual submission.
+
 ### Submission routing — ALL THREE must fire on every submission:
 ```
-1. Formspree     — FORMSPREE_ENDPOINT env var
-2. HubSpot       — HUBSPOT_API_KEY env var — creates Contact + Deal
-3. Supabase      — SUPABASE_URL + SUPABASE_ANON_KEY — inserts to rfq_submissions table
+1. Formspree     — FORMSPREE_ENDPOINT env var (fatal failure on error)
+2. HubSpot       — HUBSPOT_API_KEY env var — creates Contact + Deal (logged failure)
+3. Supabase      — SUPABASE_URL + SUPABASE_ANON_KEY — inserts to rfq_submissions table (logged failure)
 ```
+
+### Rate limit (added in Phase 6.9):
+- Sliding window: 5 requests per IP per hour AND 30 per IP per 24h.
+- Implemented via Upstash Redis (or Vercel KV fallback).
+- 429 response includes `Retry-After` header and JSON `{ error: 'rate_limited', retryAfter: seconds }`.
+- Skipped when `process.env.NODE_ENV === 'development'`.
+
+### Honeypot behaviour:
+- If `website_url` field is non-empty in the submission body, the API returns
+  HTTP 200 with a fake `submissionId` but does NOT write to Formspree, HubSpot,
+  or Supabase. Logs a silent drop with IP.
 
 ### Response commitments displayed to buyer:
 - Acknowledgement: within 24 hours
@@ -348,20 +512,22 @@ fileUpload   — BOQ/spec file, .pdf .xlsx .docx, max 10MB
 ### Core:
 ```
 Framework:    Next.js 14 App Router (TypeScript strict mode)
-Styling:      Tailwind CSS with custom config (tokens defined in CLAUDE.md Section 3)
+Styling:      Tailwind CSS with custom config (tokens defined in §3)
 Components:   shadcn/ui (base components only — all styling overridden to Avelion brand)
-CMS:          Sanity (Sanity-native from Day 1 — no static content arrays in JSX)
-Forms:        Formspree (extend existing endpoint — do not rebuild)
+CMS:          Sanity v2 (Sanity-native from Day 1 — no static content arrays in JSX)
+Forms:        Formspree v2 (separate endpoints for RFQ and Contact)
 Validation:   Zod (client-side + server-side on all form inputs)
 Deployment:   Vercel
+Pre-commit:   Husky + lint-staged (Phase 2.5 — palette/language/img/tsc gates)
 ```
 
 ### Integrations:
 ```
-CRM:          HubSpot (RFQ submissions create Contact + Deal)
-Database:     Supabase/PostgreSQL (rfq_submissions table — permanent record)
-Analytics:    Google Analytics 4 via @next/third-parties
-Heatmaps:     Microsoft Clarity
+CRM:          HubSpot v2 (RFQ submissions create Contact + Deal in v2 pipeline)
+Database:     Supabase v2/PostgreSQL (rfq_submissions table — permanent record)
+Analytics:    Google Analytics 4 v2 (consent-gated via AnalyticsLoader — see §16)
+Heatmaps:     Microsoft Clarity v2 (consent-gated via AnalyticsLoader)
+Rate limit:   Upstash Redis (or Vercel KV fallback) — 5/h + 30/24h on /api/rfq
 WhatsApp:     WhatsApp Business link (wa.me pre-filled message)
 ```
 
@@ -372,35 +538,53 @@ Fonts:        next/font/google — subsets: ['latin'], preload: true
               DM Sans: display: 'swap'
 Images:       next/image only — zero raw <img> tags anywhere
 Scripts:      next/script strategy='afterInteractive' for all third-party scripts
-Analytics:    Never in _document head — always via next/script or @next/third-parties
+Analytics:    NEVER in app/layout.tsx <head> directly. Only via AnalyticsLoader
+              (Phase 6.9) which gates on consent cookie.
 ```
 
-### Environment variables:
+### Environment variables (.env.local):
 ```bash
-NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
-NEXT_PUBLIC_CLARITY_ID=XXXXXXXXXX
-FORMSPREE_ENDPOINT=https://formspree.io/f/XXXXXXXX
-NEXT_PUBLIC_CONTACT_FORMSPREE_ENDPOINT=https://formspree.io/f/XXXXXXXX
-HUBSPOT_API_KEY=pat-XXXXXXXXX
-SUPABASE_URL=https://XXXXXXXXXX.supabase.co
-SUPABASE_ANON_KEY=XXXXXXXXXX
-NEXT_PUBLIC_SITE_URL=https://www.avelion.mu
+# Site
+NEXT_PUBLIC_SITE_URL=https://www.avelionconstruction.com
+
+# Sanity
 SANITY_PROJECT_ID=XXXXXXXXXX
 SANITY_DATASET=production
 SANITY_API_TOKEN=XXXXXXXXXX
+NEXT_PUBLIC_SANITY_PROJECT_ID=XXXXXXXXXX
+
+# Forms
+FORMSPREE_ENDPOINT=https://formspree.io/f/XXXXXXXX
+NEXT_PUBLIC_CONTACT_FORMSPREE_ENDPOINT=https://formspree.io/f/XXXXXXXX
+
+# CRM
+HUBSPOT_API_KEY=pat-XXXXXXXXX
+
+# Database
+SUPABASE_URL=https://XXXXXXXXXX.supabase.co
+SUPABASE_ANON_KEY=XXXXXXXXXX
+
+# Analytics (consent-gated)
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+NEXT_PUBLIC_CLARITY_ID=XXXXXXXXXX
+
+# Rate limit (Phase 6.9)
+UPSTASH_REDIS_REST_URL=https://XXXXXXXXXX.upstash.io
+UPSTASH_REDIS_REST_TOKEN=XXXXXXXXXX
 ```
 
 ---
 
 ## 11. SITE ARCHITECTURE
 
-### Routes:
+### Routes (v2.1 — 35 total including /trade-catalogue):
 ```
 /                              — Homepage
 /products                      — Products index (all 15 categories)
 /products/[category]           — Category page (dynamic, 15 routes)
 /products/[category]/[product] — Product page (dynamic)
 /products/search               — Search results with filter sidebar
+/trade-catalogue               — McMaster-Carr-style browsing with RFQ Basket (NEW v2.1)
 /markets                       — Market corridors (5 tabs)
 /certifications                — Standards and compliance
 /factory-network               — 46 factory partners
@@ -408,22 +592,30 @@ SANITY_API_TOKEN=XXXXXXXXXX
 /contact                       — Contact form
 /get-a-quote                   — Multi-step RFQ form (primary conversion)
 /thank-you                     — Post-submission confirmation
+/privacy                       — Principal Trading Company privacy wording
+/terms                         — Terms of trade
+/sitemap.xml                   — auto-generated (Phase 7)
+/robots.txt                    — auto-generated (Phase 7)
+/api/rfq                       — RFQ submission (rate-limited, Phase 6.9)
+/api/csp-report                — CSP violation report endpoint (Phase 6.9)
 ```
 
-### Navigation:
+### Navigation (v2.1):
 ```
-Primary nav:   Products (mega-menu) · Markets · Certifications · Factory Network · About · Contact
-Primary CTA:   Get a Quote → links to /get-a-quote → appears in nav, every page, mobile sticky bar
-Secondary CTA: Submit RFQ → same destination
-Trust strip:   Below navbar on desktop → "Principal Trader · 15 Categories · 46 Factory Partners · One Invoice"
-Mobile:        Sticky bottom bar → WhatsApp icon | Get a Quote (full width) | Phone icon
+Primary nav (desktop): Products | Trade Catalogue | Markets | Certifications | Factory Network | About | Contact
+Primary CTA:           Get a Quote → /get-a-quote → appears in nav, every page, mobile sticky bar
+Secondary CTA:         Submit RFQ → same destination
+Trust strip:           Below navbar on desktop → "Principal Trader · 15 Categories · 46 Factory Partners · One Invoice"
+Mobile sticky CTA:     WhatsApp icon | Get a Quote (full width) | Phone icon
+                       HIDDEN on /get-a-quote AND /trade-catalogue (basket drawer takes over)
 ```
 
 ### CTA minimum count per page type:
 ```
-Homepage:         4 CTAs minimum
+Homepage:         4 CTAs minimum (8 actual at v2.1)
 Category pages:   4 CTAs minimum
 Products index:   2 CTAs minimum
+Trade Catalogue:  basket Submit RFQ + page-level CTABanner = 2 minimum
 Markets:          6 CTAs minimum (one per corridor tab + page-level)
 All other pages:  1 CTA minimum
 /get-a-quote:     0 (user is already on the conversion page)
@@ -439,25 +631,62 @@ Site-wide: `grep -r 'get-a-quote' ./app/` should return **25+ occurrences**.
 
 All content lives in Sanity. Zero static data arrays in JSX components.
 
-### Schemas defined in /sanity/schemas/:
+### Schemas defined in /sanity/schemas/ (must exist before Phase 2 seeding runs):
+
 ```
-category.ts        — 15 categories
-product.ts         — all products (20 seeded, expandable)
-factoryPartner.ts  — all 46 factory partners
-marketCorridor.ts  — 5 corridors
-certification.ts   — 10+ certification standards
-rfqSubmission.ts   — form submissions (backup record)
+category.ts          — 15 categories with slug, name, tagline, description,
+                       productTypes[], applications[], certifications[],
+                       whyAvelion (2 paras), rfqHeadline, rfqSubtext,
+                       marginRange, anchor, relatedSlugs[3]
+product.ts           — products with category ref, name, description, MOQ,
+                       leadTime, incoterms[], applications[], certifications[]
+                       (NEW v2.1: MOQ + leadTime + incoterms + applications
+                        are required for Trade Catalogue ProductCard)
+factoryPartner.ts    — all 46 factory partners with code, name, city, province,
+                       categoryId, rating, certifications[], keyProducts[],
+                       exportMarkets[], priority
+marketCorridor.ts    — 5 corridors with name, countries, headline, subheadline,
+                       opportunity, marketSize, tradeRoute, buyerTypes[3],
+                       priorityCategories[], certifications[], complianceNote,
+                       whyAvelion, rfqHeadline
+certification.ts     — 10+ certification standards with code, jurisdiction,
+                       description, applicableCategories[], applicableCorridors[]
+rfqSubmission.ts     — form submissions (backup record)
 ```
+
+### Phase 2 deliverable (added in v2.1 review): explicit deploy step
+
+After defining schemas, before running seed scripts, deploy to Sanity:
+```bash
+sanity deploy
+```
+This pushes the studio with all schema definitions live. Without it,
+seed scripts will fail with "schema type not found" errors.
 
 ### TypeScript interfaces in /types/index.ts:
 All interfaces mirror Sanity schemas exactly. This is the single source of truth.
 Import types from here — never define inline types for content entities.
 
+For Trade Catalogue (Phase 6.5), additional types live in /types/catalogue.ts:
+- `RFQBasketItem` — { id, productSlug, productName, categorySlug, categoryName,
+  quantity, unit, destinationPort, certifications[], notes, addedAt }
+- `CatalogueFilters` — { search, category, certifications[], corridors[], productTypes[] }
+- `SerialisedBasket` — { version: 1, items[], createdAt }
+
+### Trade Catalogue queries (Phase 6.5, in /lib/sanity/queries.ts):
+- `catalogueProductsQuery` — all products flattened for client-side filtering.
+- `catalogueCategoriesWithCountsQuery` — 15 categories with productCount aggregated.
+
 ### Seeding scripts:
 ```
-/scripts/seed-factories.ts  — seeds all 46 factory partners
-/scripts/seed-products.ts   — seeds initial 20 products
+/scripts/seed-categories.ts     — 15 categories
+/scripts/seed-products.ts       — initial 20 products
+/scripts/seed-factories.ts      — all 46 factory partners
+/scripts/seed-corridors.ts      — 5 corridors
+/scripts/seed-certifications.ts — 10 certification standards
 ```
+
+Run order matters: certifications → corridors → categories → products → factories.
 
 ---
 
@@ -465,18 +694,62 @@ Import types from here — never define inline types for content entities.
 
 ### /components/ui/ — base primitives (no business logic):
 ```
-primitives.tsx      — Button, Badge, SectionWrapper, Tag
-CTABanner.tsx       — full-width CTA section, variants: 'navy' | 'gold'
-StickyMobileCTA.tsx — fixed bottom bar (mobile only, hidden on /get-a-quote)
-Breadcrumb.tsx      — renders from { label, href }[] array
+primitives.tsx      — Button (primary copper / secondary-on-dark sand outline /
+                      secondary-on-light graphite outline / ghost copper underline;
+                      sizes sm/md/lg), Badge, SectionWrapper, Tag
+CTABanner.tsx       — full-width CTA section, variants: 'graphite' | 'sand'
+StickyMobileCTA.tsx — fixed bottom bar (mobile only)
+                      HIDDEN on /get-a-quote AND /trade-catalogue (Phase 6.5)
+Breadcrumb.tsx      — renders from { label, href }[] array, variants: dark/light
 ```
 
 ### /components/layout/:
 ```
-Navbar.tsx             — sticky, backdrop-blur on scroll, search button, mobile drawer
-ProductsMegaMenu.tsx   — 15 category cards, keyboard accessible
-SearchOverlay.tsx      — full-screen navy overlay, large SearchInput, suggested categories
-Footer.tsx             — 4 columns, registration block, legal disclaimer
+Navbar.tsx             — sticky, transparent → graphite/95 on scroll, search,
+                         mobile drawer; Trade Catalogue link between Products
+                         and Markets (Phase 6.5)
+ProductsMegaMenu.tsx   — 15 category cards from CATEGORIES constant, keyboard accessible
+SearchOverlay.tsx      — full-screen graphite overlay, large SearchInput, suggested categories
+Footer.tsx             — graphite bg, 4 columns, registration block, legal disclaimer
+                         Trade Catalogue link in Products column (Phase 6.5)
+                         "Cookie preferences" link in legal row (Phase 6.9)
+```
+
+### /components/home/:
+```
+HeroSection.tsx           — pure SVG hero with Mauritius hub + 4 trade arcs
+CategoriesGrid.tsx        — 15 category cards, "View all" → /trade-catalogue (v2.1)
+CorridorsSection.tsx      — 5 corridor cards
+CertificationsStrip.tsx   — 5 cert icon cards
+FinalCTABanner.tsx        — wraps CTABanner; secondary CTA → /trade-catalogue (v2.1)
+```
+
+### /components/catalogue/ (NEW v2.1, Phase 6.5):
+```
+CategoryTree.tsx          — hierarchical category nav (desktop) / chip strip (mobile)
+CatalogueSearch.tsx       — 200ms debounced search, URL-synced
+CatalogueFilters.tsx      — Certification/Corridor/Product Type/Category chip groups
+ProductGrid.tsx           — 1/2/2 col responsive (basket takes col 3 on lg+)
+ProductCard.tsx           — product card with Add to RFQ button + cert badges
+RFQBasket.tsx             — desktop sticky sidebar
+RFQBasketDrawer.tsx       — mobile bottom drawer with focus trap
+RFQBasketItem.tsx         — editable basket item (qty, unit, port, certs, notes)
+ClearBasketDialog.tsx     — confirmation dialog, never silent clear
+```
+
+### /components/consent/ (NEW v2.1, Phase 6.9):
+```
+ConsentBanner.tsx         — fixed bottom banner, default-denied analytics
+ConsentModal.tsx          — granular preference modal (Analytics on/off, Clarity on/off)
+```
+
+### /components/analytics/ (refactored v2.1, Phase 6.9):
+```
+AnalyticsLoader.tsx       — client component, watches consent cookie,
+                            dynamically injects GA4 + Clarity scripts when granted.
+                            REPLACES @next/third-parties direct injection from v1.0.
+TrackPageView.tsx         — zero-render client component for Server pages
+                            (now wrapped in consent check)
 ```
 
 ### /components/products/:
@@ -485,17 +758,39 @@ FilterSidebar.tsx       — client-side filters: corridor, certification, produc
 SearchInput.tsx         — debounced 300ms, ARIA combobox dropdown, compact/overlay sizes
 ```
 Note: CategoryCard, ProductCard, SpecTable, CertificationBadges are NOT separate
-component files. Card and spec UI is implemented inline in the relevant page
-components (products/page.tsx, [category]/page.tsx, [product]/page.tsx).
+component files for the Products section. Card and spec UI is implemented inline
+in the relevant page components (products/page.tsx, [category]/page.tsx,
+[product]/page.tsx). The `/components/catalogue/ProductCard.tsx` is a SEPARATE
+component scoped to /trade-catalogue and includes the Add to RFQ button.
 
 ### /lib/:
 ```
-analytics.ts   — typed GA4 event functions
-metadata.ts    — generatePageMetadata() factory function
-schema.ts      — JSON-LD schema generators
-search.ts      — client-side searchCategories(query, filters)
-performance.ts — IMAGE_SIZES, BLUR_PLACEHOLDER constants
+analytics.ts        — typed GA4 event functions (11 in v2.1, gated on consent)
+metadata.ts         — generatePageMetadata() factory function
+schema.ts           — JSON-LD schema generators (5 in v2.1, +itemListSchema for Trade Catalogue)
+search.ts           — client-side searchCategories(query, filters)
+performance.ts      — IMAGE_SIZES, BLUR_PLACEHOLDER constants
+rfqBasket.ts        — localStorage helpers for RFQ Basket (NEW v2.1, Phase 6.5)
+rfqPrefill.ts       — URL + localStorage prefill helpers (NEW v2.1, Phase 6.5)
+consent.ts          — consent cookie read/write helpers (NEW v2.1, Phase 6.9)
+ratelimit.ts        — Upstash sliding window helpers (NEW v2.1, Phase 6.9)
+sanity/queries.ts   — extended with catalogueProductsQuery + catalogueCategoriesWithCountsQuery
 ```
+
+### Phase 5 → Phase 6.5 stub (added in v2.1 review):
+The CategoriesGrid `View all` link and FinalCTABanner secondary CTA both point
+to `/trade-catalogue` after Phase 5 completes. Phase 6.5 builds the real route.
+In the interval (~2 working days between phases), Phase 5 must ship a stub
+`app/trade-catalogue/page.tsx` returning a graphite page with the locked Phase 2
+hero copy and a "Coming soon — full catalogue launching shortly" caption +
+"Submit RFQ" button. Prevents broken-link demos to stakeholders during the gap.
+Phase 6.5 replaces this stub with the full implementation.
+
+> **For the stub implementation code, see AVELION_BUILD.md Phase 5 →
+> "Phase 6.5 stub deliverable".** A `// TODO Phase 6.5: replace with full
+> Trade Catalogue + RFQ Basket implementation.` comment must sit at the top
+> of the stub file so Phase 6.5 doesn't accidentally preserve the stub
+> page-level metadata or stub structure.
 
 ---
 
@@ -505,22 +800,27 @@ performance.ts — IMAGE_SIZES, BLUR_PLACEHOLDER constants
 ```
 title:       "{Page Title} | Avelion Construction Supply"
 description: Max 155 characters, unique per page
-canonical:   "https://www.avelion.mu{path}"
-og:image:    "/og-default.jpg" (fallback) or page-specific image
+canonical:   "https://www.avelionconstruction.com{path}"
+og:image:    "/og/{route-slug}.png" — generated by Nano Banana 2 per §27
 ```
 
 ### JSON-LD schemas applied:
 ```
-Homepage:         Organization
-Category pages:   Product + BreadcrumbList + FAQPage
-Products index:   BreadcrumbList
-Markets:          BreadcrumbList
+Homepage:           Organization
+Category pages:     Product + BreadcrumbList + FAQPage (4 FAQs each)
+Products index:     BreadcrumbList
+Trade Catalogue:    BreadcrumbList + ItemList (top 20 products)        [NEW v2.1]
+Markets:            BreadcrumbList
+Certifications:     BreadcrumbList
+Factory Network:    BreadcrumbList
+About:              BreadcrumbList
 ```
 
 ### Sitemap priorities:
 ```
 /                    priority: 1.0, changeFreq: weekly
 /products/[category] priority: 0.9, changeFreq: monthly
+/trade-catalogue     priority: 0.9, changeFreq: weekly                 [NEW v2.1]
 /products            priority: 0.8, changeFreq: monthly
 /markets             priority: 0.7, changeFreq: yearly
 /certifications      priority: 0.7, changeFreq: yearly
@@ -535,26 +835,29 @@ Markets:          BreadcrumbList
 ## 15. PERFORMANCE TARGETS
 
 ```
-Lighthouse Performance:     90+ (homepage, category pages, /get-a-quote)
+Lighthouse Performance:     95+ (homepage, category pages, /trade-catalogue, /get-a-quote)
 Lighthouse Accessibility:   95+
 Lighthouse Best Practices:  95+
-Lighthouse SEO:             95+
+Lighthouse SEO:             100
 Core Web Vitals LCP:        < 2.5s
 Core Web Vitals CLS:        < 0.1
 Core Web Vitals FID/INP:    < 200ms
 First Load JS (homepage):   < 120kB
+First Load JS (catalogue):  < 180kB (justified by client-side filtering payload)
 ```
 
 ### Performance rules:
 - Hero backgrounds: CSS gradients and noise textures — no raster hero images
 - All images: `next/image` with explicit `width`, `height`, `alt`, and `priority` on above-fold
 - Icons: inline SVG components — no icon libraries, no CDN icon requests
-- Fonts: `subsets: ['latin']` only, weights as specified in Section 3
+- Fonts: `subsets: ['latin']` only, weights as specified in §3
 - Third-party scripts: `strategy='afterInteractive'` — never blocking
+- Trade Catalogue filtering: client-side over initial Sanity payload —
+  NO API round-trip per filter change
 
-### Lighthouse baseline (record actual scores here after each audit):
+### Lighthouse baseline (v1.0 — record actual scores here after each audit):
 ```
-All pages audited 2026-03-27 (prod build, lighthouse 13.0.3, simulated 4G):
+v1.0 baseline (avelion.mu, navy/gold) — recorded 2026-03-27 (prod build, lighthouse 13.0.3, simulated 4G):
 
 /  (Homepage):
   Performance: 99  Accessibility: 96  Best Practices: 100  SEO: 100  ✓ all targets
@@ -563,31 +866,61 @@ All pages audited 2026-03-27 (prod build, lighthouse 13.0.3, simulated 4G):
 
 /products:
   Performance: 97  Accessibility: 96  Best Practices: 100  SEO: 100  ✓ all targets
-  FCP: 0.9s  LCP: 2.6s  TBT: 60ms  CLS: 0  Speed Index: 0.9s
 
 /products/tiles-surfaces:
   Performance: 97  Accessibility: 96  Best Practices: 100  SEO: 100  ✓ all targets
-  FCP: 0.9s  LCP: 2.6s  TBT: 10ms  CLS: 0  Speed Index: 0.9s
 
 /get-a-quote:
   Performance: 97  Accessibility: 96  Best Practices: 100  SEO: 100  ✓ all targets
-  FCP: 0.8s  LCP: 2.6s  TBT: 30ms  CLS: 0  Speed Index: 0.8s
 
-Fix applied 2026-03-27: Cormorant Garamond font-display changed from "swap" to
-"optional". Root cause: font-display:swap records LCP at font-swap time (~3.6s
-on simulated 4G). With "optional", LCP is recorded at initial fallback-text render
-(~0.9s). The adjustFontFallback (default true in next/font/google) generates a
-size-adjusted fallback so cached visits show the web font, uncached visits show
-a size-matched fallback with no layout shift. /products improved from 88 → 97.
+v2.1 baseline (avelionconstruction.com, graphite/copper) — record after Phase 10.
 ```
+
+### Fix history (preserved for reference):
+
+**2026-03-27** — Cormorant Garamond font-display changed from "swap" to "optional".
+Root cause: font-display:swap records LCP at font-swap time (~3.6s on simulated 4G).
+With "optional", LCP is recorded at initial fallback-text render (~0.9s). The
+adjustFontFallback (default true in next/font/google) generates a size-adjusted
+fallback so cached visits show the web font, uncached visits show a size-matched
+fallback with no layout shift. /products improved from 88 → 97. **Permanent.
+Do not revert.**
+
+**2026-03-28** — `experimental.optimizeCss` removed from next.config.mjs.
+Root cause: causes 404 hydration errors in dev mode. Site passes all Lighthouse
+targets without it. **Permanent. Do not re-introduce.**
+
+---
+
+## 15A. KNOWN FAILURE MODES (formerly embedded; promoted to dedicated subsection in v2.1)
+
+These are documented patterns observed in v1.0 that the v2.0/v2.1 build must
+not repeat. Pre-commit hooks (Phase 2.5) catch the first three at commit time.
+
+| # | Failure mode | Recovery |
+|---|-------------|----------|
+| 1 | Stale palette token (`bg-navy`, `text-gold`, `bg-stone-50`) appears after refactor | Pre-commit hook blocks. If somehow shipped, run `grep -rn "navy\|gold\|stone-50" ./app ./components` and fix. |
+| 2 | Banned positioning word slips into copy | Pre-commit hook blocks. Phase 9 mechanical audit catches escapees. |
+| 3 | Raw `<img>` tag introduced instead of `next/image` | Pre-commit hook blocks. |
+| 4 | Cormorant Garamond display:swap re-introduced | Phase 9 grep for `display:\s*['"]swap['"]` in font config. Caused LCP regression in v1.0. |
+| 5 | `experimental.optimizeCss` re-introduced in next.config.mjs | Caused 404 hydration in v1.0. Phase 9 grep for `optimizeCss` in next.config. |
+| 6 | Hardcoded factory partner names in JSX | Sanity-only enforcement. Phase 9 grep for known partner names in /app and /components. |
+| 7 | RFQ form fields modified | Phase 9 git diff against locked §9 contract. Pre-commit hook does NOT catch this — must be reviewed manually. |
+| 8 | Pre-commit hook bypassed without log entry (NEW v2.1) | Search git log for `--no-verify` usage; cross-reference against §23 entries. Any unlogged bypass is a violation of the §1 instructions. |
+| 9 | Trade Catalogue basket lost on submit (NEW v2.1) | Check three things: URL prefill exceeded 1800 chars without localStorage fallback; RFQForm mount effect not reading both URL and localStorage; empty-prefill landing not surfacing recoverable message. |
+| 10 | CSP enforcement breaks GA4 / Sanity / HubSpot (NEW v2.1) | Browser DevTools console logs CSP violations. Add missing domain to next.config.mjs CSP; redeploy. If urgent, temporarily revert to Report-Only — but flip back within 24h. |
+| 11 | Rate limit too tight for legitimate traffic (NEW v2.1) | Check Vercel logs for 429 pattern. If sustained from one IP it's a bot — keep limit. If 6 attempts from a real buyer in an hour, raise per-hour limit from 5 to 8. Never remove the limit. |
+| 12 | Analytics scripts loaded before consent (NEW v2.1) | Phase 9 grep: `grep -E "GoogleAnalytics\|gtag\|@next/third-parties" app/layout.tsx` MUST return 0. All analytics flows through AnalyticsLoader. |
+| 13 | Honeypot field uses display:none (NEW v2.1) | Bots skip display:none. Honeypot must be `position:absolute; left:-9999px; opacity:0; height:0;`. Phase 9 inspect RFQForm.tsx for the honeypot field. |
 
 ---
 
 ## 16. ANALYTICS EVENTS
 
-Typed functions in /lib/analytics.ts. All fire to GA4 via window.gtag.
+Typed functions in /lib/analytics.ts. All gated on consent — see Phase 6.9.
 
 ```typescript
+// Original v1.0 events (8)
 trackRFQStart(source: string)                              // user clicks Get a Quote
 trackRFQStep(step: 1 | 2 | 3)                             // advances to next step
 trackRFQSubmit(categories: string[], corridor: string)    // successful submission
@@ -595,39 +928,65 @@ trackCategoryView(categorySlug: string)                   // category page loade
 trackProductView(productSlug: string, category: string)   // product page loaded
 trackCorridorView(corridor: string)                       // markets tab clicked
 trackSearch(query: string, resultsCount: number)          // search executed
+
+// NEW v2.1 — Trade Catalogue events (3)
+trackCatalogueAdd(productSlug: string, categorySlug: string)     // Add to RFQ
+trackCatalogueRemove(productSlug: string, categorySlug: string)  // Remove from basket
+trackBasketSubmit(itemCount: number, categories: string[])       // Submit RFQ from basket
 ```
+
+### Consent gating (Phase 6.9):
+All event functions check `getConsent().analytics === true` before firing.
+If consent is denied, the function returns silently. The GA4 script tag is
+not injected into the page until `getConsent().analytics === true`.
+
+The Microsoft Clarity script tag is gated separately on `getConsent().clarity`.
 
 ### GA4 Conversion goals (configure in GA4 Admin → Events → Mark as conversion):
 ```
-rfq_submit      — primary conversion event     → Mark as conversion ✓
-rfq_start       — micro-conversion             → Mark as conversion ✓
-category_view   — engagement event             → do NOT mark as conversion
-corridor_view   — intent signal                → do NOT mark as conversion
-search          — engagement event             → do NOT mark as conversion
+rfq_submit         — primary conversion event     → Mark as conversion ✓
+rfq_start          — micro-conversion             → Mark as conversion ✓
+basket_submit      — Trade Catalogue conversion   → Mark as conversion ✓ (NEW v2.1)
+category_view      — engagement event             → do NOT mark as conversion
+corridor_view      — intent signal                → do NOT mark as conversion
+search             — engagement event             → do NOT mark as conversion
+catalogue_add      — engagement event             → do NOT mark as conversion (NEW v2.1)
+catalogue_remove   — engagement event             → do NOT mark as conversion (NEW v2.1)
 ```
 
 ### Event parameter reference:
 ```
-rfq_start    { source: string }                — page path or hostname of referrer
-rfq_step     { step_number: 1 | 2 | 3 }       — step user is advancing TO
-rfq_submit   { categories, corridor, category_count }
-category_view { category_slug: string }
-product_view  { product_slug, category: string }
-corridor_view { corridor: string }             — fires on tab click AND initial mount
-search        { search_term, results_count }
+rfq_start          { source: string }                — page path or hostname of referrer
+rfq_step           { step_number: 1 | 2 | 3 }        — step user is advancing TO
+rfq_submit         { categories, corridor, category_count }
+category_view      { category_slug: string }
+product_view       { product_slug, category: string }
+corridor_view      { corridor: string }              — fires on tab click AND initial mount
+search             { search_term, results_count }
+catalogue_add      { product_slug, category_slug, basket_count_after }
+catalogue_remove   { product_slug, category_slug, basket_count_after }
+basket_submit      { item_count, categories[], handoff_method: 'url' | 'localStorage' }
 ```
 
 ### Tracking wired in these files:
 ```
-lib/analytics.ts                   — all 7 typed event functions (SSR-safe)
-app/get-a-quote/RFQForm.tsx        — trackRFQStart (mount), trackRFQStep (Next click),
-                                     trackRFQSubmit (on successful API response)
-app/markets/MarketsClient.tsx      — trackCorridorView (tab click + initial mount)
-app/products/search/SearchClient.tsx — trackSearch (form submit)
-components/analytics/TrackPageView.tsx — zero-render client component for Server pages
-app/products/[category]/page.tsx   — <TrackPageView event="category" />
+lib/analytics.ts                       — all 11 typed event functions (SSR-safe, consent-gated)
+components/analytics/AnalyticsLoader.tsx — consent watcher, dynamic script injection (NEW v2.1)
+components/analytics/TrackPageView.tsx   — zero-render client component, consent-gated
+app/get-a-quote/RFQForm.tsx            — trackRFQStart, trackRFQStep, trackRFQSubmit
+app/markets/MarketsClient.tsx          — trackCorridorView (tab + mount)
+app/products/search/SearchClient.tsx   — trackSearch (form submit)
+app/products/[category]/page.tsx       — <TrackPageView event="category" />
 app/products/[category]/[product]/page.tsx — <TrackPageView event="product" />
+app/trade-catalogue/TradeCatalogueClient.tsx — trackCatalogueAdd, trackCatalogueRemove,
+                                                trackBasketSubmit (NEW v2.1)
 ```
+
+### IMPORTANT — consent asymmetry:
+After initial Accept, gtag remains loaded for the session even if the user
+later changes consent to Reject. Same for Clarity. Toggling preferences
+mid-session changes whether NEW events fire, but does not unload the script.
+Document this clearly to the user in the consent modal.
 
 ---
 
@@ -635,7 +994,7 @@ app/products/[category]/[product]/page.tsx — <TrackPageView event="product" />
 
 - WCAG 2.1 AA compliance minimum
 - Zero axe-core critical violations at all times
-- Focus indicators: visible gold ring on all interactive elements
+- Focus indicators: visible copper ring (`outline: 2px solid #B87333; outline-offset: 2px`) on all interactive elements
 - All form inputs: associated `<label>` elements (not just placeholders)
 - Form errors: `aria-live="polite"` container, descriptive error messages
 - Navigation: keyboard accessible, Escape closes mega-menu, arrow keys navigate
@@ -643,6 +1002,22 @@ app/products/[category]/[product]/page.tsx — <TrackPageView event="product" />
 - Heading hierarchy: `h1` (one per page) → `h2` → `h3` → `h4`, no skipping
 - Touch targets: minimum 44×44px on mobile
 - Body text on mobile: minimum 16px (prevents iOS auto-zoom)
+
+### Trade Catalogue specific (NEW v2.1):
+- CategoryTree: arrow-key navigation, Enter activates, Home/End jump.
+  `role="tree"` desktop, `role="tablist"` mobile chip strip.
+- Filter chips: `aria-pressed` state on each.
+- "Add to RFQ" button: triggers `aria-live="polite"` announcement
+  `"{productName} added to RFQ Basket. {N} items in basket."`
+- RFQBasketDrawer: focus trap on open, body scroll locked, Esc closes.
+- ClearBasketDialog: focus trap, Cancel default focus, Esc closes.
+
+### Consent banner specific (NEW v2.1):
+- Initial focus on Accept button when banner appears.
+- Tab order: Accept → Reject → Cookie preferences link.
+- Modal focus trap when preferences modal opens.
+- Banner does not block any page content beyond the bottom strip;
+  user can dismiss without choosing (consent state remains "not set").
 
 ---
 
@@ -736,7 +1111,7 @@ They are internal reference for copy tone calibration only.
 
 ---
 
-## 21. V0 PROTOTYPE RULE
+## 21. V0 PROTOTYPE RULE (preserved from v1.0; superseded by v2.0 fresh build)
 
 > **The v0-generated prototype is visual reference only.**
 > Zero code is copied from it into the production codebase.
@@ -744,6 +1119,10 @@ They are internal reference for copy tone calibration only.
 
 If something in the v0 prototype looks good — extract the visual observation,
 encode it as a design principle in this file, and implement it cleanly from scratch.
+
+**v2.0 superseding rule:** the v1.0 codebase (avelion.mu) is also visual
+reference only for v2.0. The v2.0 fresh build is a from-scratch implementation
+of the Graphite/Copper system. No code is copied across. See §26 cutover.
 
 ---
 
@@ -759,669 +1138,573 @@ fix:      bug fixes
 chore:    config, tooling, scripts
 content:  copy or content updates
 refactor: code restructure, no behavior change
+test:     test files, contract tests, e2e
+docs:     CLAUDE.md, AVELION_BUILD.md, README updates
 ```
 
 ### Milestone tags:
 ```
-v0.1.0              — navigation + layout shell complete
-v0.2.0              — homepage complete
-v0.3.0              — RFQ form verified end-to-end
-v0.5.0              — all 15 category pages complete
-v0.8.0              — all pages complete, SEO installed
-v0.9.0              — performance + accessibility audits passed
-v1.0.0-launch-ready — final QA complete, all checks passed
+v1.0.0-launch-ready          — v1.0 launch (avelion.mu, navy/gold) — March 2026
+v2.0.5-trade-catalogue       — Trade Catalogue + RFQ Basket complete (Phase 6.5)
+v2.1.0-launch-ready          — v2.0/v2.1 launch (avelionconstruction.com, graphite/copper)
+v2.1.1-csp-enforcing         — CSP flipped from Report-Only to enforcing (launch + 7d)
+v2.2.0-config-canonical      — avelion.config.json introduced as single source of truth
+v2.2.1-status-colors-canonical — Status feedback colours canonicalised; pre-Phase-1 drift cleanup
 ```
+
+### TypeScript / ESLint rules:
+- `tsc --noEmit` clean before every commit (pre-commit hook enforces).
+- ESLint: no-unused-vars (error), no-explicit-any (warn), react-hooks/exhaustive-deps (error).
+- No raw `<img>` tags (caught by pre-commit hook + Phase 9 grep).
+- All Server Components default; opt into Client Components only when interactive state required.
 
 ---
 
-## 23. SESSION LOG
+## 23. SESSION LOG — MOVED TO /docs/SESSIONS.md (v2.2.0)
 
-Update this section at the end of every Claude Code session.
+> **Moved as of v2.2.0-config-canonical (2026-04-27).** The session log
+> grew past 200 entries' worth of context that the agent doesn't need
+> for current work. It now lives in `/docs/SESSIONS.md` to keep CLAUDE.md
+> focused on active rules and reference.
 
-```
-[DATE]  [WHAT WAS BUILT / DECIDED]
-------  ---------------------------------------------------------------
-2026-03-26  CLAUDE.md created at project root. Full project memory anchor
-            established covering: company identity, positioning rules,
-            brand tokens, commercial thesis, 15 categories, 46 factory
-            partners, 7 target corridors, RFQ form spec, tech stack,
-            site architecture, Sanity schemas, component architecture,
-            SEO standards, performance targets, analytics events,
-            accessibility standards, procurement context, Mauritius
-            advantage, and session/git conventions.
+**Read both files at session start.** The instructions at the top of this
+file already require this.
 
-2026-03-26  Design system foundation committed (v0.1.0 baseline).
-            — Next.js 14 App Router scaffolded (TypeScript strict mode)
-            — tailwind.config.ts: navy/gold/stone tokens + display/body
-              fontFamily + xs/sm/md/lg/xl/2xl/3xl spacing scale
-            — Display font: Cormorant Garamond (weights 400/600/700)
-              loaded via next/font/google, variable --font-display
-            — Body font: DM Sans (weights 400/500/600)
-              loaded via next/font/google, variable --font-body
-            — globals.css: CSS vars --color-navy, --color-gold defined;
-              dark-mode overrides removed (brand does not use dark mode)
-            — components/ui/primitives.tsx: Button (primary/secondary/ghost,
-              sm/md/lg), Badge, SectionWrapper, Tag exported
-            — Build passes: tsc --noEmit clean, next build successful
-            — First Load JS (homepage): 92.6 kB (target <120 kB ✓)
+When you finish a session that ships code, content, or configuration,
+append a new entry to `/docs/SESSIONS.md` using the template at the
+end of that file. Do not add session entries to this section.
 
-2026-03-26  Global layout shell, navbar, mega-menu, footer committed.
-            — types/index.ts: CATEGORIES (15), NAV_LINKS, TRUST_STRIP_ITEMS,
-              plus all interfaces (Category, Product, RFQSubmission, etc.)
-              Single source of truth — zero category strings hardcoded elsewhere
-            — components/layout/Navbar.tsx: sticky, backdrop-blur on scroll,
-              border-b border-gold/20 on scroll, desktop logo+nav+CTA,
-              ProductsMegaMenu trigger, mobile hamburger + overlay menu
-            — components/layout/ProductsMegaMenu.tsx: 15 category cards with
-              inline SVG icons, keyboard nav (Escape/arrows), backdrop dismiss
-            — components/layout/Footer.tsx: navy bg, 4 columns (Company/
-              Products/Markets/Trade Info), CTA strip, bottom registration bar
-            — components/ui/StickyMobileCTA.tsx: fixed bottom bar (mobile only),
-              WhatsApp | Get a Quote | Email, hidden on /get-a-quote
-            — app/layout.tsx: metadata title template, OG tags, metadataBase,
-              Navbar + Footer + StickyMobileCTA wired into shell
-            — Build: tsc clean, next build passes, First Load JS 92.6 kB ✓
+If you bypass the pre-commit hook with `--no-verify`, log it in
+`/docs/SESSIONS.md` with phase, reason, and commit hash. Per CLAUDE.md
+§15A failure mode #8 — unaudited bypasses are a violation of the §1
+instructions.
 
-2026-03-27  Homepage built — all 9 sections committed.
-            — app/page.tsx: HeroSection, TrustStrip, WhyAvelion, HowItWorks,
-              CategoriesGrid, CorridorsSection, CertificationsStrip,
-              ProcurementScenarios, FinalCTABanner — in order
-            — Hero: full viewport navy, CSS diagonal texture (no raster),
-              Cormorant Garamond headline, gold accent bar, proof-point row
-            — TrustStrip: 5 signals (Principal Trader / 15 Categories /
-              46 Factory Partners / One Invoice / SGS·BV); 3 visible mobile
-            — WhyAvelion: stone-50 bg, 3 pillars with 72px gold numbers
-            — HowItWorks: white bg, 4-step flow, connecting arrow desktop
-            — CategoriesGrid: navy bg, all 15 categories from CATEGORIES
-              constant (types/index.ts), no hardcoded strings
-            — CorridorsSection: stone-50, 5 corridors with priority matrix
-            — CertificationsStrip: 10 certs, white bg, inline RFQ CTA
-            — ProcurementScenarios: 3 ICP scenarios (Infrastructure Dev /
-              Hospitality Dev / MEP Contractor), navy-800 bg
-            — FinalCTABanner: navy, gold top border, 3 response commitments
-            — Language audit: 0 banned words in buyer-facing copy ✓
-            — Build: tsc clean, First Load JS 96.1 kB (<120 kB target ✓)
-            — Every section contains ≥1 link to /get-a-quote ✓
+## 24. PRE-LAUNCH CHECKLIST STATUS
 
-2026-03-27  RFQ form built — Formspree + HubSpot + Supabase triple routing.
-            — lib/validations/rfq.ts: Zod v4 schemas (step1/step2/step3 +
-              merged rfqSchema), all constants (ROLES, INCOTERMS, PAYMENT_OPTIONS,
-              QUANTITY_UNITS, TIMELINE_OPTIONS, CERTIFICATION_OPTIONS, COUNTRIES)
-            — app/api/rfq/route.ts: POST handler — Zod server-side validation,
-              concurrent Formspree + HubSpot (Contact + Deal) + Supabase insert;
-              Formspree failure is fatal, HubSpot/Supabase failures are logged
-              but non-blocking; returns { success, submissionId }
-            — app/get-a-quote/RFQForm.tsx: 3-step client form — Step 1 (contact),
-              Step 2 (requirements, all 15 categories from CATEGORIES constant),
-              Step 3 (timeline, notes, file upload); per-step Zod validation
-              before advancing; gold progress bar; navy sidebar with live
-              selected categories + trust signals
-            — app/get-a-quote/page.tsx: navy page header, stone-50 bg
-            — app/thank-you/page.tsx: submission ID display, 3-step next-steps,
-              WhatsApp follow-up with pre-filled reference, product + home links
-            — Zod v4 note: required_error → error param; SafeParseError types
-              avoided — use result.error directly
-            — Build: tsc clean, /get-a-quote First Load JS 120 kB (at limit —
-              client-heavy form; acceptable for conversion page)
-            — Language audit: 0 banned words ✓
-
-2026-03-27  Homepage feature-complete. Categories grid, corridors, scenarios,
-            final CTA rebuilt. No further homepage changes until polish week.
-            — types/index.ts: added marginRange to Category interface + all 15
-              CATEGORIES entries populated with margin data from CLAUDE.md
-            — lib/sanity/client.ts: conditional Sanity client — null if
-              SANITY_PROJECT_ID not set; isSanityConfigured export
-            — lib/sanity/queries.ts: fetchCategories() — GROQ query with ISR
-              revalidate:3600; falls back to static CATEGORIES on any error
-            — components/icons/CategoryIcon.tsx: shared inline SVG icon for all
-              15 slugs — zero icon library, zero CDN requests
-            — CategoriesGrid: Server Component fetching from Sanity (with
-              static fallback); gold left-border hover; tier badge + margin
-              range per card; 5-col desktop / 2-col mobile
-            — CorridorsSection: Client Component; desktop tabs (gold underline
-              active), mobile accordion (details/button); all 5 corridors with
-              opportunity copy, trade route, priority categories, certifications
-            — ProcurementScenarios: 3 business-plan scenarios (East Africa
-              Infrastructure / GCC Hotel Fit-Out / Indian Ocean Villa);
-              stone-50 bg; FOB value + incoterm + timeline metrics; Avelion
-              delivery role per scenario
-            — FinalCTABanner: Cormorant headline 'One Invoice. One Inspection.
-              One Relationship.'; gold subtext; 4 commitments; Get a Quote +
-              Download Catalogue CTAs
-            — Build: tsc clean, homepage 99.6 kB (<120 kB ✓), language
-              audit 0 violations ✓
-
-2026-03-27  Products index page + performance baseline established.
-            — app/products/page.tsx: async Server Component; hero (navy,
-              diagonal texture, stats row, dual CTAs); sticky quick-jump
-              nav (gold pill links, all 15 categories, scrollbar hidden);
-              full 15-card grid (3-col desktop / 1-col mobile) with icon,
-              key products list, tier badge, margin badge, factory count
-              badge, and Explore CTA; 'Not sure which category?' RFQ strip;
-              certifications quick reference (10 standards, dual CTAs)
-            — lib/performance.ts: IMAGE_SIZES constant (hero/card/grid3/
-              grid2/thumb), BLUR_PLACEHOLDER (navy base64 SVG), and
-              generatePageMetadata() factory enforcing 155-char description
-              cap + canonical + OG tags
-            — next.config.mjs: images.formats ['image/avif','image/webp'],
-              images.deviceSizes [640,768,1024,1280,1920],
-              experimental.optimizeCss: true; critters installed as devDep
-            — Image strategy: hero backgrounds CSS-only (no raster), icons
-              inline SVG, all next/image with explicit dimensions — zero
-              raw <img> tags in codebase ✓
-            — Lighthouse (prod build): Performance 94 / Accessibility 96 /
-              Best Practices 96 / SEO 100 — all targets passed ✓
-            — First Load JS (/products): 96.1 kB (<120 kB ✓)
-            — Language audit: 0 violations ✓
-            — Raw img audit: 0 violations ✓
-
-2026-03-27  Category page template + first 5 categories built.
-            — lib/category-data.ts: full editorial content for all 15
-              categories; first 5 (Steel, Aluminium, Cement, Glass, Tiles)
-              fully populated with product types (5 each), applications (3),
-              certifications, WhyAvelion copy, RFQ CTAs; categories 6–15
-              complete stubs — ready to fill with copy in subsequent sessions
-            — lib/sanity/queries.ts: fetchCategoryFactories(categoryId) added
-              — GROQ query filtering factoryPartner by categoryId, returns
-              top 3 by rating; returns [] when Sanity not configured — callers
-              show graceful fallback without hardcoding any partner data
-            — components/ui/Breadcrumb.tsx: accessible breadcrumb with light
-              (white text on navy) and dark (navy text on white) variants;
-              aria-current="page" on final item; aria-label on nav element
-            — app/products/[category]/page.tsx: 8-section template
-              1. CategoryHero: navy + diagonal texture, large icon (80→112px),
-                 h1 headline (multi-line from data), intro, breadcrumb, dual CTAs
-              2. ProductTypes: stone-50 grid (3-col desktop), spec badge pills
-              3. Applications: white bg, 3 cards with inline SVG application icons
-              4. CertificationsBlock: navy + texture, cert cards with code/name/
-                 jurisdiction/note, dual CTAs
-              5. FactoryHighlights: fetched from Sanity; graceful fallback when
-                 Sanity not configured (count + regions, no partner names/ratings)
-              6. WhyAvelionForCategory: navy + gold left bar, gold h2, 2 paras
-              7. RelatedCategories: 3 linked category cards with hover gold border
-              8. CategoryRFQBanner: full-width navy, gold top bar, category-specific
-                 headline + subtext, 4 response commitments, dual CTAs
-            — generateStaticParams: all 15 slugs from static CATEGORIES constant
-            — generateMetadata: dynamic title + description per category
-            — RULE enforced: zero hardcoded factory partner names in JSX ✓
-            — All 15 category routes built as SSG (●) — 96.1 kB each ✓
-            — Language audit: 0 violations ✓
-            — tsc --noEmit: clean ✓
-
-2026-03-27  Categories 6–10 fully populated (Stone, Bathroom, Plumbing,
-            Electrical, Lighting).
-            — lib/category-data.ts: all stubs for Cat 06–10 replaced with
-              full editorial data; each category has:
-              · 5 product types with 5 spec pills each
-              · 3 applications with inline SVG icon types
-              · 4–5 certifications with jurisdiction and note
-              · relatedSlugs: [string, string, string] tuple — cross-sell
-                targets per CLAUDE.md matrix
-              · Full WhyAvelion copy (2 paragraphs)
-              · rfqHeadline + rfqSubtext
-            — Cross-sell targets corrected:
-              Stone      → tiles-surfaces, waterproofing-insulation, construction-chemicals
-              Bathroom   → plumbing-systems, tiles-surfaces, stone-marble-exterior
-              Plumbing   → electrical-systems, waterproofing-insulation, construction-chemicals
-              Electrical → lighting-systems, plumbing-systems, solar-green-tech
-              Lighting   → electrical-systems, bathroom-sanitary, stone-marble-exterior
-            — Cat 10 Lighting: 5th product type (Outdoor & Exterior Lighting)
-              added; ESMA cert added alongside CE, SASO, IEC
-            — All 15 category routes confirmed SSG (●) — 96.1 kB each ✓
-            — Build: tsc clean, next build successful ✓
-            — Language audit: 0 violations ✓
-
-2026-03-27  All 15 category pages complete — full system consistency check passed.
-            — lib/category-data.ts: stubs for Cat 11–15 replaced with full
-              editorial data; each has 5 product types, 3 applications,
-              4 certifications, WhyAvelion copy (2 full paras), rfqHeadline + rfqSubtext
-            — Categories upgraded:
-              Cat 11 Waterproofing → added Liquid-Applied Waterproofing (5th product type),
-                SASO cert added, full WhyAvelion copy, comprehensive rfqSubtext
-              Cat 12 Construction Chemicals → added Crystalline Waterproofing Systems
-                (5th product type), KEBS + ASTM certs added, full copy
-              Cat 13 Solar & Green Tech → added EV Charging Infrastructure (5th product
-                type), SASO + ESMA certs added, full copy
-              Cat 14 Doors Hardware → added Timber & Composite Internal Doors (5th product
-                type), SASO cert added, full copy
-              Cat 15 Wood & Panels → added Acoustic & Fire-Rated Timber Panels (5th product
-                type), FSC cert added, relatedSlugs updated to include stone-marble-exterior
-            — FULL SYSTEM CONSISTENCY CHECK PASSED:
-              · Positioning audit: 0 banned words (fixed "separate suppliers" violation)
-              · Breadcrumb audit: Home > Products > [Name] present on all 15 pages ✓
-              · CTA audit: 4 get-a-quote links on category page, 3 on products index ✓
-              · Sanity audit: zero hardcoded factory names in JSX ✓
-              · SEO audit: 15 unique metaDescriptions; generatePageMetadata() enforces
-                155-char cap at render time ✓
-              · Cross-sell audit: all 15 categories have 3 commercially-sensible
-                relatedSlugs (verified against CLAUDE.md corridor-product matrix) ✓
-            — All 15 category routes SSG (●) — 96.1 kB each ✓
-            — Build: tsc clean, next build successful ✓
-            — Language audit: 0 violations ✓
-
-2026-03-27  Factory Network page built. All 46 factory partners seeded in Sanity.
-            — app/factory-network/page.tsx: 6-section async Server Component
-              1. Hero: navy + diagonal texture, breadcrumb, dual CTAs
-              2. Stats bar: 46 Partners · 15 Categories · 5 Corridors · 180+ Countries
-              3. How We Select Partners: 4 criteria cards (cert track record /
-                 inspection history / corridor compliance / capacity thresholds)
-              4. Category-by-category list: all 15 categories with partner cards
-                 from Sanity; graceful fallback (count + regions, NO names) when
-                 Sanity not configured; quick-jump anchor nav for all 15 cats
-              5. Partner confidentiality note: NDA-gated detail disclosure statement
-              6. RFQ CTA banner: 3 response commitments, dual CTAs
-            — types/index.ts: FactoryPartner interface extended with keyProducts,
-              exportMarkets, priority fields
-            — lib/sanity/queries.ts: fetchAllFactories() added — GROQ query for all
-              46 partners ordered by categoryId asc, priority asc, rating desc;
-              revalidate 3600; empty array fallback
-            — scripts/seed-factories.ts: seed script for all 46 factory partners
-              with full data: code, name, city, province, categoryId, rating,
-              certifications, keyProducts, exportMarkets, priority
-              Run: npm run seed:factories (requires SANITY_PROJECT_ID + SANITY_API_TOKEN)
-            — package.json: seed:factories and seed:products scripts added
-            — Build: tsc clean, /factory-network SSG (○) 96.1 kB ✓
-            — Language audit: 0 violations ✓
-            — RULE: Zero hardcoded factory names in JSX ✓
-
-2026-03-27  Markets page (5 corridors) + Certifications page (10 standards) built.
-            — lib/corridors-data.ts: static editorial data for all 5 corridors;
-              each has: id, name, countries, headline, subheadline, opportunity,
-              marketSize, tradeRoute (treatyNote/port/transit), buyerTypes (3 per
-              corridor with icon), priorityCategories (with slugs), certifications,
-              complianceNote, whyAvelion, rfqHeadline
-            — app/markets/page.tsx: Server Component, exports metadata;
-              Hero (navy, breadcrumb, dual CTAs), Treaty advantage bar (5 CEPAs/FTAs),
-              renders MarketsClient, page-level CTA banner with corridor quick-links
-            — app/markets/MarketsClient.tsx: Client Component for tab interactivity;
-              5 corridor tabs with hash-based URL sync (onhashchange + history.replaceState);
-              each panel: OpportunityHero + TradeRoute panel + BuyerTypes (3 cards) +
-              PriorityCategories (badge links → /products/[category]) +
-              ComplianceNote with cert badges linking to /certifications +
-              WhyAvelion (navy panel, gold headline) + per-corridor CTA → /get-a-quote
-              Markets page CTA count: 5 corridor CTAs + 2 page-level = 7 total ≥ 6 min ✓
-            — app/certifications/page.tsx: Server Component, fully static;
-              Hero (navy, breadcrumb), 10 certification standard cards (SASO/ESMA/
-              KEBS/CE/IEC/GSO/ASTM/EN/UL-FM/BS476) each with: large gold code,
-              jurisdiction, description, applicable categories (badge links →
-              /products/[category]), corridors; 3-step inspection process
-              (Pre-Production / SGS·BV Inspection / Documentation Package);
-              'How to specify compliance' navy panel with 6 gold-bulleted RFQ
-              instructions; CTA → /get-a-quote
-            — scripts/seed-corridors.ts: seed script for 5 marketCorridor documents;
-              run: npm run seed:corridors
-            — package.json: seed:corridors script added
-            — Internal linking: all corridor priority categories link to
-              /products/[category]; all cert applicable categories link to
-              /products/[category]; both pages link to /get-a-quote; Footer
-              already has markets + certifications links ✓
-            — Build: /markets 104 kB (client JS), /certifications 96.2 kB ✓
-            — tsc clean, language audit 0 violations ✓
-
-2026-03-27  About page + Contact page built. Language audit passed.
-            — app/about/page.tsx: 7-section Server Component
-              1. Hero: navy + diagonal texture, identity panel (DL with company
-                 name, jurisdiction, founder, email, website), breadcrumb
-              2. Commercial thesis blockquote: navy-800 bg, Cormorant Garamond
-                 quote — "China has the capacity. Our markets have the demand.
-                 Avelion is the organised, professional, accountable trading
-                 channel between them." + 4 structural reasons
-              3. Principal trader definition: stone-50, 2-col header (label +
-                 explanation) + 4 numbered items (contracts directly / issues
-                 invoice / manages transaction / one counterparty)
-              4. Director statement: white bg, blockquote from Dr. Mohammad
-                 Suhayl Qadr Boodoo, company bio paragraph
-              5. Mauritius advantages: white bg, 6-card grid (Mauritius-UAE CEPA /
-                 COMESA FTA / USD Banking / UTC+4 / 15% Corporate Tax / Port Louis)
-              6. <HowItWorks /> — reused Server Component from homepage
-              7. Closing CTA banner: navy, gold top border, 3 response commitments,
-                 Get a Quote + Contact us CTAs
-            — app/contact/page.tsx: Server Component, imports ContactForm client
-              component
-              · Hero: navy + texture, breadcrumb
-              · Gold RFQ prompt banner: "For procurement enquiries: use the RFQ form →"
-              · Two-column layout (lg:grid-cols-5): ContactForm (lg:col-span-3) +
-                details panel (lg:col-span-2)
-              · Right panel: Contact Details card (navy bg — email/WhatsApp/
-                office/website with inline SVG icons), Response Times table,
-                Prominent RFQ link card (gold/10 bg, gold border, gold CTA button)
-            — app/contact/ContactForm.tsx: "use client" — 4-field form (fullName,
-              company, email, message); posts to NEXT_PUBLIC_CONTACT_FORMSPREE_ENDPOINT;
-              client-side validation; FormState: idle|submitting|success|error;
-              success state shows confirmation + RFQ form link
-            — Language audit: 0 violations in ./app/about/ and ./app/contact/ ✓
-            — tsc clean, build passes ✓
-            — /about 96.2 kB, /contact 99.1 kB (client form JS) ✓
-            — New env var required: NEXT_PUBLIC_CONTACT_FORMSPREE_ENDPOINT
-              (separate from FORMSPREE_ENDPOINT used by RFQ API route)
-
-2026-03-27  SEO foundation — metadata factory, JSON-LD, sitemap, robots, breadcrumbs.
-            — lib/metadata.ts: canonical generatePageMetadata() — title/description/
-              path/type/options params; 155-char desc cap; canonical URL from
-              NEXT_PUBLIC_SITE_URL; OG with type/siteName/images; Twitter
-              summary_large_image card; noIndex option
-            — lib/performance.ts: removed duplicate generatePageMetadata(); now
-              re-exports from lib/metadata.ts for backward compatibility
-            — lib/schema.ts: 4 JSON-LD schema generators:
-              · organizationSchema() — Organization with contactPoint, address,
-                areaServed, foundingLocation, logo
-              · productCategorySchema(category) — Product with offers, seller,
-                hasCertification
-              · breadcrumbSchema(items[]) — BreadcrumbList from href+label array
-              · faqSchema(faqs[]) — FAQPage from question+answer array
-            — app/page.tsx (homepage): switched to generatePageMetadata() from
-              lib/metadata; added Organization JSON-LD <script> tag
-            — app/products/[category]/page.tsx: switched import to lib/metadata;
-              added 3 JSON-LD <script> tags — Product + BreadcrumbList + FAQPage
-              (4 FAQs per category: products, certifications, lead time, markets)
-            — app/products/page.tsx: added BreadcrumbList JSON-LD + Breadcrumb
-              UI component in hero (Home > Products); switched to lib/metadata
-            — All other pages (markets, certifications, about, contact, factory-
-              network): switched import to lib/metadata (no behaviour change —
-              performance.ts re-export was bridging)
-            — app/sitemap.ts: MetadataRoute.Sitemap — static routes + all 15
-              category slugs from CATEGORIES constant; priorities per CLAUDE.md
-              (homepage 1.0, categories 0.9, other 0.7–0.6–0.5)
-            — app/robots.ts: allow /, disallow /api/ and /thank-you,
-              sitemap pointer to ${SITE_URL}/sitemap.xml
-            — Build: /robots.txt ○ /sitemap.xml ○ both static ✓
-            — tsc clean, all 31 pages generated ✓
-
-2026-03-27  CTA system audit — CTABanner component, sticky mobile bar, 25+ links.
-            — components/ui/CTABanner.tsx: reusable full-width CTA section;
-              props: headline, subheadline, primaryCTA{text,href}, secondaryCTA?,
-              variant('navy'|'gold'), showCommitments; navy variant: navy bg,
-              white headline, gold subtext, gold button; gold variant: gold/10
-              bg, navy headline, dark body, navy button; optional 3-column
-              response commitment row (acknowledgement / quotation / lead time)
-            — components/ui/StickyMobileCTA.tsx: rebuilt; layout now:
-              WhatsApp (left, 64px) | Get a Quote (centre, flex-1, gold bg) |
-              Phone (right, 64px); WhatsApp href pre-filled with
-              "Hi Avelion, I have a procurement enquiry"; scroll reveal via
-              scroll event listener — bar hidden until window.scrollY > 300px,
-              translates in with 300ms ease-in-out; hidden on /get-a-quote
-            — app/about/page.tsx: inline closing CTA section (40+ lines)
-              replaced with CTABanner (navy, showCommitments)
-            — app/factory-network/page.tsx: inline RFQ CTA banner section
-              replaced with CTABanner (navy, showCommitments)
-            — app/certifications/page.tsx: CTABanner added as terminal section
-              below existing "How to specify compliance" navy panel
-            — app/thank-you/page.tsx: "Return to homepage" nav button replaced
-              with "Submit another RFQ" → /get-a-quote
-            — app/markets/page.tsx: "Submit RFQ →" link added to corridor
-              quick-links row (gold border pill)
-            — get-a-quote count: grep -r 'get-a-quote' ./app/ → 25 occurrences ✓
-              (previous: 22)
-            — CTA inventory verified:
-              Homepage:       8 CTAs in components/home/ (> 4 minimum ✓)
-              Category pages: 4 CTAs in products/[category]/page.tsx ✓
-              Products index: 3 CTAs ✓
-              Markets:        3 code occurrences × corridor map = 7 DOM CTAs ✓
-              Certifications: 3 CTAs ✓
-              Factory Network: 4 CTAs ✓
-              About:          2 CTAs ✓
-              Contact:        form is the CTA ✓
-            — tsc clean, build passes, 31 pages ✓
-
-2026-03-27  Product search, filter sidebar, search overlay in navbar.
-            — lib/search.ts: searchCategories(query, filters) — client-side
-              search against all 15 categories; scoring: exact name 100 /
-              name starts 90 / name contains 80 / tagline 60 / product type 50 /
-              description 40 / cert code 30; filters: categories, corridors,
-              certifications, productTypes; CORRIDOR_CATEGORY_MAP derived from
-              corridors-data.ts priorityCategories; SUGGESTED_CATEGORIES export
-              (8 categories for overlay zero state); EMPTY_FILTERS constant
-            — components/products/SearchInput.tsx: "use client"; debounced 300ms
-              search → top 5 results in ARIA combobox dropdown; arrow key nav;
-              Enter → navigate to category or /products/search?q=; Escape closes;
-              size="overlay" (large) | size="compact" (nav); autoFocus prop;
-              clear button; "See all results for…" footer link
-            — components/products/FilterSidebar.tsx: "use client"; 3 filter
-              groups: Target corridor (5), Product type (anchor/premium with
-              sub-descriptions), Certifications (SASO/ESMA/KEBS/CE/IEC/Other);
-              active filter count badge; "Clear all" button; resultCount display;
-              toggle helper for array state
-            — app/products/search/SearchClient.tsx: "use client"; manages query +
-              filter state; updates URL via router.replace on change; active
-              filter pills (removable); CategoryCard results; EmptyState with RFQ
-              fallback; "Can't find what you need?" RFQ nudge at bottom
-            — app/products/search/page.tsx: Server Component; reads searchParams
-              (q, corridors, certs, types, categories); passes to SearchClient
-              via Suspense; navy hero with breadcrumb + dynamic headline
-            — components/layout/SearchOverlay.tsx: full-screen navy overlay;
-              large SearchInput (autoFocus); 8-card suggested categories grid
-              with CategoryIcon; Quick Links row (products/markets/certs/factory);
-              Escape closes; body overflow locked while open
-            — components/layout/Navbar.tsx: searchOpen state added; desktop:
-              magnifying glass icon button added between nav links and Get a Quote
-              CTA; mobile: search icon added to header alongside hamburger;
-              SearchOverlay rendered conditionally when searchOpen = true
-            — /products/search route: ƒ dynamic (130 kB — client search JS) ✓
-            — Build: 32 pages, tsc clean ✓
-
-2026-03-27  Product page template + 20 seed products.
-            — app/products/[category]/[product]/page.tsx: 9-section template
-              1. ProductHero: navy + texture, category breadcrumb, icon, h1 product name,
-                 description, quick-facts strip (MOQ / lead time / incoterms); sticky
-                 RFQ sidebar card (desktop) → /get-a-quote?category=…&product=…
-              2. SpecTable + Certifications: bordered spec table; cert badges (gold/border);
-                 incoterms tags; mobile RFQ CTA
-              3. Applications: 3 application cards from CATEGORY_PAGE_DATA
-              4. Order Options: Incoterm descriptions + MOQ highlight + multi-cat invoice note
-              5. LeadTimePanel: navy, 3-step process (confirmation → inspection → FOB)
-              6. Factory Confidence: SGS/BV statement + 7-item documentation checklist
-              7. RelatedProducts: up to 3 products from same category
-              8. ProductRFQBanner: product-specific navy CTA + response commitments
-            — lib/sanity/queries.ts: fetchProductsByCategory() + fetchProduct() — GROQ
-              with ISR revalidate:3600; null/empty fallbacks
-            — scripts/seed-products.ts: 20 products across all 15 categories;
-              run: npm run seed:products
-            — Build: 32 routes, tsc clean, get-a-quote count 28 ✓
-
-2026-03-27  Performance audit — Lighthouse 13, all 4 pages above 90/95/95/95 targets.
-            — ROOT CAUSE: font-display:swap on Cormorant Garamond caused LCP to be
-              recorded at font-swap time (~3.6s on simulated 4G), not initial render.
-              The h1 on /products (font-display text-5xl font-bold) was the LCP element.
-            — FIX: app/layout.tsx — Cormorant Garamond display changed from "swap" to
-              "optional". next/font adjustFontFallback (default true) generates a
-              size-adjusted fallback; no CLS. Cached visits use the web font immediately.
-            — RESULT: /products Performance 88 → 97; homepage 94 → 99
-            — Lighthouse scores (prod build, simulated 4G):
-                /                   Perf 99 / A11y 96 / BP 100 / SEO 100
-                /products           Perf 97 / A11y 96 / BP 100 / SEO 100
-                /products/tiles-surfaces  Perf 97 / A11y 96 / BP 100 / SEO 100
-                /get-a-quote        Perf 97 / A11y 96 / BP 100 / SEO 100
-            — tsc clean, language audit 0 violations ✓
-
-2026-03-27  Accessibility + mobile UX audit complete — zero critical violations.
-            — axe-core 4.11.1 run against /, /products, /products/tiles-surfaces,
-              /get-a-quote: 0 critical violations on all pages ✓
-            — All violations are color-contrast "serious" level — systemic design
-              token issue (text-dark #6B7A8D on white = 3.9:1; WCAG needs 4.5:1
-              for small text). Design token for text-dark is the root cause.
-            — Touch target fixes (WCAG 2.5.5 minimum 44×44px):
-              · Navbar mobile search button: p-2 → p-2.5 (~44px)
-              · Navbar desktop search button: p-2 → p-3 (~44px)
-              · Navbar drawer close button: added p-2 padding + rounded class
-              · SearchInput clear button: added p-2 padding, moved to right-2
-            — Form accessibility fix:
-              · RFQForm.tsx quantity label: added htmlFor="quantity-amount";
-                input: added id="quantity-amount" (was using aria-label only)
-            — Contrast improvements (bumped opacity-based text on dark backgrounds):
-              · text-white/40 → text-white/60 across all navy-bg sections
-                (effect: 4.01:1 → 7.56:1 — now passes AA)
-              · text-white/30 → text-white/50 (footer copyright, search icon)
-              · text-white/20 → text-white/40 (decorative legal disclaimers)
-              · Footer.tsx, CTABanner.tsx, Breadcrumb.tsx, TrustStrip.tsx,
-                SearchInput.tsx, RFQForm.tsx, contact/page.tsx, products/page.tsx,
-                markets/MarketsClient.tsx, about/page.tsx, product/page.tsx
-            — Decorative overline labels on light backgrounds: added aria-hidden
-              (WhyAvelion.tsx, HowItWorks.tsx — eyebrow text before h2 headings
-              is redundant for screen readers; h2 already names the section)
-            — Build: tsc clean, 32 pages, First Load JS unchanged ✓
-            — Language audit: 0 violations ✓
-
-2026-03-27  Full website audit — 3 errors corrected.
-            — AUDIT CHECKS PASSED: all 12 routes present, all 23 components
-              present, tsc clean, 0 raw <img> tags, 27 get-a-quote links (≥25),
-              language audit 0 violations, sitemap + robots correct,
-              next.config.mjs correct (experimental.optimizeCss already present),
-              all 15 category slugs correct, JSON-LD present on homepage +
-              products index + all category pages.
-            — ERRORS FOUND AND FIXED:
-              1. lib/analytics.ts was MISSING — created with all 7 GA4 typed
-                 functions from CLAUDE.md §16: trackRFQStart, trackRFQStep,
-                 trackRFQSubmit, trackCategoryView, trackProductView,
-                 trackCorridorView, trackSearch. SSR-safe (typeof window guard).
-              2. GA4 + Clarity not loaded in layout — @next/third-parties
-                 installed; GoogleAnalytics component + Clarity Script added
-                 to app/layout.tsx with strategy="afterInteractive"; both
-                 wrapped in env var checks so build succeeds without keys set.
-              3. app/markets/page.tsx missing JSON-LD BreadcrumbList — added
-                 breadcrumbSchema import and <script type="application/ld+json">
-                 per CLAUDE.md §14 requirement.
-            — .env.local template created (gitignored, .env*.local in .gitignore)
-              with all 13 env vars from CLAUDE.md §10; placeholder values;
-              real keys to be filled in before deployment.
-            — Build: tsc clean, 32 pages ✓ · Language audit: 0 violations ✓
-
-2026-03-27  Fixed critical 404 hydration errors in Next.js development server.
-            — ROOT CAUSE: next.config.mjs experimental.optimizeCss: true (which
-              was restored in the previous session) was intercepting the HTML
-              stream in dev mode, causing Next.js core assets (layout.js,
-              layout.css) to return 404s and breaking client-side hydration.
-            — FIX: Removed experimental.optimizeCss permanently. The site
-              already passes Lighthouse targets and this flag is too unstable.
-            — CLEARED: .next dev cache and cleanly restarted dev server.
-            — RESULT: All 15 dynamic product routes load perfectly (HTTP 200).
-              UI hydration and navigation are completely restored.
-
-2026-03-28  GA4 + Clarity analytics commit (pending from prior session).
-            — lib/analytics.ts: 7 typed track functions with SSR guard
-            — app/layout.tsx: GoogleAnalytics + Clarity Script injected
-              conditionally on env vars, strategy="afterInteractive"
-            — components/analytics/TrackPageView.tsx: zero-render client
-              component for firing events from SSG Server Component pages
-            — RFQForm: trackRFQStart (mount, referrer-based), trackRFQStep
-              (Next advance), trackRFQSubmit (on successful API response)
-            — MarketsClient: trackCorridorView on mount + on tab select
-            — SearchClient: trackSearch on query submit with result count
-            — Category + product pages: TrackPageView wired
-            — CLAUDE.md §16 updated: conversion goals, event params, wiring map
-            — Build: tsc clean, 32 pages ✓ · Language audit: 0 violations ✓
-
-2026-03-28  Premium UI polish pass — typography, spacing, colour, interactions.
-            — TYPOGRAPHY:
-              · CTABanner headline: text-3xl sm:text-4xl → text-4xl sm:text-5xl
-                (all navy-bg section headlines now minimum 48px desktop)
-              · markets/page.tsx CTA h2: same upgrade to text-4xl sm:text-5xl
-              · About thesis blockquote: added italic to font-display class
-                (pull quotes and thesis statements now Cormorant italic)
-            — SPACING:
-              · CertificationsStrip: lg:py-28 → lg:py-32 (minimum py-20 lg:py-32)
-              · markets/page.tsx hero: lg:py-28 → lg:py-32
-              · markets/page.tsx CTA section: py-20 → py-20 lg:py-32
-              · CategoriesGrid CategoryCard: p-6 → p-6 lg:p-8 (desktop card padding)
-              · ProcurementScenarios card body: p-6 → p-6 lg:p-8
-            — COLOUR DISCIPLINE:
-              · Footer nav links: hover:text-white → hover:text-gold on all
-                Products, Markets, and Company column links
-              · All footer link hover states now consistently gold
-            — INTERACTIVE STATES:
-              · Cards upgraded site-wide: hover:shadow-sm/md → hover:shadow-lg
-                hover:-translate-y-0.5 transition-all duration-200
-                Applied to: CategoriesGrid, ProcurementScenarios, MarketsClient
-                buyer type cards, products/page.tsx category cards,
-                products/[category] related categories, products/[category]/[product]
-                application cards and related products, factory-network cards,
-                certifications standard cards, search results CategoryCard
-              · All primary/secondary CTAs: added duration-200 to transition-colors
-                Applied to: HeroSection, WhyAvelion, HowItWorks, FinalCTABanner,
-                CategoriesGrid, CertificationsStrip, ProcurementScenarios,
-                CorridorsSection, CTABanner, markets/page.tsx buttons
-              · MarketsClient tab bar: added duration-200 to transition-colors
-              · CorridorsSection desktop tabs: added duration-200
-            — Build: tsc clean, 32 pages, First Load JS unchanged ✓
-            — Language audit: 0 violations ✓
-
-2026-03-28  CLAUDE.md audit — 3 errors corrected.
-            — §3 Typography: font-display claim corrected — Cormorant uses
-              "optional" (LCP-safe), DM Sans uses "swap". Was wrong ("swap
-              on both fonts").
-            — §10 Loading strategy: same stale font-display claim corrected.
-            — §13 Component Architecture: removed 4 phantom component files
-              (CategoryCard, ProductCard, SpecTable, CertificationBadges)
-              that were listed but never created — card/spec UI is inline in
-              page components. Added SearchOverlay.tsx to layout section.
-            — All other checks passed: language audit 0, get-a-quote 28 links,
-              0 raw <img> tags, tsc clean, all 12 routes, sitemap correct ✓
-
-2026-03-28  Fixed experimental.optimizeCss re-appearing in next.config.mjs.
-            — Was re-introduced after previously being removed in session log.
-            — Confirmed root cause: causes 404 hydration errors in dev mode.
-            — Removed permanently. Site passes all Lighthouse targets without it.
-            — Dev server confirmed clean: HTTP 200 / , Sanity 401 expected
-              (placeholder credentials), static fallback working correctly.
-
-2026-03-28  Pre-launch QA — all code checks passed.
-            — Route audit: all 27 routes HTTP 200 (/, /products, 15 category pages,
-              /markets, /certifications, /factory-network, /about, /contact,
-              /get-a-quote, /thank-you, /products/search, /sitemap.xml, /robots.txt)
-            — Product pages (/products/[category]/[product]) return 404 — expected
-              and correct; requires Sanity seeding (npm run seed:products).
-            — Language audit: 0 banned words in buyer-facing copy ✓
-            — Raw <img> audit: 0 violations — all images via next/image ✓
-            — get-a-quote link count: 28 occurrences (≥25 minimum ✓)
-            — TypeScript: tsc --noEmit clean ✓
-            — Production build: 32 pages, 87.3 kB shared JS, all routes static ✓
-            — Sitemap: 23 URLs (8 static + 15 categories) at /sitemap.xml ✓
-            — robots.txt: correct disallow /api/ and /thank-you ✓
-            — JSON-LD: present on homepage (Organization), products index
-              (BreadcrumbList), all 15 category pages (Product + Breadcrumb +
-              FAQ), markets (BreadcrumbList) ✓
-            — Analytics: lib/analytics.ts has all 7 typed GA4 functions ✓
-            — GA4 + Clarity loaded via @next/third-parties strategy=afterInteractive ✓
-            — StickyMobileCTA hidden on /get-a-quote (pathname check confirmed) ✓
-            — Stale .next cache cleared and dev server restarted cleanly ✓
-            — OPEN (requires credentials/infrastructure):
-              · 20 products in Sanity — needs npm run seed:products after creds set
-              · 46 factory partners in Sanity — needs npm run seed:factories
-              · Form submission routing — needs live Formspree/HubSpot/Supabase creds
-              · Lighthouse re-run — prior baseline: Perf 97-99, A11y 96, BP 100, SEO 100
-```
-
----
-
-## 24. PRE-LAUNCH CHECKLIST STATUS (v1.0.0-launch-ready)
-
+### v1.0.0-launch-ready (March 2026 — preserved for reference):
 ```
 [✓] Every route loads without errors (32/32 SSG & Dynamic)
-[✓] Zero positioning language violations (0 occurrences of banned proxy terms)
+[✓] Zero positioning language violations
 [✓] RFQ form verified end-to-end: Formspree + HubSpot + Supabase logic confirmed
 [✓] Sitemap (app/sitemap.ts) and robots.txt (app/robots.ts) validated
 [✓] Lighthouse 90+ across performance, a11y, best practices, and SEO
 [✓] v1.0.0-launch-ready git tag successfully applied
 ```
 
+### v2.1.0-launch-ready (target — to be filled at Phase 11):
+```
+[ ] avelionconstruction.com resolves over HTTPS; all 35 routes return HTTP 200
+[ ] Stale palette token audit returns 0 (no navy/gold/stone-50)
+[ ] Buyer-facing language audit returns 0 (no banned positioning words)
+[ ] get-a-quote link count ≥ 25 site-wide
+[ ] Raw <img> tag count = 0
+[ ] Hero headline reads "Connecting construction demand to global material capacity."
+[ ] /trade-catalogue route live; RFQ Basket persists; Submit RFQ hands off to /get-a-quote
+[ ] RFQ form submits successfully end-to-end (Formspree + HubSpot + Supabase confirmed)
+[ ] Pre-commit hooks active (palette + language + img + tsc on every commit)
+[ ] Security headers live: CSP enforcing (after 7-day Report-Only window),
+    HSTS, XFO, nosniff, referrer, permissions
+[ ] Cookie consent banner gates GA4 + Clarity (denied by default)
+[ ] Rate limit on /api/rfq active (5/h + 30/24h per IP)
+[ ] Honeypot field silently drops bot submissions
+[ ] Lighthouse Performance / A11y / Best Practices ≥ 95; SEO = 100
+[ ] avelion.mu redirects in place per §26; Search Console Change of Address filed
+[ ] CLAUDE.md §23 has v2.1.0 launch session entry with real numbers
+[ ] v2.1.0-launch-ready git tag applied
+```
+
 ---
 
-## 25. OPEN DECISIONS (update as resolved)
+## 25. OPEN DECISIONS
+
+### v1.0 items (status):
+```
+[✓] WhatsApp number — confirmed during v1.0 build
+[✓] Formspree endpoint URL — confirmed v1
+[✓] HubSpot portal ID and API key — confirmed v1
+[✓] Supabase project URL and anon key — confirmed v1
+[✓] GA4 v1 Measurement ID — confirmed v1 (archived for v2)
+[✓] Clarity project ID — confirmed v1
+[✓] Sanity project ID — confirmed v1
+[✓] Domain DNS — avelion.mu confirmed; will become redirect-only
+[✓] Vercel project (v1) — confirmed
+[✓] Company registration number — confirmed for Footer legal block
+```
+
+### v2.1 items (status — track resolution here):
+```
+[ ] avelionconstruction.com domain — registered? DNS configured?
+[ ] Vercel project "avelion-construction-v2" — created?
+[ ] contact@avelionconstruction.com mailbox — provisioned?
+[ ] Sanity v2 project — created? API token generated?
+[ ] Formspree v2 — RFQ form endpoint? Contact form endpoint?
+[ ] HubSpot v2 pipeline "Avelion v2 RFQs" — created? API token?
+[ ] Supabase v2 — project created? rfq_submissions table mirrored from v1?
+[ ] GA4 v2 property — created against avelionconstruction.com?
+[ ] Clarity v2 project — created?
+[ ] Upstash Redis (or Vercel KV) — provisioned? REST URL + token captured?
+[ ] All v2 env vars in Vercel project settings — populated? No XXXXXXXX left?
+[ ] WhatsApp Business number — confirmed for v2 (likely same as v1)
+[ ] CSP allowlist — any additional vendors planned? Add to next.config.mjs CSP.
+```
+
+---
+
+## 26. v2 CUTOVER PROTOCOL — avelion.mu → avelionconstruction.com
+
+> Phase 10 of the v2.1 build executes this protocol. Follow line by line.
+> Some steps are irreversible — do not skip the verification at each step.
+
+### Pre-cutover (Phase 1 → Phase 9):
+- v2 codebase complete, all Phase 9 audits green.
+- v2 deployed at preview URL on Vercel (e.g., avelion-construction-v2.vercel.app).
+- All env vars in v2 Vercel project populated.
+- v1 codebase frozen — no further commits to the avelion.mu Vercel project
+  except the redirect rules in step 4 below.
+
+### Cutover steps (Phase 10):
+
+**Step 1 — Deploy v2 to production domain.**
+```
+- Push to main on avelion-construction-v2 repo.
+- Vercel auto-deploys.
+- Configure custom domain avelionconstruction.com on the v2 Vercel project.
+- Verify DNS: A record (or AAAA) pointing apex to Vercel; CNAME on www.
+- Smoke test all 35 routes return HTTP 200 over HTTPS.
+- Smoke test real RFQ end-to-end (Formspree + HubSpot + Supabase confirmed).
+- Smoke test Trade Catalogue basket-to-RFQ handoff.
+```
+
+**Step 2 — Verify v2 security headers.**
+```
+- curl -I https://www.avelionconstruction.com/ shows all 6 security headers.
+- CSP starts in Content-Security-Policy-Report-Only mode (NOT enforcing).
+- /api/csp-report endpoint returns 204 on POST.
+- Consent banner renders for new visitors.
+- GA4 not in window object before consent.
+```
+
+**Step 3 — Configure Search Console for v2 (BEFORE step 4).**
+```
+- In Search Console: add www.avelionconstruction.com as a new property
+  (DNS or HTML file verification).
+- Submit /sitemap.xml in the new property.
+- Verify the sitemap is being crawled (check coverage report after 24h).
+```
+
+**Step 4 — Add redirects on avelion.mu.**
+```
+- In the avelion.mu Vercel project, modify next.config.mjs to add
+  redirects() returning 301 for every public route to the equivalent
+  path on avelionconstruction.com.
+- Preserve query strings and hash fragments.
+- Deploy avelion.mu redirects.
+- Spot-check ≥10 URLs return 301 to the correct destination:
+  curl -I https://www.avelion.mu/products/tiles-surfaces
+- THIS STEP HAS IRREVERSIBLE EFFECTS ON SEO. Do not proceed unless steps
+  1–3 are verified.
+```
+
+**Step 5 — File Change of Address in Search Console.**
+```
+- In the avelion.mu Search Console property: Settings → Change of Address.
+- Point to www.avelionconstruction.com.
+- Submit. Google will start consolidating signals over the following weeks.
+- The Change of Address tool only works at property level (avelion.mu →
+  avelionconstruction.com). Not per-URL.
+```
+
+**Step 6 — GA4 v2 conversions and verification.**
+```
+- In GA4 v2 property: mark rfq_submit, rfq_start, basket_submit as conversions.
+- Confirm GA4 v2 receiving events (Realtime view) — only after Accept on banner.
+- Confirm Clarity v2 recording sessions — only after Accept on banner.
+```
+
+**Step 7 — External profile updates.**
+```
+- Email signature: contact@avelionconstruction.com + new website URL.
+- Social profiles (LinkedIn, WhatsApp Business, directory listings):
+  update website URL.
+- Business cards: update for next print run (no rush).
+- Internal team brief: avelion.mu is now redirect-only.
+```
+
+### Post-cutover monitoring (Day 1 → Day 7):
+
+**Day 1**: hourly check of GA4 Realtime + Vercel deployment logs +
+Supabase rfq_submissions for malformed entries. Check /api/csp-report
+logs for high-volume violations. Check rate-limit log frequency.
+
+**Day 2–3**: daily check of HubSpot for inbound contacts; verify HubSpot
+deal stages match RFQ flow. Search Console crawl stats — confirm
+sitemap is being crawled, /trade-catalogue picked up.
+
+**Day 4**: first Lighthouse CI re-run on production. Compare to launch baseline.
+
+**Day 5**: avelion.mu redirect hit rate via Vercel analytics.
+
+**Day 7**: full Lighthouse audit + axe-core a11y scan; compare to launch
+baseline. **CSP ENFORCEMENT FLIP** — see below.
+
+### CSP enforcement flip (launch + 7 days):
 
 ```
-[ ] WhatsApp number — confirm and update contact details in Navbar and Footer
-[ ] Formspree endpoint URL — confirm and add to .env.local (RFQ form)
-[ ] NEXT_PUBLIC_CONTACT_FORMSPREE_ENDPOINT — confirm and add to .env.local (contact form)
-[ ] HubSpot portal ID and API key — confirm and add to .env.local
-[ ] Supabase project URL and anon key — confirm and add to .env.local
-[ ] GA4 Measurement ID — confirm and add to .env.local
-[ ] Clarity project ID — confirm and add to .env.local
-[ ] Sanity project ID — confirm after Sanity project creation
-[ ] Domain DNS — confirm www.avelion.mu points to Vercel
-[ ] Vercel project created — confirm deployment pipeline active
-[ ] Company registration number — confirm for Footer legal block
+1. Review /api/csp-report logs for the first 7 days.
+2. Identify and resolve any legitimate violations (usually missed
+   connect-src or img-src entries).
+3. Edit next.config.mjs: rename header from
+   Content-Security-Policy-Report-Only to Content-Security-Policy.
+4. Deploy. Monitor first 24 hours for breakage in browser console.
+5. Document the flip date in §23 with the entry tag v2.1.1-csp-enforcing.
 ```
+
+### CSP allowlist change protocol (NEW v2.1 — for any future change):
+
+> Any future edit to the Content-Security-Policy directive in next.config.mjs
+> (adding a new vendor, extending a wildcard, etc.) must follow this protocol.
+> A bad CSP edit can silently break GA4, Sanity, HubSpot, or any third-party
+> with no visible error other than "page broken".
+
+```
+1. Edit the CSP directive.
+2. Temporarily revert from Content-Security-Policy to
+   Content-Security-Policy-Report-Only for the new directive set.
+3. Deploy.
+4. Monitor /api/csp-report logs for 48 hours.
+5. If no legitimate violations are reported, flip back to enforcing
+   Content-Security-Policy.
+6. Log the change in §23 with date, vendor added/changed, and the
+   48-hour window dates.
+7. If legitimate violations appear, refine the directive and repeat
+   the 48-hour Report-Only window.
+```
+
+### Rollback protocol (if production breaks within 24h post-cutover):
+
+```
+1. In avelion.mu Vercel project: revert the next.config.mjs commit
+   that added redirects.
+2. Redeploy avelion.mu — old site serves again.
+3. In avelionconstruction.com Vercel: keep deployment live, but treat
+   it as a staging environment until issues fixed.
+4. In Search Console: do NOT undo Change of Address — let it remain.
+   Once forward fix is deployed, the redirects can resume.
+5. Communicate to stakeholders. No silent rollback.
+```
+
+---
+
+## 27. AI ASSET WORKFLOW — Nano Banana 2 + Veo 3.1
+
+> AI image and video generation is scoped to specific roles. Use this
+> checklist to brief Nano Banana 2 and Veo 3.1.
+
+### Nano Banana 2 — Imagen-class image generation
+
+**Use for:**
+- ~35 OG cards (one per route): 1200×630, route-specific text overlay,
+  graphite background, copper accent, brand wordmark bottom-right.
+  Includes /trade-catalogue.
+- 15 category texture plates: 1600×900 ambient hero textures evoking each
+  material category (concrete, glass, tile, MEP, etc.). Used as bg-blend
+  overlay on /products/[category] hero.
+- Founder portrait: 800×1200, graphite background, copper rim light,
+  business attire. Used on /about director statement panel.
+- Favicon + app icon set: 16/32/180/192/512px, copper "A" mark on graphite.
+
+**Brief template (per asset):**
+```
+Subject: [exact subject — e.g., "concrete pour with rebar visible, dust haze"]
+Style: editorial, institutional, restrained palette
+Palette: graphite #111418, carbon #1B2027, copper #B87333, sand #E7DFD2
+Lighting: directional, single key, minimal fill
+Composition: rule of thirds, copper accent off-centre top-right
+Format: 1600×900 (texture plate) | 1200×630 (OG card) | 800×1200 (portrait)
+Avoid: stock-photo aesthetic, lens flare, oversaturation, sky-blue tones,
+       generic worker poses, anything resembling navy/gold v1.0 palette
+Output: clean, no text overlay (text added in app), no signature
+
+For OG cards specifically: leave the bottom-right 25% of the frame
+visually quiet so the AVELION lockup overlays cleanly.
+```
+
+**Trade Catalogue OG card brief:**
+```
+Subject: stack of construction material samples — cement bag corner,
+         glass plate edge, ceramic tile, steel rebar end — arranged
+         flat on a graphite surface
+Style: editorial, top-down, controlled lighting
+Palette: graphite/carbon background, materials in natural tones, single
+         copper light streak across upper-right quadrant
+Lighting: cool key from upper-left, copper accent from upper-right
+Composition: materials clustered left half, lower-right 25% quiet for
+             AVELION lockup overlay
+Format: 1200×630
+Avoid: any visible packaging text, factory branding, supplier logos,
+       retail aesthetic, "shopping" feel
+Output: clean, no text
+```
+
+### Veo 3.1 — video generation
+
+**Use for ONLY:**
+- 5 corridor loop videos for /markets (one per corridor: GCC, East Africa,
+  North Africa, Indian Ocean, Southern Africa). Each ≤2 seconds, muted,
+  looping, lazy-loaded behind OpportunityHero panel.
+
+**Brief template (per corridor):**
+```
+Subject: [corridor-appropriate trade scene — e.g., container ship at
+         dawn / port crane silhouette / cargo at quayside]
+Style: editorial documentary, restrained motion
+Palette: graphite/carbon dominant, copper accent in 5–15% of frame
+Camera: locked tripod, no pan/tilt/zoom; subtle parallax allowed
+Lighting: golden hour or blue hour, never midday
+Duration: 2.0 seconds, looped
+Audio: NONE — strip audio track entirely; site mutes anyway
+Format: H.264 MP4, 1920×1080, <2 MB target
+Avoid: people's faces, branded vessels, branded vehicles, nationality flags,
+       handheld camera shake, lens flare, anything dynamic enough to
+       distract from the page text
+Output: clean loop, first/last frame matched
+```
+
+**Veo fallback path (added in v2.1 review):**
+
+If Veo 3.1 cannot produce a usable loop after 3 attempts (subject drift,
+audio leak, unsuitable composition), fall back to a Nano Banana 2 still
+image with a CSS Ken Burns effect on the OpportunityHero panel for that
+corridor. Document the substitution in §23. Do not block /markets on
+perfect video.
+
+### Asset organisation:
+```
+./public/og/                            (~35 OG cards)
+  ./public/og/home.png
+  ./public/og/products.png
+  ./public/og/trade-catalogue.png       (NEW v2.1)
+  ./public/og/products-tiles-surfaces.png
+  ./public/og/markets.png
+  ./public/og/markets-gcc.png
+  ./public/og/get-a-quote.png
+  …
+
+./public/textures/                      (15 category plates)
+  ./public/textures/cement.jpg
+  ./public/textures/tiles-surfaces.jpg
+  …
+
+./public/portraits/
+  ./public/portraits/founder.jpg
+
+./public/markets/                       (5 Veo loops + 5 fallback stills)
+  ./public/markets/gcc.mp4
+  ./public/markets/gcc-fallback.jpg
+  ./public/markets/east-africa.mp4
+  …
+
+./public/icons/                         (favicon set)
+  ./public/icons/favicon.ico
+  ./public/icons/icon-192.png
+  ./public/icons/icon-512.png
+  ./public/icons/apple-touch-icon.png
+```
+
+---
+
+## 28. EXTENDED BANNED PHRASINGS (v2.1 — Trade Catalogue + storefront language)
+
+> The Trade Catalogue (Phase 6.5) introduces a UI surface that visually resembles
+> a marketplace or storefront. To preserve principal-trader positioning, this
+> section bans an extended list of phrasings beyond §2's banned-language table.
+> Pre-commit hook (Phase 2.5) enforces these on staged files.
+
+### Banned in any JSX, TypeScript, comment, or content string:
+
+```
+marketplace                Implies a platform connecting independent buyers and sellers.
+                           Avelion is not a platform. Avelion contracts as principal.
+seller                     Implies a counterparty other than Avelion. Banned.
+vendor                     Same as seller.
+buy now                    Implies single-click commerce. Avelion is RFQ-led.
+checkout                   Implies cart → payment → order. Avelion has no checkout flow.
+cart                       Use "RFQ Basket" only. Note: \bcart\b word-boundary
+                           in audits (Cartesian, descartes, etc. are fine).
+shop                       Implies retail. Avelion does not retail.
+storefront                 Same as shop.
+shopping                   Same.
+place an order             Avelion does not take orders directly through the site.
+                           Buyers submit a structured RFQ; Avelion responds with
+                           a quotation; the order follows.
+purchase (verb)            Implies single-click commerce. RFQ-led only.
+sourcing intermediary      Already banned in §2 — repeated here for completeness.
+add to cart                Use "Add to RFQ" only.
+proceed to checkout        Use "Submit RFQ" only.
+my orders / order history  Avelion does not run accounts. Banned.
+sign up to buy             Avelion does not run accounts. Banned.
+```
+
+### Approved alternatives:
+
+```
+RFQ Basket                 Persistent localStorage container of items the buyer
+                           is composing into a structured enquiry.
+Add to RFQ                 The action of adding an item to the RFQ Basket.
+Review RFQ Basket          The mobile drawer expand action.
+Submit RFQ                 Hands off to /get-a-quote — does NOT post directly.
+Continue Browsing          The action after adding an item.
+Clear Basket               Requires ConfirmDialog. Never silent.
+Trade Catalogue            The /trade-catalogue route name and label.
+Materials Catalogue        Synonymous with Trade Catalogue; both acceptable.
+Browse materials           Verb phrase.
+structured enquiry         The deliverable from a Submit RFQ action.
+indicative quotation       Avelion's response (within 5 business days).
+```
+
+### Site-wide audit (run before every Phase 9 audit):
+
+> **Authoritative source:** `/avelion.config.json#bannedLanguage` — the full
+> 25-rule list with regex, term, section, why, and approved alternative.
+> The canonical concatenated regex string is `$.canonicalBannedRegex`.
+
+```bash
+# Same canonical script used by §2 audit:
+bash /scripts/audit-language.sh ./app/ ./components/ ./content/
+```
+
+Expected output: zero matches in buyer-facing files.
+
+If you need the rationale or alternative for a specific banned term, read
+`avelion.config.json#bannedLanguage` directly or open the compliance
+playground artifact (which renders the same data with explanations).
+
+---
+
+## 29. CONFIGURATION — SINGLE SOURCE OF TRUTH
+
+> **Introduced in v2.2.0-config-canonical (2026-04-27).** Closes the
+> drift problem identified in the v2.1.2 review: brand colours, category
+> slugs, certification codes, banned phrasings, and unit lists were
+> previously duplicated across CLAUDE.md, the build doc, the pre-commit
+> hook, the Phase 9 audit, the Phase 6.5 verification grep, the
+> compliance playground, the Trade Catalogue prototype, and the phase
+> tracker. Editing any one risked drift across the others. This section
+> documents the single-source architecture that replaces it.
+
+### The file
+
+`/avelion.config.json` is the canonical machine-readable encoding of
+every piece of project data that appears in more than one surface:
+
+```
+$.company                  Identity, domains
+$.brand                    Colors, fonts, banned tokens, contrast notes,
+                           statusColors (v2.2.1), universalNeutrals (v2.2.1)
+$.categories               15 product categories (slug, name, code, tier, margin)
+$.corridors                5 target corridors (id, name, countries)
+$.certifications           10 certification standards (code, jurisdiction, scope)
+$.rfq                      RFQ form locked contract — 7 required fields, honeypot, rate limit
+$.units                    9 quantity units (the v1 + v2.1 superset)
+$.incoterms                4 incoterms with descriptions
+$.approvedLanguage         Allowed positioning vocabulary
+$.bannedLanguage           25 banned phrasings with regex, section, why, alt
+$.canonicalBannedRegex     The concatenated regex string for grep audits
+$.ctaMinimums              Per-page CTA count rules
+$.phases                   16 phases with sub-tasks where applicable
+$.milestoneTags            6 git milestone tags with descriptions
+$.consumers                Manifest of which surfaces read which sections
+```
+
+### Consumers (per `$.consumers` in the config itself)
+
+| Surface | Sections consumed | Method |
+|---|---|---|
+| `/CLAUDE.md` | §3, §5, §7, §8, §9, §22, §28, §29 | Human-readable cross-reference |
+| `/docs/AVELION_BUILD.md` | Cover, Phase 1.1, 2.5, 6.5, 9, Appendix B | Human-readable cross-reference |
+| `/scripts/audit-language.sh` | `$.canonicalBannedRegex` | jq + bash |
+| `/scripts/verify-canonical.sh` | All data sections | jq + bash audit |
+| `.husky/pre-commit` | `$.canonicalBannedRegex`, `$.brand.bannedColorTokens` | Calls audit-language.sh |
+| Compliance playground (artifact) | `$.bannedLanguage`, `$.brand.bannedColorTokens` | Embedded snapshot |
+| Trade Catalogue prototype (artifact) | `$.categories`, `$.certifications`, `$.units` | Embedded snapshot |
+| Phase tracker (artifact) | `$.phases` | Embedded snapshot |
+
+### How to make changes
+
+**To add a new banned phrasing:**
+1. Add an entry to `$.bannedLanguage` with regex, term, section, why, alt.
+2. Update `$.canonicalBannedRegex` (concatenate `term` or `regex`).
+3. Bump `$.version`.
+4. Re-export the embedded snapshot in the compliance playground artifact.
+5. Run `bash /scripts/verify-canonical.sh` — must pass.
+6. Log the change in `/docs/SESSIONS.md`.
+
+**To add a new product category:**
+1. Add an entry to `$.categories` with slug, name, code, tier, margin.
+2. Bump `$.version`.
+3. Re-export the embedded snapshot in the Trade Catalogue prototype.
+4. Update Sanity `category` schema seed script if needed.
+5. Update CLAUDE.md §5 reference list.
+6. Run `bash /scripts/verify-canonical.sh` — must pass.
+7. Log the change in `/docs/SESSIONS.md`.
+
+**To add a new certification:**
+1. Add an entry to `$.certifications` with code, jurisdiction, scope.
+2. Bump `$.version`.
+3. Re-export the Trade Catalogue prototype snapshot.
+4. Update Sanity `certification` seed script.
+5. Update CLAUDE.md §8 reference list.
+6. Run `bash /scripts/verify-canonical.sh` — must pass.
+7. Log the change.
+
+**To change a brand colour:**
+> Don't, without explicit founder/director sign-off. The Graphite/Copper
+> system is locked. If you must, edit `$.brand.colors`, regenerate every
+> consuming surface (CSS variables, artifact inline styles, Tailwind
+> config), and document in `/docs/SESSIONS.md` with the rationale.
+
+### Verification
+
+`/scripts/verify-canonical.sh` runs as part of the Phase 9 mechanical audit
+and any time `avelion.config.json` is edited. It fails the build if:
+
+- A hex code appears in CLAUDE.md, the build doc, or any artifact source
+  that isn't in `$.brand.colors`, `$.brand.statusColors`, or
+  `$.brand.universalNeutrals`.
+- A category slug is referenced anywhere that isn't in `$.categories[].slug`.
+- A certification code is referenced anywhere that isn't in
+  `$.certifications[].code`.
+- A banned phrasing exists in any consuming surface that isn't in
+  `$.bannedLanguage`.
+
+Run manually:
+```bash
+bash /scripts/verify-canonical.sh
+```
+
+Expected output: `All canonical references match. 0 drift detected.`
+
+If it reports drift, the failing surface is wrong. The config is right.
+Update the surface to match, never the other way around.
+
+### Why this exists
+
+Without a config file, the v2.1 system had:
+
+- 5 places listing banned phrasings (CLAUDE.md §2, §28, build doc Phase 2.5
+  hook, Phase 9 audit, Phase 6.5 verification, compliance playground)
+- 4 places listing brand colours (CLAUDE.md §3, build doc Appendix B,
+  3 artifacts inline)
+- 3 places listing the phase set (CLAUDE.md §22, build doc cover/contents,
+  phase tracker)
+- 2 places listing the unit set (CLAUDE.md §9, Trade Catalogue prototype)
+
+Every edit to any of these was a maintenance hazard. The v2.1.2 review
+explicitly rated maintainability 7.5/10 because of this. v2.2.0 closes
+the gap by making the config the only place data lives, and treating every
+other surface as a derived view.
 
 ---
 
 *Avelion Construction Supply Ltd · Principal Trading Company · Republic of Mauritius*
-*CLAUDE.md v1.0 · March 2026 · Update this file every session*
+*CLAUDE.md v2.2.1 · April 2026 · Read alongside /docs/SESSIONS.md and /avelion.config.json*
